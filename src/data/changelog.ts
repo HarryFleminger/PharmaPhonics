@@ -1,0 +1,102 @@
+/**
+ * MedSpeak Update Log (Changelog)
+ *
+ * HOW TO LOG A NEW UPDATE:
+ * Add a new object at the VERY TOP of the `CHANGELOG_ENTRIES` array below.
+ * The top entry is automatically treated as the latest version for the footer
+ * badge and "unread update" dot.
+ *
+ * Example:
+ * {
+ *   version: 'v1.5',
+ *   date: 'December 2026',
+ *   title: 'Short Release Headline',
+ *   summary: 'Optional 1-sentence summary of what changed.',
+ *   items: [
+ *     { badge: 'New Feature', text: 'What you added.' },
+ *     { badge: 'Improvement', text: 'What got better.' },
+ *     { badge: 'Fix', text: 'What bug was fixed.' },
+ *   ],
+ * }
+ */
+
+export type ChangelogBadge = 'New Feature' | 'Improvement' | 'Fix';
+
+export interface ChangelogItem {
+  badge: ChangelogBadge;
+  text: string;
+}
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  title: string;
+  summary?: string;
+  items: ChangelogItem[];
+}
+
+export const CHANGELOG_SEEN_STORAGE_KEY = 'medspeak_last_seen_changelog_version';
+
+export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  {
+    version: 'v1.4',
+    date: 'November 2026',
+    title: 'Medical Conditions, Brand Breakdowns & Feedback',
+    summary:
+      'Added dedicated UK medical condition refreshers, multi-ingredient brand breakdowns, and an in-app way to share feedback and follow new releases.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Conditions section with UK NHS pathophysiology, baseline expectations, treatments, acute complications, and pronunciations.',
+      },
+      {
+        badge: 'New Feature',
+        text: 'UK brand and combination product breakdowns (e.g. Trimbow, Symbicort, Co-codamol) showing every constituent generic drug card.',
+      },
+      {
+        badge: 'New Feature',
+        text: 'Redesigned footer with anonymous Feedback submission and this Update Log.',
+      },
+    ],
+  },
+  {
+    version: 'v1.3',
+    date: 'November 2026',
+    title: '999 Clinical Assessments & Paste Med List',
+    summary:
+      'Launched rapid pocketbook assessment checklists alongside text-paste medication breakdowns and smoother Toxicity Mode controls.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Assessments tab with primary/secondary survey checklists, history questions, and red flags.',
+      },
+      {
+        badge: 'New Feature',
+        text: 'Paste Med List tab inside the prescription drawer with automatic local PII scrubbing before AI extraction.',
+      },
+      {
+        badge: 'Improvement',
+        text: 'Moved the Toxicity Mode toggle onto drug cards with scroll-position preservation and added a header exit button.',
+      },
+    ],
+  },
+  {
+    version: 'v1.2',
+    date: 'November 2026',
+    title: 'Overdose Toxicity Mode & Prescription Scanner',
+    summary:
+      'Introduced Toxbase-aligned overdose thresholds, an ingested dose calculator, and photo prescription summaries.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Toxicity Mode with toxic thresholds, expected clinical signs, and a live mg/mcg ingested dose per kg calculator.',
+      },
+      {
+        badge: 'New Feature',
+        text: 'Upload Photo prescription scanner returning concise patient PMH, on-scene cues, interactions, and overdose red flags.',
+      },
+    ],
+  },
+];
+
+export const LATEST_CHANGELOG_VERSION = CHANGELOG_ENTRIES[0]?.version ?? 'v1.0';

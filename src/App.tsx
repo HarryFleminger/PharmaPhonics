@@ -45,6 +45,13 @@ import { WelcomePage } from './components/WelcomePage';
 import { AssessmentView } from './components/AssessmentView';
 import { ConditionView } from './components/ConditionView';
 import { HowToUseCard } from './components/HowToUseCard';
+import { Footer } from './components/Footer';
+import { FeedbackModal } from './components/FeedbackModal';
+import { UpdatesModal } from './components/UpdatesModal';
+import {
+  CHANGELOG_SEEN_STORAGE_KEY,
+  LATEST_CHANGELOG_VERSION,
+} from './data/changelog';
 import {
   trackEvent,
   trackPageView,
@@ -114,6 +121,17 @@ export function App() {
   const [pendingSpeech, setPendingSpeech] = useState<{ id: string; name: string } | null>(
     null
   );
+
+  const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false);
+  const [isUpdatesModalOpen, setIsUpdatesModalOpen] = useState(false);
+  const [hasUnreadUpdates, setHasUnreadUpdates] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage?.getItem(CHANGELOG_SEEN_STORAGE_KEY) !== LATEST_CHANGELOG_VERSION;
+    } catch {
+      return true;
+    }
+  });
 
   const rawDebouncedQuery = useDebounce(searchQuery, 400);
   const [immediateSearchQuery, setImmediateSearchQuery] = useState<string | null>(null);
@@ -887,6 +905,22 @@ export function App() {
     [activeSection]
   );
 
+  const handleOpenFeedback = useCallback((source: 'footer' | 'updates_modal') => {
+    setIsFeedbackModalOpen(true);
+    trackEvent('feedback_modal_opened', { source });
+  }, []);
+
+  const handleOpenUpdates = useCallback(() => {
+    setIsUpdatesModalOpen(true);
+    setHasUnreadUpdates(false);
+    try {
+      window.localStorage?.setItem(CHANGELOG_SEEN_STORAGE_KEY, LATEST_CHANGELOG_VERSION);
+    } catch {
+      // Ignore storage errors
+    }
+    trackEvent('updates_modal_opened', { version: LATEST_CHANGELOG_VERSION });
+  }, []);
+
   return (
     <>
       {isGuideOpen && (
@@ -925,6 +959,22 @@ export function App() {
         confirmLabel="Got It, Play Audio"
         onConfirm={handleConfirmVoiceModal}
         onClose={handleCloseVoiceModal}
+      />
+
+      {/* Anonymous User Feedback Modal */}
+      <FeedbackModal
+        isOpen={isFeedbackModalOpen}
+        isToxicityMode={activeSection === 'medications' && isToxicityMode}
+        activeSection={activeSection}
+        onClose={() => setIsFeedbackModalOpen(false)}
+      />
+
+      {/* Release Notes / Update Log Modal */}
+      <UpdatesModal
+        isOpen={isUpdatesModalOpen}
+        isToxicityMode={activeSection === 'medications' && isToxicityMode}
+        onClose={() => setIsUpdatesModalOpen(false)}
+        onOpenFeedback={() => handleOpenFeedback('updates_modal')}
       />
 
       <Header
@@ -1531,42 +1581,18 @@ export function App() {
         </div>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-center text-xs text-slate-500">
-        <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <span>
-            <strong>MedSpeak</strong> — Powered by{' '}
-            <a
-              href="https://openprescribing.net/api/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`hover:underline font-medium ${
-                activeSection === 'medications' && isToxicityMode
-                  ? 'text-rose-600'
-                  : 'text-ambulance-green'
-              }`}
-            >
-              OpenPrescribing BNF API
-            </a>
-            , Google Gemini AI, &amp; Google Cloud Text-to-Speech (UK English Voice).
-          </span>
-          <span aria-hidden="true">·</span>
-          <button
-            type="button"
-            onClick={() => {
-              setIsGuideOpen(true);
-              trackEvent('welcome_guide_opened', { source: 'footer' });
-              trackPageView('/guide');
-            }}
-            className={`hover:underline font-semibold cursor-pointer ${
-              activeSection === 'medications' && isToxicityMode
-                ? 'text-rose-600'
-                : 'text-ambulance-green'
-            }`}
-          >
-            Welcome Guide
-          </button>
-        </p>
-      </footer>
+      <Footer
+        isToxicityMode={activeSection === 'medications' && isToxicityMode}
+        latestVersion={LATEST_CHANGELOG_VERSION}
+        hasUnreadUpdates={hasUnreadUpdates}
+        onOpenFeedback={() => handleOpenFeedback('footer')}
+        onOpenUpdates={handleOpenUpdates}
+        onOpenGuide={() => {
+          setIsGuideOpen(true);
+          trackEvent('welcome_guide_opened', { source: 'footer' });
+          trackPageView('/guide');
+        }}
+      />
     </div>
     </>
   );

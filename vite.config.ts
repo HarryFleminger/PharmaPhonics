@@ -150,6 +150,9 @@ const LOCAL_ANALYTICS_EVENTS = new Set([
   'condition_ai_generated',
   'condition_med_clicked',
   'condition_assessment_clicked',
+  'feedback_modal_opened',
+  'feedback_submitted',
+  'updates_modal_opened',
 ]);
 
 function computeLocalDailyHash(input: string): string {
@@ -267,7 +270,10 @@ function localServerlessApiPlugin(env: Record<string, string>): Plugin {
                         continue;
                       }
                       if (typeof v === 'string') {
-                        cleanProps[k] = v.slice(0, k === '$current_url' ? 200 : 120);
+                        cleanProps[k] = v.slice(
+                          0,
+                          k === '$current_url' ? 200 : k === 'feedback_message' ? 1000 : 120
+                        );
                       } else if (
                         (typeof v === 'number' && Number.isFinite(v)) ||
                         typeof v === 'boolean' ||

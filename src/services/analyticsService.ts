@@ -45,7 +45,12 @@ export type AnalyticsEventName =
   | 'condition_search_no_match'
   | 'condition_ai_generated'
   | 'condition_med_clicked'
-  | 'condition_assessment_clicked';
+  | 'condition_assessment_clicked'
+  | 'feedback_modal_opened'
+  | 'feedback_submitted'
+  | 'updates_modal_opened';
+
+export type FeedbackCategory = 'bug' | 'feature_request' | 'clinical_content' | 'general';
 
 export type AnalyticsPrimitive = string | number | boolean | null;
 export type AnalyticsProperties = Record<string, AnalyticsPrimitive>;
@@ -298,4 +303,73 @@ export function trackPageView(virtualPath: AnalyticsVirtualPath): void {
     timestamp: new Date().toISOString(),
   });
   flushAnalyticsQueue(false);
+}
+
+/**
+ * Scrubs obvious PII (emails, NHS numbers, dates, UK postcodes, UK phone numbers)
+ * from free-text user feedback and caps it at 1,000 characters.
+ */
+function scrubFeedbackMessage(raw: string): string {
+  return raw
+    .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[redacted]')
+    .replace(/\b\d{3}[\s-]?\d{3}[\s-]?\d{4}\b/g, '[redacted]')
+    .replace(/\b\d{1,4}[/.-]\d{1,2}[/.-]\d{2,4}\b/g, '[redacted]')
+    .replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s+\d[A-Z]{2}\b/gi, '[redacted]')
+    .replace(
+      /\b(?:\+44\s?7\d{3}|\(?07\d{3}\)?|\(?0[12]\d{2,3}\)?)\s?\d{3}\s?\d{3,4}\b/g,
+      '[redacted]'
+    )
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, 1000);
+}
+
+/**
+ * Submits anonymous user feedback directly to `/api/analytics` (forwarded to PostHog).
+ */
+export async function submitFeedback(params: {
+  category: FeedbackCategory;
+  message: string;
+  activeSection: string;
+}): Promise<{ ok: boolean; rateLimited?: boolean }> {
+  const cleanedMessage = scrubFeedbackMessage(params.message);
+  if (!cleanedMessage) {
+    return { ok: false };
+  }
+
+  try {
+    const res = await fetch(ANALYTICS_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        events: [
+          {
+            event: 'feedback_submitted',
+            properties: {
+              ...buildContextProperties(),
+              feedback_category: params.category,
+              feedback_message: cleanedMessage,
+              active_section: params.activeSection,
+              message_length: cleanedMessage.length,
+            },
+            timestamp: new Date().toISOString(),
+          },
+        ],
+      }),
+    });
+
+    if (res.status === 429) {
+      return { ok: false, rateLimited: true };
+    }
+
+    const data = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+    if (res.ok && data?.ok !== false) {
+      return { ok: true };
+    }
+    return { ok: false };
+  } catch {
+    return { ok: false };
+  }
 }

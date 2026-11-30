@@ -132,6 +132,9 @@ const ANALYTICS_ALLOWED_EVENTS = new Set([
   'condition_ai_generated',
   'condition_med_clicked',
   'condition_assessment_clicked',
+  'feedback_modal_opened',
+  'feedback_submitted',
+  'updates_modal_opened',
 ]);
 
 const analyticsIpTimestamps = new Map();
@@ -152,7 +155,7 @@ function sanitizeServerAnalyticsString(value, key) {
     .replace(/\b[A-Z]{1,2}\d[A-Z\d]?\s+\d[A-Z]{2}\b/gi, '[redacted]')
     .replace(/\b(?:\+44\s?7\d{3}|\(?07\d{3}\)?|\(?0[12]\d{2,3}\)?)\s?\d{3}\s?\d{3,4}\b/g, '[redacted]')
     .trim()
-    .slice(0, 120);
+    .slice(0, key === 'feedback_message' ? 1000 : 120);
 }
 
 // Locked upstream endpoints and safety caps
