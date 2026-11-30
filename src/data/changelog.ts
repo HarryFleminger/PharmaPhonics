@@ -39,6 +39,23 @@ export const CHANGELOG_SEEN_STORAGE_KEY = 'medspeak_last_seen_changelog_version'
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: 'v1.5',
+    date: 'November 2026',
+    title: 'Plain-English Jargon & Acronym Definitions',
+    summary:
+      'Tap any subtly underlined medical term or clinical acronym across Medications, Assessments, and Conditions for an instant plain-English explanation.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Interactive glossary bubbles across drug flashcards, prescription breakdowns, 999 assessments, and condition refreshers—explaining medical jargon and UK clinical acronyms in plain English.',
+      },
+      {
+        badge: 'Improvement',
+        text: 'Updated header catchline to "A Paramedic Learning Companion" and fixed bold heading highlights on longer condition and assessment bullets.',
+      },
+    ],
+  },
+  {
     version: 'v1.4',
     date: 'November 2026',
     title: 'Medical Conditions, Brand Breakdowns & Feedback',

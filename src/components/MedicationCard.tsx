@@ -24,6 +24,7 @@ import {
 } from '../types/medication';
 import { formatMetricNumber, ToxDoseUnit } from './ToxCalculator';
 import { trackEvent } from '../services/analyticsService';
+import { GlossaryText } from './ClinicalGlossary';
 
 interface MedicationCardProps {
   id?: string;
@@ -389,7 +390,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                         )}
                     </div>
                     <p className="text-sm sm:text-base font-bold text-rose-950 leading-snug">
-                      {toxicityDetails.toxicThreshold}
+                      <GlossaryText text={toxicityDetails.toxicThreshold} />
                     </p>
 
                     <div className="mt-3 pt-2.5 border-t border-rose-200/80 flex items-center justify-between gap-2">
@@ -432,7 +433,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                       </h3>
                     </div>
                     <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                      {toxicityDetails.overdoseEffects}
+                      <GlossaryText text={toxicityDetails.overdoseEffects} />
                     </p>
                   </div>
 
@@ -515,7 +516,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                       Class:
                     </span>
                     <span className="text-sm font-semibold text-nhs-blue">
-                      {clinicalDetails.class}
+                      <GlossaryText text={clinicalDetails.class} />
                     </span>
                   </div>
 
@@ -531,7 +532,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                       </h3>
                     </div>
                     <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                      {clinicalDetails.medicSummary}
+                      <GlossaryText text={clinicalDetails.medicSummary} />
                     </p>
                   </div>
 
@@ -550,7 +551,9 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                             className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
-                          <span>{indication}</span>
+                          <span>
+                            <GlossaryText text={indication} />
+                          </span>
                         </li>
                       ))}
                     </ul>

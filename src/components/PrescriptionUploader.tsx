@@ -25,6 +25,7 @@ import {
   extractMedicationsFromPastedText,
 } from '../services/geminiClinicalService';
 import { trackEvent } from '../services/analyticsService';
+import { GlossaryText } from './ClinicalGlossary';
 
 const MAX_IMAGE_DIMENSION_PX = 1024;
 const JPEG_COMPRESSION_QUALITY = 0.75;
@@ -928,7 +929,9 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                                 className="w-4 h-4 text-rose-600 shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
-                              <span>{point}</span>
+                              <span>
+                                <GlossaryText text={point} />
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -956,7 +959,9 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                                 className="w-4 h-4 text-rose-600 shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
-                              <span>{point}</span>
+                              <span>
+                                <GlossaryText text={point} />
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -987,7 +992,9 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                                 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
-                              <span>{condition}</span>
+                              <span>
+                                <GlossaryText text={condition} />
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -1015,7 +1022,9 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                                 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
-                              <span>{point}</span>
+                              <span>
+                                <GlossaryText text={point} />
+                              </span>
                             </li>
                           ))}
                         </ul>

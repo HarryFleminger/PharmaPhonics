@@ -48,6 +48,7 @@ import { HowToUseCard } from './components/HowToUseCard';
 import { Footer } from './components/Footer';
 import { FeedbackModal } from './components/FeedbackModal';
 import { UpdatesModal } from './components/UpdatesModal';
+import { ClinicalGlossaryProvider } from './components/ClinicalGlossary';
 import {
   CHANGELOG_SEEN_STORAGE_KEY,
   LATEST_CHANGELOG_VERSION,
@@ -922,7 +923,7 @@ export function App() {
   }, []);
 
   return (
-    <>
+    <ClinicalGlossaryProvider>
       {isGuideOpen && (
         <WelcomePage
           onClose={() => {
@@ -1594,7 +1595,7 @@ export function App() {
         }}
       />
     </div>
-    </>
+    </ClinicalGlossaryProvider>
   );
 }
 

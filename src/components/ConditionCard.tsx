@@ -14,6 +14,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { ClinicalConditionItem } from '../types/condition';
+import { GlossaryText } from './ClinicalGlossary';
 
 interface ConditionCardProps {
   id?: string;
@@ -82,13 +83,21 @@ function renderStructuredLine(line: string, accentClass: string): React.ReactNod
       const body = line.slice(colonIdx + 1);
       return (
         <>
-          <span className={`font-bold uppercase tracking-wide ${accentClass}`}>{label}</span>
-          <span className="text-slate-800">{body}</span>
+          <span className={`font-bold uppercase tracking-wide ${accentClass}`}>
+            <GlossaryText text={label} />
+          </span>
+          <span className="text-slate-800">
+            <GlossaryText text={body} />
+          </span>
         </>
       );
     }
   }
-  return <span className="text-slate-800">{line}</span>;
+  return (
+    <span className="text-slate-800">
+      <GlossaryText text={line} />
+    </span>
+  );
 }
 
 export function getConditionCardDomId(conditionId: string): string {
@@ -236,7 +245,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
               </h3>
             </div>
             <p className="mt-2.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
-              {condition.overview}
+              <GlossaryText text={condition.overview} />
             </p>
           </section>
 

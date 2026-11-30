@@ -56,6 +56,7 @@ const ALLOWED_EVENTS = new Set([
   'feedback_modal_opened',
   'feedback_submitted',
   'updates_modal_opened',
+  'glossary_term_clicked',
 ]);
 
 function getPosthogApiKey() {

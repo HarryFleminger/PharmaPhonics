@@ -8,6 +8,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { ClinicalAssessmentItem } from '../types/assessment';
+import { GlossaryText } from './ClinicalGlossary';
 
 interface AssessmentCardProps {
   id?: string;
@@ -31,13 +32,21 @@ function renderChecklistLine(line: string, accentClass: string): React.ReactNode
       const body = line.slice(colonIdx + 1);
       return (
         <>
-          <span className={`font-bold uppercase tracking-wide ${accentClass}`}>{label}</span>
-          <span className="text-slate-800">{body}</span>
+          <span className={`font-bold uppercase tracking-wide ${accentClass}`}>
+            <GlossaryText text={label} />
+          </span>
+          <span className="text-slate-800">
+            <GlossaryText text={body} />
+          </span>
         </>
       );
     }
   }
-  return <span className="text-slate-800">{line}</span>;
+  return (
+    <span className="text-slate-800">
+      <GlossaryText text={line} />
+    </span>
+  );
 }
 
 export function getAssessmentCardDomId(assessmentId: string): string {
@@ -179,7 +188,9 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                     className="flex items-start gap-2 text-xs sm:text-sm text-rose-950 font-semibold leading-snug"
                   >
                     <span className="text-rose-600 font-bold select-none shrink-0">-</span>
-                    <span>{flag}</span>
+                    <span>
+                      <GlossaryText text={flag} />
+                    </span>
                   </li>
                 ))}
               </ul>

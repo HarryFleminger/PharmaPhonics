@@ -48,7 +48,8 @@ export type AnalyticsEventName =
   | 'condition_assessment_clicked'
   | 'feedback_modal_opened'
   | 'feedback_submitted'
-  | 'updates_modal_opened';
+  | 'updates_modal_opened'
+  | 'glossary_term_clicked';
 
 export type FeedbackCategory = 'bug' | 'feature_request' | 'clinical_content' | 'general';
 
