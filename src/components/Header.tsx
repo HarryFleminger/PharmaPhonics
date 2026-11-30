@@ -73,7 +73,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               ) : (
                 <span className="text-xs sm:text-sm font-medium text-emerald-100/95">
-                  A Paramedic Companion App
+                  A Paramedic Learning Companion
                 </span>
               )}
             </div>

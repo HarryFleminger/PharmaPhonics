@@ -73,15 +73,20 @@ function renderPhoneticSyllables(phonetic: string): React.ReactNode {
  */
 function renderStructuredLine(line: string, accentClass: string): React.ReactNode {
   const colonIdx = line.indexOf(':');
-  if (colonIdx > 0 && colonIdx <= 28) {
-    const label = line.slice(0, colonIdx + 1);
-    const body = line.slice(colonIdx + 1);
-    return (
-      <>
-        <span className={`font-bold uppercase tracking-wide ${accentClass}`}>{label}</span>
-        <span className="text-slate-800">{body}</span>
-      </>
-    );
+  if (colonIdx > 0 && colonIdx <= 60) {
+    const prefix = line.slice(0, colonIdx).trim();
+    const wordCount = prefix.split(/\s+/).length;
+    const nextChar = line[colonIdx + 1] ?? '';
+    if (wordCount <= 8 && /[a-zA-Z]/.test(prefix) && (nextChar === '' || /\s/.test(nextChar))) {
+      const label = line.slice(0, colonIdx + 1);
+      const body = line.slice(colonIdx + 1);
+      return (
+        <>
+          <span className={`font-bold uppercase tracking-wide ${accentClass}`}>{label}</span>
+          <span className="text-slate-800">{body}</span>
+        </>
+      );
+    }
   }
   return <span className="text-slate-800">{line}</span>;
 }
