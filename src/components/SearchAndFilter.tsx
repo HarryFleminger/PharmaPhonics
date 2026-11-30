@@ -10,6 +10,7 @@ import {
   ChevronDown,
   ChevronUp,
   Camera,
+  Sparkles,
 } from 'lucide-react';
 import { quickCategories } from '../data/quickCategories';
 import { PrescriptionUploader } from './PrescriptionUploader';
@@ -42,6 +43,8 @@ interface SearchAndFilterProps {
   onSetUploaderOpen?: (open: boolean | ((prev: boolean) => boolean)) => void;
   isQuickCategoriesMinimized?: boolean;
   onSetQuickCategoriesMinimized?: (minimized: boolean | ((prev: boolean) => boolean)) => void;
+  canGenerateWithAi?: boolean;
+  onGenerateWithAi?: () => void;
 }
 
 const categoryNames = Object.keys(quickCategories);
@@ -65,6 +68,8 @@ export const SearchAndFilter: React.FC<SearchAndFilterProps> = ({
   onSetUploaderOpen,
   isQuickCategoriesMinimized,
   onSetQuickCategoriesMinimized,
+  canGenerateWithAi = false,
+  onGenerateWithAi,
 }) => {
   const [internalUploaderOpen, setInternalUploaderOpen] = useState(false);
   const [savedPrescriptionCount, setSavedPrescriptionCount] = useState(0);
@@ -81,6 +86,7 @@ export const SearchAndFilter: React.FC<SearchAndFilterProps> = ({
     onSetQuickCategoriesMinimized ?? setInternalQuickCategoriesMinimized;
 
   const trimmedLength = searchQuery.trim().length;
+  const showEnterGenerateHint = Boolean(canGenerateWithAi && onGenerateWithAi && !isSearching);
   const activeCategoryDrugs = activeCategory ? quickCategories[activeCategory] ?? [] : [];
   const searchSectionRef = useRef<HTMLElement | null>(null);
   const pendingScrollRef = useRef(false);
@@ -163,18 +169,43 @@ export const SearchAndFilter: React.FC<SearchAndFilterProps> = ({
                 }
                 onSearchChange(nextQuery);
               }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && showEnterGenerateHint && onGenerateWithAi) {
+                  e.preventDefault();
+                  onGenerateWithAi();
+                }
+              }}
               placeholder={
                 isToxicityMode
                   ? 'Search medication for overdose assessment (type 3+ chars, or pick a category)...'
                   : 'Search UK BNF database (type 3+ chars, or pick a category below)...'
               }
               aria-label="Search live UK BNF medications via OpenPrescribing API"
-              className={`w-full pl-11 pr-10 py-3 sm:py-3.5 text-base bg-slate-50 border rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:bg-white transition-all ${
+              className={`w-full pl-11 ${
+                showEnterGenerateHint ? 'pr-32 sm:pr-36' : 'pr-10'
+              } py-3 sm:py-3.5 text-base bg-slate-50 border rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:bg-white transition-all ${
                 isToxicityMode
                   ? 'border-rose-200 focus:ring-rose-600 focus:border-rose-600'
                   : 'border-slate-300 focus:ring-ambulance-green focus:border-ambulance-green'
               }`}
             />
+
+            {showEnterGenerateHint && onGenerateWithAi && (
+              <button
+                type="button"
+                onClick={onGenerateWithAi}
+                aria-label={`Look up ${searchQuery.trim()} with Gemini AI`}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold absolute right-11 top-1/2 -translate-y-1/2 transition-colors cursor-pointer ${
+                  isToxicityMode
+                    ? 'bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border-rose-200 hover:border-rose-600'
+                    : 'bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border-emerald-200 hover:border-ambulance-green'
+                }`}
+              >
+                <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>Generate</span>
+                <kbd className="hidden sm:inline text-[10px] font-mono opacity-80">↵</kbd>
+              </button>
+            )}
 
             {searchQuery && (
               <button
@@ -242,6 +273,15 @@ export const SearchAndFilter: React.FC<SearchAndFilterProps> = ({
                 }`}
               >
                 Fetching BNF records for &ldquo;{searchQuery.trim()}&rdquo;…
+              </span>
+            ) : hasActiveQuery && resultCount === 0 ? (
+              <span>
+                No local BNF match for{' '}
+                <strong className="text-slate-800 font-semibold">
+                  &ldquo;{searchQuery.trim()}&rdquo;
+                </strong>{' '}
+                — press <strong className="text-slate-800">Enter</strong> or tap the preview card
+                below to generate with Gemini AI
               </span>
             ) : hasActiveQuery ? (
               <span>

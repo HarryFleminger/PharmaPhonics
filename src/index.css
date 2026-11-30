@@ -24,3 +24,35 @@
     display: none;
   }
 }
+
+@keyframes medspeakShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.medspeak-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.medspeak-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: medspeakShimmer 1.85s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.medspeak-shimmer-fast::after {
+  animation-duration: 1s;
+}

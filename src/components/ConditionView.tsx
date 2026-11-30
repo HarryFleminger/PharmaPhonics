@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Search,
-  SearchX,
   X,
   Folder,
   FolderOpen,
@@ -27,6 +26,7 @@ import {
 } from '../services/geminiClinicalService';
 import { ClinicalConditionItem } from '../types/condition';
 import { ConditionCard, getConditionCardDomId } from './ConditionCard';
+import { AiGeneratePreviewCard } from './AiGeneratePreviewCard';
 import { trackEvent, scrubSearchTermForAnalytics } from '../services/analyticsService';
 import { scrollElementBelowStickyHeader } from '../utils/scrollUtils';
 
@@ -394,6 +394,8 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   const hasExactTitleMatch =
     hasSearchQuery &&
     searchResults.some((item) => item.title.toLowerCase() === trimmedQuery.toLowerCase());
+  const showEnterGenerateHint =
+    trimmedQuery.length >= 2 && searchResults.length === 0 && !isAiLoading;
 
   useEffect(() => {
     if (hasSingleSearchMatch && searchResults[0]) {
@@ -518,8 +520,22 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
               }}
               placeholder="Search UK condition or abbreviation (e.g. MND / ALS, Addison's, PoTS, Lupus)..."
               aria-label="Search medical condition or past medical history"
-              className="w-full pl-11 pr-10 py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-ambulance-green/30 focus:border-ambulance-green focus:bg-white transition-all"
+              className={`w-full pl-11 ${
+                showEnterGenerateHint ? 'pr-32 sm:pr-36' : 'pr-10'
+              } py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-ambulance-green/30 focus:border-ambulance-green focus:bg-white transition-all`}
             />
+            {showEnterGenerateHint && (
+              <button
+                type="button"
+                onClick={() => void handleLookupWithAi(trimmedQuery)}
+                aria-label={`Generate condition refresher for ${trimmedQuery} with Gemini AI`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border border-emerald-200 hover:border-ambulance-green text-xs font-bold absolute right-10 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <span>Generate</span>
+                <kbd className="hidden sm:inline text-[10px] font-mono opacity-80">↵</kbd>
+              </button>
+            )}
             {query && (
               <button
                 type="button"
@@ -771,104 +787,65 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
       </section>
 
       {/* Main Output Below Search Panel */}
-      {isAiLoading ? (
-        <div
-          role="status"
-          aria-live="polite"
-          className="bg-white rounded-2xl border border-emerald-200 p-8 text-center max-w-lg mx-auto my-6 shadow-sm"
-        >
-          <div className="w-12 h-12 rounded-full bg-emerald-50 text-ambulance-green flex items-center justify-center mx-auto mb-3 border border-emerald-200">
-            <Loader2 className="w-6 h-6 animate-spin" aria-hidden="true" />
-          </div>
-          <h2 className="text-base sm:text-lg font-bold text-slate-900">
-            Generating UK condition refresher for &ldquo;{trimmedQuery}&rdquo; with Gemini AI…
-          </h2>
-        </div>
+      {isAiLoading || (hasSearchQuery && searchResults.length === 0) ? (
+        <AiGeneratePreviewCard
+          variant="condition"
+          query={trimmedQuery}
+          isGenerating={isAiLoading}
+          onGenerate={() => void handleLookupWithAi(trimmedQuery)}
+          onClear={() => setQuery('')}
+        />
       ) : hasSearchQuery ? (
-        searchResults.length > 0 ? (
-          <section aria-label="Matching medical conditions" className="space-y-3">
-            <div className="flex items-center justify-between text-xs text-slate-500 px-1">
-              <span>
-                Showing <strong className="text-slate-700">{searchResults.length}</strong>{' '}
-                matching {searchResults.length === 1 ? 'condition' : 'conditions'}
+        <section aria-label="Matching medical conditions" className="space-y-3">
+          <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+            <span>
+              Showing <strong className="text-slate-700">{searchResults.length}</strong>{' '}
+              matching {searchResults.length === 1 ? 'condition' : 'conditions'}
+            </span>
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="text-ambulance-green hover:underline font-semibold cursor-pointer"
+            >
+              Reset Search
+            </button>
+          </div>
+
+          {searchResults.map((condition) => {
+            const ttsItemId = `cond-${condition.id}`;
+            return (
+              <ConditionCard
+                key={condition.id}
+                id={getConditionCardDomId(condition.id)}
+                condition={condition}
+                isExpanded={Boolean(expandedIds[condition.id]) || hasSingleSearchMatch}
+                onToggle={handleToggleCard}
+                onSelectMedication={onSelectMedication}
+                onSearchInAssessments={onSearchInAssessments}
+                isAudioLoading={audioLoadingId === ttsItemId}
+                isSpeaking={speakingId === ttsItemId}
+                onListen={onListen}
+              />
+            );
+          })}
+
+          {trimmedQuery.length >= 3 && !hasExactTitleMatch && (
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+              <span className="text-xs sm:text-sm text-slate-700 font-medium">
+                Want a dedicated refresher specifically for{' '}
+                <strong className="text-slate-900">&ldquo;{trimmedQuery}&rdquo;</strong>?
               </span>
               <button
                 type="button"
-                onClick={() => setQuery('')}
-                className="text-ambulance-green hover:underline font-semibold cursor-pointer"
-              >
-                Reset Search
-              </button>
-            </div>
-
-            {searchResults.map((condition) => {
-              const ttsItemId = `cond-${condition.id}`;
-              return (
-                <ConditionCard
-                  key={condition.id}
-                  id={getConditionCardDomId(condition.id)}
-                  condition={condition}
-                  isExpanded={Boolean(expandedIds[condition.id]) || hasSingleSearchMatch}
-                  onToggle={handleToggleCard}
-                  onSelectMedication={onSelectMedication}
-                  onSearchInAssessments={onSearchInAssessments}
-                  isAudioLoading={audioLoadingId === ttsItemId}
-                  isSpeaking={speakingId === ttsItemId}
-                  onListen={onListen}
-                />
-              );
-            })}
-
-            {trimmedQuery.length >= 3 && !hasExactTitleMatch && (
-              <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-                <span className="text-xs sm:text-sm text-slate-700 font-medium">
-                  Want a dedicated refresher specifically for{' '}
-                  <strong className="text-slate-900">&ldquo;{trimmedQuery}&rdquo;</strong>?
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void handleLookupWithAi(trimmedQuery)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ambulance-green hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
-                >
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Generate with Gemini AI</span>
-                </button>
-              </div>
-            )}
-          </section>
-        ) : (
-          <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center max-w-lg mx-auto my-6 shadow-sm">
-            <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
-              <SearchX className="w-6 h-6" aria-hidden="true" />
-            </div>
-            <h2 className="text-lg font-bold text-slate-900">
-              No local condition entry found for &ldquo;{trimmedQuery}&rdquo;
-            </h2>
-            <p className="text-sm text-slate-600 mt-1.5">
-              Generate a UK clinical refresher (What It Is, Pathophysiology, Baseline, Treatments,
-              and Acute Complications) directly with Gemini AI, or check your spelling.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              <button
-                type="button"
-                disabled={trimmedQuery.length < 2 || isAiLoading}
                 onClick={() => void handleLookupWithAi(trimmedQuery)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-ambulance-green hover:bg-emerald-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ambulance-green hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
               >
-                <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Look up &ldquo;{trimmedQuery}&rdquo; with Gemini AI</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                className="inline-flex items-center px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors cursor-pointer"
-              >
-                Reset Search
+                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Generate with Gemini AI</span>
               </button>
             </div>
-          </div>
-        )
+          )}
+        </section>
       ) : selectedCondition ? (
         <section aria-label={selectedCondition.title} className="space-y-3">
           <div className="flex items-center justify-between px-1">

@@ -39,6 +39,27 @@ export const CHANGELOG_SEEN_STORAGE_KEY = 'medspeak_last_seen_changelog_version'
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: 'v1.6',
+    date: 'November 2026',
+    title: 'Interactive Shimmering AI Preview Cards',
+    summary:
+      'Replaced plain empty-search messages with eye-catching live preview cards so generating new AI Assessments, Conditions, and Medications feels instant and effortless.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Shimmering boilerplate preview cards across Assessments, Conditions, and Medications—tap anywhere on the card or press Enter ↵ to generate with Gemini AI.',
+      },
+      {
+        badge: 'Improvement',
+        text: 'Added a quick "Generate ↵" shortcut pill directly inside the search bar whenever a search has no local matches.',
+      },
+      {
+        badge: 'Fix',
+        text: 'Fixed AI medication lookups so typos, rough inputs, or colloquial terms resolve to the closest real UK BNF drug or UK brand without creating a fictional parent brand card.',
+      },
+    ],
+  },
+  {
     version: 'v1.5',
     date: 'November 2026',
     title: 'Plain-English Jargon & Acronym Definitions',

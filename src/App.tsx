@@ -1,9 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
-  SearchX,
   AlertCircle,
   X,
-  Sparkles,
   Pill,
   Stethoscope,
   HeartPulse,
@@ -24,7 +22,11 @@ import {
   getCachedClinicalDetails,
   getCachedToxicityDetails,
 } from './services/geminiClinicalService';
-import { buildBrandGroupFromResolution } from './data/brandProducts';
+import {
+  buildBrandGroupFromResolution,
+  findExactBrandProduct,
+  resolveConstituentToBnfItem,
+} from './data/brandProducts';
 import { useSpeechSynthesis } from './hooks/useSpeechSynthesis';
 import { Header } from './components/Header';
 import { SearchAndFilter } from './components/SearchAndFilter';
@@ -49,6 +51,7 @@ import { Footer } from './components/Footer';
 import { FeedbackModal } from './components/FeedbackModal';
 import { UpdatesModal } from './components/UpdatesModal';
 import { ClinicalGlossaryProvider } from './components/ClinicalGlossary';
+import { AiGeneratePreviewCard } from './components/AiGeneratePreviewCard';
 import {
   CHANGELOG_SEEN_STORAGE_KEY,
   LATEST_CHANGELOG_VERSION,
@@ -557,8 +560,9 @@ export function App() {
     [triggerFirstTimeClinicalWarning]
   );
 
-  // Allows looking up a brand-name, combination, or unlisted medication via Gemini AI
-  // even if it is not yet in the local UK BNF index
+  // Resolves an unlisted, misspelled, or colloquial medication query via Gemini AI
+  // to the closest real UK BNF generic drug or genuine licensed brand/combination product
+  // without inventing fictional parent brand names around the raw user input
   const handleLookupCustomDrugWithAi = useCallback(async () => {
     const raw = debouncedQuery.trim();
     if (!raw) return;
@@ -572,6 +576,7 @@ export function App() {
 
     triggerFirstTimeClinicalWarning();
     setIsAiBrandLookupLoading(true);
+    setSearchError(null);
 
     try {
       const resolution = await fetchBrandProductBreakdown(raw);
@@ -579,14 +584,16 @@ export function App() {
         resolution.isBrandOrCombination &&
         resolution.constituents.length > 0 &&
         (resolution.constituents.length > 1 ||
-          resolution.constituents[0].toLowerCase() !== raw.toLowerCase());
+          resolution.constituents[0].toLowerCase() !== resolution.productName.toLowerCase());
 
       if (isMultiOrAliasBrand) {
-        const brandGroup = buildBrandGroupFromResolution(
-          resolution.productName,
-          resolution.constituents,
-          resolution.subtitle
-        );
+        const brandGroup =
+          findExactBrandProduct(resolution.productName) ??
+          buildBrandGroupFromResolution(
+            resolution.productName,
+            resolution.constituents,
+            resolution.subtitle
+          );
         setBrandGroups([brandGroup]);
         setResults([]);
         setResolvedQuery(raw.toLowerCase());
@@ -607,29 +614,40 @@ export function App() {
         });
         return;
       }
-    } catch {
-      // Fall back to standard direct single-drug lookup if brand breakdown cannot resolve
+
+      const resolvedDrugName = (
+        resolution.constituents[0] ||
+        resolution.productName ||
+        raw.charAt(0).toUpperCase() + raw.slice(1)
+      ).trim();
+      const bnfCandidate = resolveConstituentToBnfItem(resolvedDrugName, 'LOOKUP', 0);
+      const singleItem: BnfMedicationItem = bnfCandidate.id.startsWith('ING-')
+        ? {
+            id: 'CUSTOM-LOOKUP',
+            name: resolvedDrugName,
+            type: 'AI Direct Lookup',
+          }
+        : bnfCandidate;
+      const cardKey = getCardKey(singleItem);
+
+      setBrandGroups([]);
+      setResults([singleItem]);
+      setResolvedQuery(raw.toLowerCase());
+      setSelectedCardKeys((prev) => ({ ...prev, [cardKey]: true }));
+
+      if (isToxicityMode) {
+        void loadToxicityDetailsForMedication(singleItem);
+      } else {
+        void loadClinicalDetailsForMedication(singleItem);
+      }
+    } catch (err) {
+      setSearchError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to look up medication with Gemini AI. Please try again.'
+      );
     } finally {
       setIsAiBrandLookupLoading(false);
-    }
-
-    const formattedName = raw.charAt(0).toUpperCase() + raw.slice(1);
-    const customItem: BnfMedicationItem = {
-      id: 'CUSTOM-LOOKUP',
-      name: formattedName,
-      type: 'AI Direct Lookup',
-    };
-    const cardKey = getCardKey(customItem);
-
-    setBrandGroups([]);
-    setResults([customItem]);
-    setResolvedQuery(raw.toLowerCase());
-    setSelectedCardKeys((prev) => ({ ...prev, [cardKey]: true }));
-
-    if (isToxicityMode) {
-      void loadToxicityDetailsForMedication(customItem);
-    } else {
-      void loadClinicalDetailsForMedication(customItem);
     }
   }, [
     debouncedQuery,
@@ -777,6 +795,12 @@ export function App() {
   const hasActiveQuery = debouncedQuery.trim().length > 2;
   const totalResultCount =
     brandGroups.reduce((sum, group) => sum + group.constituents.length, 0) + results.length;
+  const canGenerateMedicationWithAi =
+    !isSearching &&
+    !isAiBrandLookupLoading &&
+    hasActiveQuery &&
+    totalResultCount === 0 &&
+    searchQuery.trim().toLowerCase() === resolvedQuery;
   const toxCalculatedMetrics = computeToxDoseMetrics(toxCalculatorValues);
 
   useEffect(() => {
@@ -1123,6 +1147,8 @@ export function App() {
           onSetUploaderOpen={setIsUploaderOpen}
           isQuickCategoriesMinimized={isQuickCategoriesMinimized}
           onSetQuickCategoriesMinimized={setIsQuickCategoriesMinimized}
+          canGenerateWithAi={canGenerateMedicationWithAi}
+          onGenerateWithAi={() => void handleLookupCustomDrugWithAi()}
           onUploadActiveChange={(isActive) => {
             setIsToxCalculatorMinimized(isActive);
           }}
@@ -1139,7 +1165,7 @@ export function App() {
         )}
 
         {/* Loading Skeleton State while OpenPrescribing API Fetches */}
-        {isSearching || isAiBrandLookupLoading ? (
+        {isSearching ? (
           <section
             aria-label="Loading BNF search results"
             aria-busy="true"
@@ -1240,49 +1266,19 @@ export function App() {
             }}
           />
         ) : brandGroups.length === 0 && results.length === 0 ? (
-          /* No Local BNF Match State — Offer 1-Tap Direct Gemini AI Lookup */
-          <div
-            id="medspeak-no-match-card"
-            className={`bg-white rounded-2xl border p-8 sm:p-10 text-center max-w-lg mx-auto my-6 shadow-sm ${
-              isToxicityMode ? 'border-rose-200' : 'border-slate-200'
-            }`}
-          >
-            <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
-              <SearchX className="w-6 h-6" aria-hidden="true" />
-            </div>
-            <h2 className="text-lg font-bold text-slate-900">
-              No local BNF entry found for &ldquo;{debouncedQuery.trim()}&rdquo;
-            </h2>
-            <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-              If this is a new medication or a brand name, you can generate its{' '}
-              {isToxicityMode ? 'overdose & toxicity' : 'clinical & phonetic'} flashcard directly
-              with Gemini AI, or check your spelling.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => void handleLookupCustomDrugWithAi()}
-                className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-white text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98] ${
-                  isToxicityMode
-                    ? 'bg-rose-600 hover:bg-rose-700'
-                    : 'bg-ambulance-green hover:bg-emerald-800'
-                }`}
-              >
-                <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Look up &ldquo;{debouncedQuery.trim()}&rdquo; with Gemini AI</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setImmediateSearchQuery(null);
-                  setSearchQuery('');
-                }}
-                className="inline-flex items-center px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors cursor-pointer"
-              >
-                Clear Search
-              </button>
-            </div>
+          /* No Local BNF Match State — Interactive Shimmering AI Preview Card */
+          <div id="medspeak-no-match-card" className="my-4">
+            <AiGeneratePreviewCard
+              variant="medication"
+              query={debouncedQuery.trim()}
+              isGenerating={isAiBrandLookupLoading}
+              isToxicityMode={isToxicityMode}
+              onGenerate={() => void handleLookupCustomDrugWithAi()}
+              onClear={() => {
+                setImmediateSearchQuery(null);
+                setSearchQuery('');
+              }}
+            />
           </div>
         ) : (
           /* Brand Product Hierarchy Groups + Responsive Standalone Flashcard Grid */
