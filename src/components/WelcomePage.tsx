@@ -8,13 +8,26 @@ import {
   Volume2,
   ArrowLeft,
   CheckCircle2,
+  Sparkles,
 } from 'lucide-react';
+import { Footer } from './Footer';
+import { GlossaryText } from './ClinicalGlossary';
 
 interface WelcomePageProps {
+  latestVersion: string;
+  hasUnreadUpdates: boolean;
+  onOpenFeedback: () => void;
+  onOpenUpdates: () => void;
   onClose: () => void;
 }
 
-export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
+export const WelcomePage: React.FC<WelcomePageProps> = ({
+  latestVersion,
+  hasUnreadUpdates,
+  onOpenFeedback,
+  onOpenUpdates,
+  onClose,
+}) => {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Top Hero Banner */}
@@ -58,13 +71,13 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
         {/* Section Heading */}
         <div className="flex items-center justify-between">
           <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500">
-            How MedSpeak Works — 6 Core Study Tools
+            How MedSpeak Works — 7 Core Study Tools
           </h2>
         </div>
 
-        {/* 6 Visual Feature Cards */}
+        {/* Visual Feature Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-          {/* 1. Quick Categories & On-Scene Context */}
+          {/* 1. Pharmacology & Brand Breakdowns */}
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-3">
@@ -73,17 +86,17 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                 </div>
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-ambulance-green">
-                    1. Pharmacology &amp; Primary Survey
+                    1. Pharmacology &amp; Brand Breakdowns
                   </span>
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                    Quick Categories &amp; On-Scene Context
+                    UK Medications, Brands &amp; On-Scene Context
                   </h3>
                 </div>
               </div>
 
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                Browse <strong>101 pre-loaded UK emergency and community medications</strong> across
-                10 Quick Categories or search the live UK BNF database.
+                Browse <strong>100+ pre-loaded UK emergency and community medications</strong> across
+                10 Quick Categories or search <strong>1,500+ UK BNF drugs and brands</strong>.
               </p>
 
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
@@ -94,8 +107,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                   />
                   <span>
                     <strong>On-Scene Context:</strong> Plain-English summary of why a drug is
-                    prescribed and key red flags (bleeding risks, masked tachycardia, postural
-                    hypotension).
+                    prescribed and key pre-hospital considerations (bleeding risks, masked
+                    tachycardia, postural hypotension, hypoglycaemia).
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -104,8 +117,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Drug Class &amp; Indications:</strong> Instant UK BNF classification and
-                    common clinical indications.
+                    <strong>UK Brand &amp; Combination Breakdowns:</strong> Search brands like{' '}
+                    <em>Trimbow</em>, <em>Symbicort</em>, <em>Zapain</em>, or <em>Co-codamol</em>{' '}
+                    to expand every constituent generic drug card automatically.
                   </span>
                 </li>
               </ul>
@@ -130,8 +144,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
               </div>
 
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                Tap <strong>Toxicity Mode</strong> on any medication card to switch the app into a
-                high-alert red overdose assessment view.
+                Tap <strong>Toxicity Mode</strong> on any medication card to switch into a
+                high-alert overdose assessment view (with a quick <strong>Exit Tox Mode</strong>{' '}
+                button in the header).
               </p>
 
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
@@ -153,7 +168,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                   />
                   <span>
                     <strong>Thresholds, Vital Signs &amp; TOXBASE:</strong> Compare against known
-                    toxic thresholds, clinical overdose presentations, and 1-tap TOXBASE links.
+                    toxic thresholds, expected clinical overdose presentations, and 1-tap TOXBASE
+                    links.
                   </span>
                 </li>
               </ul>
@@ -172,14 +188,14 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     3. Handover Confidence
                   </span>
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                    🇬🇧 British English Pronunciation
+                    🇬🇧 British Pronunciation for Drugs &amp; Conditions
                   </h3>
                 </div>
               </div>
 
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                Build confidence pronouncing complex UK generic drug names during hospital
-                pre-alerts and clinical handovers.
+                Build confidence pronouncing unfamiliar UK generic drugs, pharmaceutical salts, and
+                complex medical conditions during hospital pre-alerts and handovers.
               </p>
 
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
@@ -189,8 +205,10 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>UK Neural Voice Audio:</strong> Tap <strong>Listen</strong> on any
-                    medication card to hear a clear British English voice synthesis.
+                    <strong>UK Neural Voice Audio:</strong> Tap <strong>Listen</strong> on any{' '}
+                    <strong>medication card or medical condition card</strong> (from{' '}
+                    <em>Levetiracetam</em> to <em>Phaeochromocytoma</em> and{' '}
+                    <em>Guillain-Barré</em>) to hear clear British English voice synthesis.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -199,16 +217,17 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Phonetic Breakdowns:</strong> Every clinical flashcard highlights
-                    stressed syllables (e.g. <code>/a-mee-OH-da-rone/</code>) for quick visual
-                    reading.
+                    <strong>Syllable-by-Syllable Phonetics:</strong> Both medication flashcards
+                    (including full salts like <em>dipropionate</em>) and condition refreshers
+                    highlight stressed syllables in CAPS (e.g. <code>/a-mee-OH-da-rone/</code> and{' '}
+                    <code>/MOH-ter NYOOR-ohn dih-ZEEZ/</code>).
                   </span>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* 4. Prescription Photo Scanner & Holistic Reviews (New Feature — Last Tile) */}
+          {/* 4. Prescription Photo Scanner & Holistic Reviews */}
           <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-3">
@@ -226,9 +245,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
               </div>
 
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                Tap <strong>Multiple Meds / Prescription</strong> next to the search bar to type or
-                paste multiple medications to study together, or snap a photo of a repeat
-                prescription, discharge letter, or blister pack.
+                Tap <strong>Multiple Meds / Prescription</strong> next to the drug search bar to
+                paste a medication list or snap a photo of a repeat prescription, discharge letter,
+                or blister pack.
               </p>
 
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
@@ -238,9 +257,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Holistic Patient Profile:</strong> Automatically extracts every drug on
-                    the list and summarizes likely patient conditions and combined on-scene
-                    considerations.
+                    <strong>Holistic Profile &amp; PII Scrubbing:</strong> Expands UK brand names
+                    into their active ingredients, automatically scrubs patient identifiers from
+                    pasted text locally, and summarises likely PMH and on-scene considerations.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -249,8 +268,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Polypharmacy Interactions:</strong> In Toxicity Mode, highlights
-                    dangerous drug-drug interactions and mixed-overdose red flags.
+                    <strong>Polypharmacy &amp; Overdose Red Flags:</strong> Highlights dangerous
+                    drug-drug interactions, duplicate active ingredients across products, and
+                    mixed-overdose vital sign/ECG red flags.
                   </span>
                 </li>
               </ul>
@@ -269,7 +289,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     5. Clinical Assessments
                   </span>
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                    999 Call-Out Checklists &amp; Condition Lookup
+                    999 Call-Out Checklists &amp; Red Flags
                   </h3>
                 </div>
               </div>
@@ -287,9 +307,11 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>26 Instant 999 Call-Outs:</strong> Browse 7 clinical categories or
-                    search UK abbreviations (<code>cp</code>, <code>sob</code>, <code>tloc</code>,{' '}
-                    <code>fast</code>, <code>dka</code>, <code>ces</code>) with zero API tokens.
+                    <strong>Instant 999 Call-Outs:</strong> Browse{' '}
+                    <strong>Common 999 Call-Outs</strong> and 7 clinical categories, or search UK
+                    abbreviations (<code>cp</code>, <code>sob</code>, <code>tloc</code>,{' '}
+                    <code>fast</code>, <code>dka</code>, <code>ces</code>) instantaneously with zero
+                    API tokens.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -298,16 +320,16 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Live Gemini AI Lookup:</strong> Search any other condition (e.g.{' '}
-                    <em>Pericarditis</em> or <em>Ectopic Pregnancy</em>) to generate and locally
-                    cache its pocketbook checklist in seconds.
+                    <strong>Custom AI Checklists:</strong> Search any unlisted presentation or
+                    informal description to preview and generate a locally cached pocketbook
+                    checklist in seconds.
                   </span>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* 6. Conditions & Pathophysiology (New Feature) */}
+          {/* 6. Conditions & Pathophysiology */}
           <div className="bg-white rounded-2xl border border-emerald-200 p-5 shadow-2xs flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-3">
@@ -315,24 +337,20 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                   <HeartPulse className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-ambulance-green">
-                      6. Conditions &amp; PMH
-                    </span>
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold uppercase bg-nhs-warmYellow text-slate-950">
-                      New
-                    </span>
-                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-ambulance-green">
+                    6. Conditions &amp; PMH
+                  </span>
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                    Condition Refreshers &amp; Pathophysiology
+                    Condition Refreshers &amp; Cross-Links
                   </h3>
                 </div>
               </div>
 
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                Open the <strong>Conditions</strong> tab en route to a job to quickly refresh
-                unfamiliar or complex past medical history (e.g. <em>Motor Neurone Disease / ALS</em>,{' '}
-                <em>Addison&apos;s</em>, or <em>Myasthenia Gravis</em>).
+                Open the <strong>Conditions</strong> tab to quickly refresh{' '}
+                <strong>Common Conditions</strong> or <strong>Uncommon &amp; Complex PMH</strong>{' '}
+                (e.g. <em>Motor Neurone Disease (MND)</em>, <em>Addison&apos;s</em>, <em>PoTS</em>,
+                or <em>Myasthenia Gravis</em>).
               </p>
 
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
@@ -343,8 +361,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                   />
                   <span>
                     <strong>Clear Clinical Breakdown:</strong> Covers What It Is, Pathophysiology,
-                    Symptoms &amp; Baseline, Treatments, and Acute Complications in British NHS
-                    terminology.
+                    Symptoms &amp; Typical Baseline (including patient devices and emergency cards),
+                    Treatments, and Acute Complications in British NHS terminology.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -353,12 +371,62 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>UK Audio &amp; Common Meds Links:</strong> Hear British English
-                    pronunciation or tap any associated drug pill to jump straight to its BNF card.
+                    <strong>Audio, Meds &amp; 999 Cross-Links:</strong> Hear British English
+                    pronunciation, tap any <strong>Common Medication</strong> pill to open its BNF
+                    card, or tap <strong>999 Assessment</strong> to jump straight to its bedside
+                    checklist.
                   </span>
                 </li>
               </ul>
             </div>
+          </div>
+
+          {/* 7. Interactive Study Upgrades (Jargon Bubbles & Shimmering Preview Cards) */}
+          <div className="md:col-span-2 bg-white rounded-2xl border border-emerald-200 p-5 shadow-2xs">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-ambulance-green flex items-center justify-center shrink-0">
+                <Sparkles className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-ambulance-green">
+                    7. Interactive Study Upgrades
+                  </span>
+                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold uppercase bg-nhs-warmYellow text-slate-950">
+                    New
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                  Plain-English Jargon Bubbles &amp; Shimmering AI Preview Cards
+                </h3>
+              </div>
+            </div>
+
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+              <li className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+                <CheckCircle2
+                  className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong>Tap-to-Define Jargon &amp; Acronyms:</strong> Subtly dotted medical
+                  terms and UK acronyms across every tab open a plain-English definition bubble—try
+                  tapping <GlossaryText text="hypovolaemia, NEWS2, or SOCRATES" /> right here.
+                </span>
+              </li>
+              <li className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+                <CheckCircle2
+                  className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong>Tap or Press Enter ↵ to Generate:</strong> Whenever a medication,
+                  condition, or 999 presentation isn&apos;t in the built-in library, an interactive
+                  shimmering preview card appears—tap anywhere on the card or press{' '}
+                  <code>Enter ↵</code> to generate it with Gemini AI.
+                </span>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -374,6 +442,14 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onClose }) => {
           </button>
         </div>
       </main>
+
+      <Footer
+        isToxicityMode={false}
+        latestVersion={latestVersion}
+        hasUnreadUpdates={hasUnreadUpdates}
+        onOpenFeedback={onOpenFeedback}
+        onOpenUpdates={onOpenUpdates}
+      />
     </div>
   );
 };

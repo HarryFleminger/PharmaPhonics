@@ -12,7 +12,7 @@ import { FeedbackCategory, submitFeedback } from '../services/analyticsService';
 interface FeedbackModalProps {
   isOpen: boolean;
   isToxicityMode?: boolean;
-  activeSection: 'medications' | 'assessments' | 'conditions';
+  activeSection: 'medications' | 'assessments' | 'conditions' | 'guide';
   onClose: () => void;
 }
 

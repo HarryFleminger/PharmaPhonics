@@ -930,10 +930,13 @@ export function App() {
     [activeSection]
   );
 
-  const handleOpenFeedback = useCallback((source: 'footer' | 'updates_modal') => {
-    setIsFeedbackModalOpen(true);
-    trackEvent('feedback_modal_opened', { source });
-  }, []);
+  const handleOpenFeedback = useCallback(
+    (source: 'footer' | 'updates_modal' | 'welcome_guide') => {
+      setIsFeedbackModalOpen(true);
+      trackEvent('feedback_modal_opened', { source });
+    },
+    []
+  );
 
   const handleOpenUpdates = useCallback(() => {
     setIsUpdatesModalOpen(true);
@@ -948,8 +951,28 @@ export function App() {
 
   return (
     <ClinicalGlossaryProvider>
+      {/* Anonymous User Feedback Modal */}
+      <FeedbackModal
+        isOpen={isFeedbackModalOpen}
+        isToxicityMode={!isGuideOpen && activeSection === 'medications' && isToxicityMode}
+        activeSection={isGuideOpen ? 'guide' : activeSection}
+        onClose={() => setIsFeedbackModalOpen(false)}
+      />
+
+      {/* Release Notes / Update Log Modal */}
+      <UpdatesModal
+        isOpen={isUpdatesModalOpen}
+        isToxicityMode={!isGuideOpen && activeSection === 'medications' && isToxicityMode}
+        onClose={() => setIsUpdatesModalOpen(false)}
+        onOpenFeedback={() => handleOpenFeedback('updates_modal')}
+      />
+
       {isGuideOpen && (
         <WelcomePage
+          latestVersion={LATEST_CHANGELOG_VERSION}
+          hasUnreadUpdates={hasUnreadUpdates}
+          onOpenFeedback={() => handleOpenFeedback('welcome_guide')}
+          onOpenUpdates={handleOpenUpdates}
           onClose={() => {
             setIsGuideOpen(false);
             trackPageView(getSectionVirtualPath(activeSection));
@@ -984,22 +1007,6 @@ export function App() {
         confirmLabel="Got It, Play Audio"
         onConfirm={handleConfirmVoiceModal}
         onClose={handleCloseVoiceModal}
-      />
-
-      {/* Anonymous User Feedback Modal */}
-      <FeedbackModal
-        isOpen={isFeedbackModalOpen}
-        isToxicityMode={activeSection === 'medications' && isToxicityMode}
-        activeSection={activeSection}
-        onClose={() => setIsFeedbackModalOpen(false)}
-      />
-
-      {/* Release Notes / Update Log Modal */}
-      <UpdatesModal
-        isOpen={isUpdatesModalOpen}
-        isToxicityMode={activeSection === 'medications' && isToxicityMode}
-        onClose={() => setIsUpdatesModalOpen(false)}
-        onOpenFeedback={() => handleOpenFeedback('updates_modal')}
       />
 
       <Header
