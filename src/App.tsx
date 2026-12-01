@@ -198,9 +198,9 @@ export function App() {
     if (!themeColorMeta) return;
     themeColorMeta.setAttribute(
       'content',
-      activeSection === 'medications' && isToxicityMode ? '#be123c' : '#006747'
+      !isGuideOpen && activeSection === 'medications' && isToxicityMode ? '#be123c' : '#006747'
     );
-  }, [activeSection, isToxicityMode]);
+  }, [activeSection, isToxicityMode, isGuideOpen]);
 
   useEffect(() => {
     if (hasTrackedAppOpenRef.current) return;

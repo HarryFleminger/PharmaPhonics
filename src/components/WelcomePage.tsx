@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Stethoscope,
   HeartPulse,
@@ -8,7 +8,7 @@ import {
   Volume2,
   ArrowLeft,
   CheckCircle2,
-  Sparkles,
+  BookOpen,
 } from 'lucide-react';
 import { Footer } from './Footer';
 import { GlossaryText } from './ClinicalGlossary';
@@ -28,10 +28,27 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   onOpenUpdates,
   onClose,
 }) => {
+  const [isAtTop, setIsAtTop] = useState(true);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const handleScroll = () => {
+      setIsAtTop(window.scrollY <= 2);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      {/* Top Hero Banner */}
-      <header className="bg-ambulance-green text-white border-b-4 border-nhs-warmYellow shadow-md">
+      {/* Top Hero Banner — sticky when at scroll top so iOS status bar/notch matches Header.tsx */}
+      <header
+        className={`bg-ambulance-green text-white border-b-4 border-nhs-warmYellow shadow-md z-30 ${
+          isAtTop ? 'sticky top-0' : ''
+        }`}
+      >
         <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6 sm:py-10">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="inline-flex items-center gap-2.5">
@@ -96,7 +113,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
 
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
                 Browse <strong>100+ pre-loaded UK emergency and community medications</strong> across
-                10 Quick Categories or search <strong>1,500+ UK BNF drugs and brands</strong>.
+                10 Quick Categories or search{' '}
+                <GlossaryText text="1,500+ UK BNF drugs and brands." />
               </p>
 
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
@@ -106,9 +124,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>On-Scene Context:</strong> Plain-English summary of why a drug is
-                    prescribed and key pre-hospital considerations (bleeding risks, masked
-                    tachycardia, postural hypotension, hypoglycaemia).
+                    <strong>On-Scene Context:</strong>{' '}
+                    <GlossaryText text="Plain-English summary of why a drug is prescribed and key pre-hospital considerations (bleeding risks, masked tachycardia, postural hypotension, hypoglycaemia)." />
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -167,9 +184,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Thresholds, Vital Signs &amp; TOXBASE:</strong> Compare against known
-                    toxic thresholds, expected clinical overdose presentations, and 1-tap TOXBASE
-                    links.
+                    <strong>Thresholds, Vital Signs &amp; TOXBASE:</strong>{' '}
+                    <GlossaryText text="Compare against known toxic thresholds, expected clinical overdose presentations, and 1-tap TOXBASE links." />
                   </span>
                 </li>
               </ul>
@@ -257,9 +273,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Holistic Profile &amp; PII Scrubbing:</strong> Expands UK brand names
-                    into their active ingredients, automatically scrubs patient identifiers from
-                    pasted text locally, and summarises likely PMH and on-scene considerations.
+                    <strong>Holistic Profile &amp; Privacy Guard:</strong>{' '}
+                    <GlossaryText text="Expands UK brand names into their active ingredients, scrubs patient identifiers locally from pasted text, and summarises likely PMH and on-scene considerations." />
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -268,9 +283,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Polypharmacy &amp; Overdose Red Flags:</strong> Highlights dangerous
-                    drug-drug interactions, duplicate active ingredients across products, and
-                    mixed-overdose vital sign/ECG red flags.
+                    <strong>Polypharmacy &amp; Overdose Red Flags:</strong>{' '}
+                    <GlossaryText text="Highlights dangerous drug-drug interactions, duplicate active ingredients across products, and mixed-overdose vital sign or ECG red flags." />
                   </span>
                 </li>
               </ul>
@@ -308,10 +322,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   />
                   <span>
                     <strong>Instant 999 Call-Outs:</strong> Browse{' '}
-                    <strong>Common 999 Call-Outs</strong> and 7 clinical categories, or search UK
-                    abbreviations (<code>cp</code>, <code>sob</code>, <code>tloc</code>,{' '}
-                    <code>fast</code>, <code>dka</code>, <code>ces</code>) instantaneously with zero
-                    API tokens.
+                    <strong>Common 999 Call-Outs</strong> and 7 clinical categories, or{' '}
+                    <GlossaryText text="search UK abbreviations (CP, SOB, TLOC, FAST, DKA, CES) instantaneously." />
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -320,9 +332,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Custom AI Checklists:</strong> Search any unlisted presentation or
-                    informal description to preview and generate a locally cached pocketbook
-                    checklist in seconds.
+                    <strong>Custom AI Checklists:</strong> Search any unlisted presentation,
+                    symptom, or informal description to generate a pocketbook checklist in seconds.
                   </span>
                 </li>
               </ul>
@@ -349,8 +360,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
               <p className="text-sm text-slate-600 leading-relaxed mb-3">
                 Open the <strong>Conditions</strong> tab to quickly refresh{' '}
                 <strong>Common Conditions</strong> or <strong>Uncommon &amp; Complex PMH</strong>{' '}
-                (e.g. <em>Motor Neurone Disease (MND)</em>, <em>Addison&apos;s</em>, <em>PoTS</em>,
-                or <em>Myasthenia Gravis</em>).
+                (e.g. <GlossaryText text="MND, Addison's, PoTS, or Myasthenia Gravis" />).
               </p>
 
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
@@ -360,9 +370,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Clear Clinical Breakdown:</strong> Covers What It Is, Pathophysiology,
-                    Symptoms &amp; Typical Baseline (including patient devices and emergency cards),
-                    Treatments, and Acute Complications in British NHS terminology.
+                    <strong>Clear Clinical Breakdown:</strong>{' '}
+                    <GlossaryText text="Covers What It Is, Pathophysiology, Symptoms & Typical Baseline (including devices and NHS emergency cards), Treatments, and Acute Complications in UK NHS terminology." />
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -371,62 +380,64 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    <strong>Audio, Meds &amp; 999 Cross-Links:</strong> Hear British English
-                    pronunciation, tap any <strong>Common Medication</strong> pill to open its BNF
-                    card, or tap <strong>999 Assessment</strong> to jump straight to its bedside
-                    checklist.
+                    <strong>Audio, Meds &amp; 999 Cross-Links:</strong>{' '}
+                    <GlossaryText text="Hear British English pronunciation, tap any Common Medication pill to open its BNF card, or tap 999 Assessment to jump straight to its bedside checklist." />
                   </span>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* 7. Interactive Study Upgrades (Jargon Bubbles & Shimmering Preview Cards) */}
-          <div className="md:col-span-2 bg-white rounded-2xl border border-emerald-200 p-5 shadow-2xs">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-ambulance-green flex items-center justify-center shrink-0">
-                <Sparkles className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-ambulance-green">
-                    7. Interactive Study Upgrades
-                  </span>
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold uppercase bg-nhs-warmYellow text-slate-950">
-                    New
-                  </span>
+          {/* 7. Tap-to-Define Jargon & LAS / NHS Abbreviations */}
+          <div className="bg-white rounded-2xl border border-emerald-200 p-5 shadow-2xs flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-ambulance-green flex items-center justify-center shrink-0">
+                  <BookOpen className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
-                  Plain-English Jargon Bubbles &amp; Shimmering AI Preview Cards
-                </h3>
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-ambulance-green">
+                      7. Plain-English Clinical Glossary
+                    </span>
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold uppercase bg-nhs-warmYellow text-slate-950">
+                      New
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                    Tap-to-Define Jargon &amp; LAS / NHS Abbreviations
+                  </h3>
+                </div>
               </div>
-            </div>
 
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
-              <li className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200/80 p-3">
-                <CheckCircle2
-                  className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong>Tap-to-Define Jargon &amp; Acronyms:</strong> Subtly dotted medical
-                  terms and UK acronyms across every tab open a plain-English definition bubble—try
-                  tapping <GlossaryText text="hypovolaemia, NEWS2, or SOCRATES" /> right here.
-                </span>
-              </li>
-              <li className="flex items-start gap-2 rounded-xl bg-slate-50 border border-slate-200/80 p-3">
-                <CheckCircle2
-                  className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span>
-                  <strong>Tap or Press Enter ↵ to Generate:</strong> Whenever a medication,
-                  condition, or 999 presentation isn&apos;t in the built-in library, an interactive
-                  shimmering preview card appears—tap anywhere on the card or press{' '}
-                  <code>Enter ↵</code> to generate it with Gemini AI.
-                </span>
-              </li>
-            </ul>
+              <p className="text-sm text-slate-600 leading-relaxed mb-3">
+                <GlossaryText text="Spot any subtly dotted medical term or UK LAS / NHS acronym across MedSpeak? Tap it to open an instant plain-English definition bubble." />
+              </p>
+
+              <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong>Instant Plain-English Bubbles:</strong> Works across Medications,
+                    Prescription scans, Assessments, and Conditions without losing your place.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong>Try It Right Here:</strong> Tap{' '}
+                    <GlossaryText text="hypovolaemia, NEWS2, SOCRATES, ATMIST, ASHICE, ReSPECT, ROSC, or CES" />{' '}
+                    for instant plain-English explanations and full expansions.
+                  </span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 

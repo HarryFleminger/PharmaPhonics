@@ -260,19 +260,19 @@ export const CLINICAL_GLOSSARY: GlossaryEntry[] = [
     caseSensitive: true,
   },
   {
-    term: 'PEARL',
-    expansion: 'Pupils Equal And Reactive to Light',
+    term: 'PEARL / PERRLA',
+    expansion: 'Pupils Equal And (Round,) Reactive to Light (and Accommodation)',
     definition:
-      'Normal eye check finding meaning both pupils are the same size and shrink normally when a torch shines into them.',
-    patterns: ['PEARL'],
+      'Normal eye check finding meaning both pupils are the same size, round, and shrink normally when a torch shines into them.',
+    patterns: ['PERRLA', 'PERRL', 'PEARL'],
     caseSensitive: true,
   },
   {
-    term: 'T-LOC',
+    term: 'TLOC / T-LOC',
     expansion: 'Transient Loss of Consciousness',
     definition:
       'A brief blackout or faint with spontaneous recovery — can be harmless (vasovagal faint) or a warning sign of a serious heart rhythm problem.',
-    patterns: ['T-LOC'],
+    patterns: ['T-LOC', 'TLOC'],
     caseSensitive: true,
   },
   {
@@ -308,11 +308,11 @@ export const CLINICAL_GLOSSARY: GlossaryEntry[] = [
     caseSensitive: true,
   },
   {
-    term: 'A&E',
-    expansion: 'Accident & Emergency (Emergency Department)',
+    term: 'A&E / ED',
+    expansion: 'Accident & Emergency / Emergency Department',
     definition:
       'Hospital Emergency Department receiving urgent and life-threatening 999 presentations.',
-    patterns: ['A&E'],
+    patterns: ['A&E', 'ED'],
     caseSensitive: true,
   },
   {
@@ -385,6 +385,670 @@ export const CLINICAL_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Resuscitation Council UK guidelines for cardiac arrest management involving defibrillation, airway care, IV/IO access, and resuscitation drugs.',
     patterns: ['ALS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'LAS',
+    expansion: 'London Ambulance Service',
+    definition:
+      'The NHS ambulance trust serving Greater London — many UK ambulance abbreviations, patient pathways, and crew grade titles follow LAS and NHS England conventions.',
+    patterns: ['LAS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'NHS',
+    expansion: 'National Health Service',
+    definition:
+      'The UK’s publicly funded healthcare system covering 999 ambulance trusts, GPs, urgent treatment centres, and hospital services.',
+    patterns: ['NHS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'EMT',
+    expansion: 'Emergency Medical Technician',
+    definition:
+      'Pre-hospital ambulance clinician trained in primary/secondary assessment, BLS, airway adjuncts, and core emergency drugs alongside paramedics.',
+    patterns: ['EMTs', 'EMT'],
+    caseSensitive: true,
+  },
+  {
+    term: 'AAP',
+    expansion: 'Associate Ambulance Practitioner',
+    definition:
+      'Level 4 ambulance clinician role (commonly used alongside EMT) trained in emergency clinical assessment, observations, and core pre-hospital interventions.',
+    patterns: ['AAPs', 'AAP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ECA',
+    expansion: 'Emergency Care Assistant',
+    definition:
+      'Ambulance crew clinician supporting paramedics and EMTs with observations, CPR, defibrillation, trauma care, and safe driving/extraction.',
+    patterns: ['ECAs', 'ECA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'NQP',
+    expansion: 'Newly Qualified Paramedic',
+    definition:
+      'Registered paramedic in their first 1–2 years post-registration, completing supervised consolidation and clinical support.',
+    patterns: ['NQPs', 'NQP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'APP',
+    expansion: 'Advanced Paramedic Practitioner',
+    definition:
+      'Senior specialist paramedic (in Urgent Care or Critical Care, APP-UC / APP-CC) with advanced prescribing, diagnostics, or critical care interventions.',
+    patterns: ['APP-CC', 'APP-UC', 'APP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HEMS',
+    expansion: 'Helicopter Emergency Medical Service (Air Ambulance)',
+    definition:
+      'Doctor-and-paramedic critical care team dispatched by helicopter or rapid response car for severe trauma, cardiac arrest, or pre-hospital anaesthesia.',
+    patterns: ['HEMS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HART',
+    expansion: 'Hazardous Area Response Team',
+    definition:
+      'Specialist ambulance paramedics trained and equipped for high-risk scenes (heights, confined spaces, water rescue, CBRN, or major incidents).',
+    patterns: ['HART'],
+    caseSensitive: true,
+  },
+  {
+    term: 'FRU / RRV',
+    expansion: 'Fast Response Unit / Rapid Response Vehicle',
+    definition:
+      'Solo-crewed ambulance car carrying clinical response equipment to reach high-acuity 999 calls quickly before a double-crewed ambulance arrives.',
+    patterns: ['FRU', 'RRV'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HALO',
+    expansion: 'Hospital Ambulance Liaison Officer',
+    definition:
+      'Senior ambulance clinician stationed at busy Emergency Departments to coordinate pre-alerts, offload flow, and ambulance turnaround.',
+    patterns: ['HALO'],
+    caseSensitive: true,
+  },
+  {
+    term: 'EOC',
+    expansion: 'Emergency Operations Centre',
+    definition:
+      'Ambulance control room where 999 call handlers, dispatchers, and clinical assessment staff triage and allocate crews.',
+    patterns: ['EOC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'CAD',
+    expansion: 'Computer-Aided Dispatch',
+    definition:
+      'Control-room job log displayed on the vehicle MDT showing call category, address, caller notes, and timestamps.',
+    patterns: ['CAD'],
+    caseSensitive: true,
+  },
+  {
+    term: 'AMPDS / MPDS',
+    expansion: 'Advanced Medical Priority Dispatch System',
+    definition:
+      'Structured 999 telephone triage system used by ambulance control rooms to prioritise urgency (Categories 1–4) from caller answers.',
+    patterns: ['AMPDS', 'MPDS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ePRF / PRF',
+    expansion: 'Electronic Patient Report Form / Patient Report Form',
+    definition:
+      'The official ambulance clinical record documenting history, observations, capacity, treatments given, and referral or handover details.',
+    patterns: ['ePRF', 'PRF'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ASHICE',
+    expansion: 'Age, Sex, History, Injuries/Illness, Condition, ETA',
+    definition:
+      'Standard UK ambulance radio/telephone pre-alert format used to warn hospital A&E teams ahead of an acutely unwell or trauma patient.',
+    patterns: ['ASHICE'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SBAR',
+    expansion: 'Situation, Background, Assessment, Recommendation',
+    definition:
+      'Structured clinical handover framework used when escalating or handing over patients to hospital clinicians, GPs, or control.',
+    patterns: ['SBAR'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SAMPLE',
+    expansion: 'Signs/Symptoms, Allergies, Medications, Past Medical History, Last Oral Intake, Events',
+    definition:
+      'Core pre-hospital history-taking mnemonic ensuring allergies, regular meds, medical background, and event triggers are covered quickly.',
+    patterns: ['SAMPLE'],
+    caseSensitive: true,
+  },
+  {
+    term: 'OPQRST',
+    expansion: 'Onset, Provocation/Palliation, Quality, Region/Radiation, Severity, Time',
+    definition:
+      'Focused pain and symptom history mnemonic (similar to SOCRATES) used to characterise acute complaints.',
+    patterns: ['OPQRST'],
+    caseSensitive: true,
+  },
+  {
+    term: 'METHANE',
+    expansion: 'Major Incident, Exact Location, Type, Hazards, Access, Number/Severity of Casualties, Emergency Services',
+    definition:
+      'JESIP major-incident reporting mnemonic used by the first emergency responders on scene to update control cleanly.',
+    patterns: ['METHANE'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ETA',
+    expansion: 'Estimated Time of Arrival',
+    definition:
+      'Expected arrival time given during hospital pre-alerts or backup requests.',
+    patterns: ['ETA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ROSC',
+    expansion: 'Return of Spontaneous Circulation',
+    definition:
+      'Restoration of an organised, pulse-producing heartbeat after cardiac arrest resuscitation — requires post-resuscitation care and 12-lead ECG.',
+    patterns: ['ROSC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ROLE',
+    expansion: 'Recognition of Life Extinct',
+    definition:
+      'Formal clinical assessment and checklist confirming irreversible death on scene where resuscitation is futile or contraindicated.',
+    patterns: ['ROLE'],
+    caseSensitive: true,
+  },
+  {
+    term: 'BLS',
+    expansion: 'Basic Life Support',
+    definition:
+      'Immediate CPR (chest compressions and rescue breaths) and early defibrillation without advanced airway or IV drug interventions.',
+    patterns: ['BLS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ILS',
+    expansion: 'Immediate Life Support',
+    definition:
+      'Intermediate resuscitation training bridging BLS and ALS, including airway adjuncts, i-gel insertion, and safe defibrillation.',
+    patterns: ['ILS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'CPR',
+    expansion: 'Cardiopulmonary Resuscitation',
+    definition:
+      'Emergency chest compressions and ventilations given during cardiac arrest to maintain blood flow to the brain and heart.',
+    patterns: ['CPR'],
+    caseSensitive: true,
+  },
+  {
+    term: 'AED',
+    expansion: 'Automated External Defibrillator',
+    definition:
+      'Portable defibrillator that analyses the heart rhythm automatically and guides shock delivery for VF or pulseless VT.',
+    patterns: ['AED'],
+    caseSensitive: true,
+  },
+  {
+    term: 'BVM',
+    expansion: 'Bag-Valve-Mask',
+    definition:
+      'Hand-held self-inflating bag with mask or airway attachment used to deliver manual rescue breaths and oxygen.',
+    patterns: ['BVM'],
+    caseSensitive: true,
+  },
+  {
+    term: 'OPA',
+    expansion: 'Oropharyngeal Airway (Guedel Airway)',
+    definition:
+      'Curved rigid plastic mouth airway keeping the tongue clear of the throat in completely unresponsive patients without a gag reflex.',
+    patterns: ['OPA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SGA / i-gel',
+    expansion: 'Supraglottic Airway',
+    definition:
+      'Soft anatomical airway mask (most commonly i-gel in UK ambulance services) seated above the vocal cords for hands-free ventilation.',
+    patterns: ['SGA', 'i-gel'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ETT',
+    expansion: 'Endotracheal Tube',
+    definition:
+      'Cuffed breathing tube passed directly through the vocal cords into the windpipe to secure the airway definitively.',
+    patterns: ['ETT'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PGD',
+    expansion: 'Patient Group Direction',
+    definition:
+      'Legal NHS framework permitting registered paramedics to supply and administer specified medicines under set clinical criteria without an individual prescription.',
+    patterns: ['PGDs', 'PGD'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MHRA',
+    expansion: 'Medicines and Healthcare products Regulatory Agency',
+    definition:
+      'The UK government regulator responsible for drug safety alerts, recalls, and medicine licensing.',
+    patterns: ['MHRA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HCPC',
+    expansion: 'Health and Care Professions Council',
+    definition:
+      'The UK statutory regulator that maintains the paramedic register and sets professional conduct and proficiency standards.',
+    patterns: ['HCPC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MHA',
+    expansion: 'Mental Health Act 1983',
+    definition:
+      'UK law governing compulsory assessment and treatment of severe mental illness when a person is at risk and unable or unwilling to consent.',
+    patterns: ['MHA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'Section 136 (s136)',
+    expansion: 'Mental Health Act Section 136',
+    definition:
+      'Police power to move a person in acute mental health crisis from a public place to a safe place of assessment (after ruling out urgent medical emergencies).',
+    patterns: ['Section 136', 'S136', 's136'],
+    caseSensitive: true,
+  },
+  {
+    term: 'Section 135 (s135)',
+    expansion: 'Mental Health Act Section 135',
+    definition:
+      'Court warrant allowing police and mental health professionals to enter a private home to assess someone believed to be at urgent mental health risk.',
+    patterns: ['Section 135', 'S135', 's135'],
+    caseSensitive: true,
+  },
+  {
+    term: 'LPA',
+    expansion: 'Lasting Power of Attorney (Health & Welfare)',
+    definition:
+      'Registered legal authority allowing a named person to make medical decisions ONLY if the patient lacks mental capacity.',
+    patterns: ['LPA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ADRT',
+    expansion: 'Advance Decision to Refuse Treatment',
+    definition:
+      'Legally binding document written while having capacity stating specific treatments a person refuses if they lose capacity later.',
+    patterns: ['ADRT'],
+    caseSensitive: true,
+  },
+  {
+    term: 'IMCA',
+    expansion: 'Independent Mental Capacity Advocate',
+    definition:
+      'Independent statutory advocate appointed to represent a person lacking capacity who has no family or friends to consult.',
+    patterns: ['IMCA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'UCP / CMC',
+    expansion: 'Urgent Care Plan / Coordinate My Care',
+    definition:
+      'Shared NHS digital care plan (used across London) visible to 999 crews showing baselines, escalation wishes, ReSPECT, and emergency contacts.',
+    patterns: ['UCP', 'CMC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PPCI',
+    expansion: 'Primary Percutaneous Coronary Intervention',
+    definition:
+      'Immediate emergency heart catheterisation ("primary PCI" / Heart Attack Centre pathway) to unblock a STEMI coronary artery.',
+    patterns: ['PPCI', 'pPCI'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HASU',
+    expansion: 'Hyper-Acute Stroke Unit',
+    definition:
+      'Specialist NHS 24/7 stroke centre (used in London and major cities) providing immediate CT brain scanning, thrombolysis, and thrombectomy.',
+    patterns: ['HASU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ASU',
+    expansion: 'Acute Stroke Unit',
+    definition:
+      'Hospital stroke ward managing ongoing inpatient recovery and secondary prevention after hyper-acute treatment.',
+    patterns: ['ASU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MTC',
+    expansion: 'Major Trauma Centre',
+    definition:
+      'Specialist tertiary hospital equipped 24/7 for life- or limb-threatening severe injuries (e.g. major bleeds, severe head/spinal/pelvic trauma).',
+    patterns: ['MTC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'TU',
+    expansion: 'Trauma Unit',
+    definition:
+      'Local acute hospital within a regional trauma network able to manage moderate trauma or stabilise unstable patients before MTC transfer.',
+    patterns: ['TU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'UTC / UCC',
+    expansion: 'Urgent Treatment Centre / Urgent Care Centre',
+    definition:
+      'NHS walk-in/referral clinic treating urgent but non-life-threatening illnesses and minor injuries without needing full A&E.',
+    patterns: ['UTC', 'UCC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MIU',
+    expansion: 'Minor Injuries Unit',
+    definition:
+      'Nurse- or practitioner-led NHS unit managing sprains, minor limb fractures, simple cuts, and superficial burns.',
+    patterns: ['MIU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SDEC',
+    expansion: 'Same Day Emergency Care',
+    definition:
+      'Direct hospital ambulatory assessment unit allowing stable patients to receive bloods, scans, and specialist review and go home the same day.',
+    patterns: ['SDEC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'AMU / MAU / EAU',
+    expansion: 'Acute Medical / Medical Assessment / Emergency Assessment Unit',
+    definition:
+      'Short-stay hospital admissions ward receiving GP-referred or emergency medical patients for rapid diagnostic workup.',
+    patterns: ['AMU', 'MAU', 'EAU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SAU',
+    expansion: 'Surgical Assessment Unit',
+    definition:
+      'Rapid-assessment hospital unit for acute surgical problems such as suspected appendicitis, bowel obstruction, or cholecystitis.',
+    patterns: ['SAU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'CCU',
+    expansion: 'Coronary Care Unit',
+    definition:
+      'Specialist cardiac monitoring ward caring for acute heart attacks, dangerous arrhythmias, and severe heart failure.',
+    patterns: ['CCU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HDU',
+    expansion: 'High Dependency Unit',
+    definition:
+      'Level 2 critical care ward providing close monitoring and single-organ support (such as NIV or vasopressors) between general ward and ICU.',
+    patterns: ['HDU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PICU / NICU',
+    expansion: 'Paediatric / Neonatal Intensive Care Unit',
+    definition:
+      'Specialist intensive care units for critically unwell children (PICU) or newborn/premature babies (NICU).',
+    patterns: ['PICU', 'NICU'],
+    caseSensitive: true,
+  },
+  {
+    term: 'GP',
+    expansion: 'General Practitioner',
+    definition:
+      'Community family doctor providing primary medical care, chronic disease reviews, and urgent community referrals.',
+    patterns: ['GPs', 'GP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'OOH',
+    expansion: 'Out of Hours Service',
+    definition:
+      'Evening, overnight, and weekend NHS primary care doctors and clinicians reached via 111 or ambulance referral lines.',
+    patterns: ['OOH'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HCP',
+    expansion: 'Healthcare Professional',
+    definition:
+      'Any registered clinician (doctor, nurse, midwife, pharmacist, or allied health professional) — often refers to HCP-booked ambulance transfers.',
+    patterns: ['HCPs', 'HCP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'DN',
+    expansion: 'District Nurse',
+    definition:
+      'Community NHS nurse visiting housebound patients for wound care, catheters, injections, and end-of-life symptom support.',
+    patterns: ['DNs', 'DN'],
+    caseSensitive: true,
+  },
+  {
+    term: 'UCR',
+    expansion: 'Urgent Community Response',
+    definition:
+      'Rapid 2-hour NHS community multidisciplinary team supporting frail patients at home to avoid unnecessary hospital admission.',
+    patterns: ['UCR'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PC',
+    expansion: 'Presenting Complaint',
+    definition:
+      'The main symptom or reason the patient called 999 or is seeking urgent help today.',
+    patterns: ['PC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HPC',
+    expansion: 'History of Presenting Complaint',
+    definition:
+      'The detailed timeline of how today’s main symptom started, changed, and responded to anything the patient tried.',
+    patterns: ['HPC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'DHx',
+    expansion: 'Drug History (Medication History)',
+    definition:
+      'Full list of the patient’s regular prescription drugs, over-the-counter medicines, herbal products, and recent dose changes.',
+    patterns: ['DHx', 'MHx'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SHx',
+    expansion: 'Social History',
+    definition:
+      'Home setup, mobility baseline, carers/family support, smoking, alcohol, and safeguarding context.',
+    patterns: ['SHx'],
+    caseSensitive: true,
+  },
+  {
+    term: 'FHx',
+    expansion: 'Family History',
+    definition:
+      'Relevant conditions running in close blood relatives (such as early heart attacks, sudden unexplained death, diabetes, or clotting disorders).',
+    patterns: ['FHx'],
+    caseSensitive: true,
+  },
+  {
+    term: 'NKDA',
+    expansion: 'No Known Drug Allergies',
+    definition:
+      'Patient has no documented allergies or adverse reactions to medications.',
+    patterns: ['NKDA', 'NKA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'NOK',
+    expansion: 'Next of Kin',
+    definition:
+      'Closest named relative, partner, or emergency contact for updates and practical support.',
+    patterns: ['NOK'],
+    caseSensitive: true,
+  },
+  {
+    term: 'DNA',
+    expansion: 'Did Not Attend',
+    definition:
+      'Patient missed a scheduled clinic or hospital appointment.',
+    patterns: ['DNA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'D&V',
+    expansion: 'Diarrhoea and Vomiting',
+    definition:
+      'Gastroenteritis symptoms causing fluid and electrolyte loss, dehydration, and risk of acute kidney injury in frail patients.',
+    patterns: ['D&V'],
+    caseSensitive: true,
+  },
+  {
+    term: 'CP',
+    expansion: 'Chest Pain',
+    definition:
+      'Common ambulance CAD/handover shorthand for chest pain — requires structured assessment for ACS, PE, aortic dissection, pneumothorax, or MSK causes.',
+    patterns: ['CP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'DIB',
+    expansion: 'Difficulty in Breathing',
+    definition:
+      'Standard 999 dispatch/crew shorthand for acute breathlessness or respiratory distress.',
+    patterns: ['DIB'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SOBOE / SOBAR',
+    expansion: 'Shortness of Breath On Exertion / At Rest',
+    definition:
+      'Shorthand showing whether breathlessness happens only on walking/stairs (SOBOE) or even when sitting still (SOBAR — higher severity).',
+    patterns: ['SOBOE', 'SOBAR'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MAP',
+    expansion: 'Mean Arterial Pressure',
+    definition:
+      'Average driving blood pressure perfusing vital organs across each heartbeat (normally ~70–100 mmHg; <65 mmHg risks organ hypoperfusion).',
+    patterns: ['MAP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'DBP',
+    expansion: 'Diastolic Blood Pressure',
+    definition:
+      'The bottom blood pressure number measuring artery pressure while the heart relaxes between beats.',
+    patterns: ['DBP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'CBG / BSL',
+    expansion: 'Capillary Blood Glucose / Blood Sugar Level',
+    definition:
+      'Fingerprick blood glucose measurement in mmol/L (also commonly called BM in the UK).',
+    patterns: ['CBG', 'BSL'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HI',
+    expansion: 'Head Injury',
+    definition:
+      'Any blunt or penetrating trauma to the head — always screen for anticoagulants, GCS drop, vomiting, amnesia, and C-spine risk.',
+    patterns: ['HI'],
+    caseSensitive: true,
+  },
+  {
+    term: 'TBI',
+    expansion: 'Traumatic Brain Injury',
+    definition:
+      'Brain injury caused by external force, where preventing hypoxia and low BP is critical to stop secondary brain damage.',
+    patterns: ['TBI'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ICP',
+    expansion: 'Intracranial Pressure',
+    definition:
+      'Pressure inside the skull — rising ICP causes falling consciousness, vomiting, unequal/dilated pupils, high BP with slow HR (Cushing’s triad).',
+    patterns: ['ICP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MOI',
+    expansion: 'Mechanism of Injury',
+    definition:
+      'How an injury happened (speed, fall height, impact direction) — predicts hidden internal injuries even before symptoms appear.',
+    patterns: ['MOI'],
+    caseSensitive: true,
+  },
+  {
+    term: 'FOOSH',
+    expansion: 'Fall Onto an Outstretched Hand',
+    definition:
+      'Classic trauma mechanism causing wrist fractures (Colles/scaphoid), elbow dislocations, or collarbone fractures.',
+    patterns: ['FOOSH'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MILS',
+    expansion: 'Manual In-Line Stabilisation',
+    definition:
+      'Gently holding a trauma patient’s head and neck steady in neutral alignment to protect the cervical spine while airway or collar care is done.',
+    patterns: ['MILS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'BE-FAST',
+    expansion: 'Balance, Eyes, Face, Arms, Speech, Time',
+    definition:
+      'Extended stroke screening check adding sudden loss of Balance and Eyes/visual changes alongside FAST to catch posterior strokes.',
+    patterns: ['BE-FAST', 'BEFAST'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PEWS',
+    expansion: 'Paediatric Early Warning Score',
+    definition:
+      'Age-specific NHS scoring chart for children’s vital signs, work of breathing, and behaviour to spot deterioration early.',
+    patterns: ['PEWS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MEOWS',
+    expansion: 'Modified Early Obstetric Warning Score',
+    definition:
+      'Maternity observation scoring chart adjusted for pregnancy physiology to detect sepsis, pre-eclampsia, or haemorrhage early.',
+    patterns: ['MEOWS'],
     caseSensitive: true,
   },
 
@@ -594,6 +1258,30 @@ export const CLINICAL_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Open-heart bypass surgery (leaving a vertical chest scar) using grafted vessels to route blood around blocked coronary arteries.',
     patterns: ['CABG'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HTN',
+    expansion: 'Hypertension (High Blood Pressure)',
+    definition:
+      'Common NHS shorthand for persistently raised blood pressure.',
+    patterns: ['HTN'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PVD / PAD',
+    expansion: 'Peripheral Vascular / Arterial Disease',
+    definition:
+      'Narrowing of arteries in the legs or feet reducing blood flow — causes cramping leg pain on walking, cold pale feet, and weak/absent pedal pulses.',
+    patterns: ['PVD', 'PAD'],
+    caseSensitive: true,
+  },
+  {
+    term: 'HF / HFrEF / HFpEF',
+    expansion: 'Heart Failure (Reduced / Preserved Ejection Fraction)',
+    definition:
+      'Shorthand for chronic heart failure where the heart pumps weakly (HFrEF) or is too stiff to fill well (HFpEF).',
+    patterns: ['HFrEF', 'HFpEF', 'HF'],
     caseSensitive: true,
   },
   {
@@ -919,6 +1607,38 @@ export const CLINICAL_GLOSSARY: GlossaryEntry[] = [
     caseSensitive: true,
   },
   {
+    term: 'LRTI',
+    expansion: 'Lower Respiratory Tract Infection',
+    definition:
+      'Chest infection affecting the windpipe, bronchi, or lung tissue (such as acute bronchitis or pneumonia).',
+    patterns: ['LRTIs', 'LRTI'],
+    caseSensitive: true,
+  },
+  {
+    term: 'CAP / HAP',
+    expansion: 'Community-Acquired / Hospital-Acquired Pneumonia',
+    definition:
+      'Lung infection caught outside hospital (CAP) or developing 48+ hours after hospital admission (HAP, often needing stronger antibiotics).',
+    patterns: ['CAP', 'HAP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'IECOPD',
+    expansion: 'Infective Exacerbation of COPD',
+    definition:
+      'Sudden worsening of COPD breathlessness, cough, and sputum triggered by a chest infection.',
+    patterns: ['IECOPD'],
+    caseSensitive: true,
+  },
+  {
+    term: 'OSA',
+    expansion: 'Obstructive Sleep Apnoea',
+    definition:
+      'Repeated upper-airway collapse during sleep causing loud snoring, breathing pauses, and daytime sleepiness (often treated with night-time CPAP).',
+    patterns: ['OSA'],
+    caseSensitive: true,
+  },
+  {
     term: 'Dyspnoea',
     definition:
       'Medical word for shortness of breath or feeling breathless.',
@@ -1176,6 +1896,62 @@ export const CLINICAL_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Inflammation of the temple arteries in people over 50 causing headache, scalp tenderness, jaw pain when chewing, and urgent risk of permanent sight loss.',
     patterns: ['GCA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'CES',
+    expansion: 'Cauda Equina Syndrome',
+    definition:
+      'Time-critical surgical spinal emergency where lower spinal nerve roots are compressed — look for saddle numbness, bladder/bowel disturbance, and bilateral leg sciatica/weakness.',
+    patterns: ['CES'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SDH / EDH',
+    expansion: 'Subdural / Extradural Haematoma',
+    definition:
+      'Bleeding inside the skull either beneath the dura membrane (SDH, often slower in elderly/anticoagulated patients) or above it (EDH, rapid arterial bleed after skull fracture).',
+    patterns: ['SDH', 'EDH'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ICH',
+    expansion: 'Intracerebral Haemorrhage',
+    definition:
+      'Haemorrhagic stroke caused by a burst blood vessel bleeding directly into brain tissue.',
+    patterns: ['ICH'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PNES / NEAD',
+    expansion: 'Psychogenic Non-Epileptic Seizures / Non-Epileptic Attack Disorder',
+    definition:
+      'Functional seizure-like episodes triggered by involuntary brain processing rather than abnormal epileptic electrical discharges.',
+    patterns: ['PNES', 'NEAD'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SUDEP',
+    expansion: 'Sudden Unexpected Death in Epilepsy',
+    definition:
+      'Rare fatal complication of epilepsy happening suddenly (often during sleep after a seizure) with no other clear cause.',
+    patterns: ['SUDEP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MG',
+    expansion: 'Myasthenia Gravis',
+    definition:
+      'Autoimmune disorder causing fluctuating muscle weakness (drooping eyelids, double vision, slurred speech, weak swallow/breathing) that worsens with fatigue.',
+    patterns: ['MG'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PD',
+    expansion: 'Parkinson’s Disease',
+    definition:
+      'Progressive neurological condition causing slow movement, stiffness, and tremor — missing regular dopaminergic tablets even briefly can trigger severe rigidity.',
+    patterns: ['PD'],
     caseSensitive: true,
   },
   {
@@ -1627,6 +2403,126 @@ export const CLINICAL_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Condition where allergy cells release excessive histamine and chemicals unpredictably, causing sudden flushing, hives, wheezing, or low BP.',
     patterns: ['MCAS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'T1DM / T2DM',
+    expansion: 'Type 1 / Type 2 Diabetes Mellitus',
+    definition:
+      'Metabolic conditions causing high blood sugar — Type 1 requires lifelong insulin and carries high DKA risk; Type 2 is managed with diet, tablets, and/or insulin.',
+    patterns: ['T1DM', 'T2DM'],
+    caseSensitive: true,
+  },
+  {
+    term: 'UGIB / LGIB',
+    expansion: 'Upper / Lower Gastrointestinal Bleed',
+    definition:
+      'Bleeding from the oesophagus/stomach (UGIB — vomiting blood or black melaena stool) or lower bowel (LGIB — fresh red rectal bleeding).',
+    patterns: ['UGIB', 'LGIB'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PUD',
+    expansion: 'Peptic Ulcer Disease',
+    definition:
+      'Sores in the lining of the stomach or upper small bowel causing burning upper tummy pain and risk of serious bleeding or perforation.',
+    patterns: ['PUD'],
+    caseSensitive: true,
+  },
+  {
+    term: 'IBS',
+    expansion: 'Irritable Bowel Syndrome',
+    definition:
+      'Common functional gut disorder causing cramping abdominal pain, bloating, diarrhoea, and/or constipation without bowel inflammation.',
+    patterns: ['IBS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SBO / LBO',
+    expansion: 'Small / Large Bowel Obstruction',
+    definition:
+      'Mechanical blockage of the small or large intestine causing colicky tummy pain, bilious/faeculent vomiting, swelling, and absent stool/wind.',
+    patterns: ['SBO', 'LBO'],
+    caseSensitive: true,
+  },
+  {
+    term: 'LUQ / LIF',
+    expansion: 'Left Upper Quadrant / Left Iliac Fossa',
+    definition:
+      'Abdominal regions: LUQ (upper-left tummy over spleen and stomach) and LIF (lower-left tummy — classic site for diverticulitis or ovarian pain).',
+    patterns: ['LUQ', 'LIF'],
+    caseSensitive: true,
+  },
+  {
+    term: 'ESRF / ESRD',
+    expansion: 'End-Stage Renal Failure / Disease',
+    definition:
+      'Advanced permanent kidney failure requiring regular dialysis or kidney transplant.',
+    patterns: ['ESRF', 'ESRD'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SPC / IDC / TWOC',
+    expansion: 'Suprapubic Catheter / Indwelling Catheter / Trial Without Catheter',
+    definition:
+      'Urinary catheter shorthand — blocked catheters are a classic hidden cause of agitation, sepsis, or autonomic dysreflexia.',
+    patterns: ['SPC', 'IDC', 'TWOC'],
+    caseSensitive: true,
+  },
+  {
+    term: 'RA / OA',
+    expansion: 'Rheumatoid Arthritis / Osteoarthritis',
+    definition:
+      'RA is an autoimmune inflammatory arthritis (often treated with steroids or DMARDs); OA is wear-and-tear joint degeneration.',
+    patterns: ['RA', 'OA'],
+    caseSensitive: true,
+  },
+  {
+    term: 'APH',
+    expansion: 'Antepartum Haemorrhage',
+    definition:
+      'Vaginal bleeding from 24 weeks of pregnancy until birth — an obstetric red flag for placenta praevia or placental abruption.',
+    patterns: ['APH'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PID',
+    expansion: 'Pelvic Inflammatory Disease',
+    definition:
+      'Infection of the upper female reproductive organs causing lower abdominal pain, fever, and discharge.',
+    patterns: ['PID'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SROM / PROM',
+    expansion: 'Spontaneous / Premature Rupture of Membranes',
+    definition:
+      'Water breaking before labour or prematurely (SROM at term; PROM before labour starts).',
+    patterns: ['SROM', 'PROM'],
+    caseSensitive: true,
+  },
+  {
+    term: 'CTG',
+    expansion: 'Cardiotocography',
+    definition:
+      'Continuous maternity hospital trace monitoring the baby’s heart rate alongside uterine contractions.',
+    patterns: ['CTG'],
+    caseSensitive: true,
+  },
+  {
+    term: 'SUDI / SIDS',
+    expansion: 'Sudden Unexpected Death in Infancy / Sudden Infant Death Syndrome',
+    definition:
+      'Unexplained sudden death of an infant requiring sensitive family support alongside structured NHS multi-agency child-death procedures.',
+    patterns: ['SUDI', 'SIDS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'NAI',
+    expansion: 'Non-Accidental Injury',
+    definition:
+      'Injuries suspected to be caused by physical abuse or neglect rather than an accident — an urgent safeguarding concern requiring escalation.',
+    patterns: ['NAI'],
     caseSensitive: true,
   },
   {
@@ -2266,6 +3162,94 @@ export const CLINICAL_GLOSSARY: GlossaryEntry[] = [
     definition:
       'Oestrogen + progestogen birth-control pill — slightly increases the risk of blood clots (DVT/PE).',
     patterns: ['COCP'],
+    caseSensitive: true,
+  },
+  {
+    term: 'OD / BD / TDS / QDS',
+    expansion: 'Once, Twice, Three, or Four Times Daily',
+    definition:
+      'Standard UK prescription dosing abbreviations on blister packs and med lists: OD (once daily), BD (twice daily), TDS (three times daily), QDS (four times daily).',
+    patterns: ['OD', 'BD', 'TDS', 'QDS'],
+    caseSensitive: true,
+  },
+  {
+    term: 'PRN',
+    expansion: 'Pro Re Nata (As Required)',
+    definition:
+      'Medication taken only when symptoms occur (e.g. salbutamol inhaler or paracetamol as needed) rather than on a fixed daily schedule.',
+    patterns: ['PRN'],
+    caseSensitive: true,
+  },
+  {
+    term: 'OM / ON',
+    expansion: 'Every Morning / Every Night',
+    definition:
+      'Prescription abbreviations telling a patient to take a dose in the morning (OM — common for water tablets) or at bedtime (ON — common for statins).',
+    patterns: ['OM', 'ON'],
+    caseSensitive: true,
+  },
+  {
+    term: 'STAT',
+    expansion: 'Statim (Immediately)',
+    definition:
+      'Given immediately as a single urgent dose right now.',
+    patterns: ['STAT'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MR / XL',
+    expansion: 'Modified Release / Extended Release',
+    definition:
+      'Slow-release tablets or capsules designed to release medicine over 12–24 hours — overdoses cause delayed and prolonged toxicity.',
+    patterns: ['MR', 'XL'],
+    caseSensitive: true,
+  },
+  {
+    term: 'EC / GR',
+    expansion: 'Enteric-Coated / Gastro-Resistant',
+    definition:
+      'Special coating stopping a tablet dissolving in stomach acid (dissolves further down in the gut instead).',
+    patterns: ['EC', 'GR'],
+    caseSensitive: true,
+  },
+  {
+    term: 'MDI / DPI',
+    expansion: 'Metered Dose Inhaler / Dry Powder Inhaler',
+    definition:
+      'Standard aerosol spray puffer (MDI, best used with a spacer) versus breath-actuated dry-powder inhaler (DPI, like Turbohaler or Accuhaler).',
+    patterns: ['MDI', 'DPI'],
+    caseSensitive: true,
+  },
+  {
+    term: 'NEB',
+    expansion: 'Nebulised / Nebuliser',
+    definition:
+      'Liquid medicine (like salbutamol or ipratropium) turned into an inhaled mist driven by oxygen or compressed air.',
+    patterns: ['NEBs', 'NEB'],
+    caseSensitive: true,
+  },
+  {
+    term: 'IN',
+    expansion: 'Intranasal',
+    definition:
+      'Sprayed into the nostril (used via mucosal atomiser device for rapid needle-free pain relief or naloxone).',
+    patterns: ['IN'],
+    caseSensitive: true,
+  },
+  {
+    term: 'rINN',
+    expansion: 'Recommended International Nonproprietary Name',
+    definition:
+      'The official generic drug name used in the UK BNF (e.g. adrenaline, salbutamol, paracetamol) rather than brand names.',
+    patterns: ['rINN'],
+    caseSensitive: true,
+  },
+  {
+    term: 'OTC / POM',
+    expansion: 'Over-the-Counter / Prescription-Only Medicine',
+    definition:
+      'Medicines bought freely from pharmacies/shops (OTC) versus medicines legally needing a prescription or PGD (POM).',
+    patterns: ['OTC', 'POM'],
     caseSensitive: true,
   },
   {
