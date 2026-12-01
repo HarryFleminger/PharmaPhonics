@@ -39,6 +39,7 @@ export const CONDITION_CATEGORIES = [
   'Endocrine & Metabolic',
   'Autoimmune & Haematology',
   'GI, Hepatic & Renal',
+  'Trauma & Injuries',
 ] as const;
 
 export const PREGENERATED_CONDITIONS: ClinicalConditionItem[] = [
@@ -1192,6 +1193,220 @@ export const PREGENERATED_CONDITIONS: ClinicalConditionItem[] = [
       'Cervical Spine (Atlantoaxial) Instability: Chronic C1–C2 ligament erosion can cause spinal cord compression during sudden neck flexion/extension or minor trauma.',
       'Septic Arthritis & Opportunistic Sepsis: Biologic/DMARD immunosuppression predisposes to rapid systemic infection, and a single hot swollen joint may represent bacterial septic arthritis rather than a simple flare.',
       'Pericarditis & ILD: Rheumatoid serositis can cause acute pleuritic chest pain or pericardial effusion, and methotrexate/RA-ILD can worsen baseline lung function.',
+    ],
+  },
+
+  // =========================================================================
+  // 7. TRAUMA & INJURIES (7)
+  // =========================================================================
+  {
+    id: 'fractured-neck-of-femur',
+    title: 'Fractured Neck of Femur (#NOF)',
+    phoneticSpelling: 'FRAK-cherd nek ov FEE-mer',
+    category: 'Trauma & Injuries',
+    aliases: ['nof', '#nof', 'hip fracture', 'fractured hip', 'neck of femur', 'intracapsular', 'extracapsular'],
+    overview:
+      'A break in the proximal femur just below the hip joint ball, most commonly occurring after a low-energy fall in frail older adults with osteoporosis, though high-energy trauma causes it in younger patients. Extracapsular fractures sit outside the hip capsule and bleed substantially more into surrounding thigh tissues than intracapsular fractures.',
+    causesAndPathophysiology: [
+      'Low-Energy Fragility: Osteoporotic bone fails under lateral hip impact or torsional twisting from a standing fall.',
+      'Capsular Anatomy: Intracapsular breaks threaten the femoral head blood supply (avascular necrosis), whereas extracapsular breaks permit larger hidden blood loss.',
+      'High-Energy Trauma: Road traffic collisions or falls from height fracture dense cortical bone alongside wider soft-tissue injury.',
+    ],
+    symptomsAndBaseline: [
+      'Classic Deformity: The affected leg often appears shortened and externally rotated, with deep groin or outer-thigh pain worsened by gentle rotation.',
+      'Concealed Fractures: Impacted intracapsular #NOF fractures occasionally allow partial weight-bearing and lack obvious leg shortening.',
+      'Vulnerable Baseline: Many patients have underlying frailty, dementia, anticoagulant use, or polypharmacy contributing to the fall.',
+    ],
+    treatments: [
+      'Pre-Hospital Analgesia: Multimodal pain control (paracetamol, opioids, methoxyflurane, or regional fascia iliaca block in hospital) and gentle immobilisation.',
+      'Surgical Fixation: Prompt NHS orthopaedic surgery (typically within 36 hours) using hemiarthroplasty, total hip replacement, or dynamic hip screw.',
+      'Rehabilitation & Orthogeriatrics: Multidisciplinary postoperative mobilisation, bone protection, and delirium prevention.',
+    ],
+    commonMeds: ['Paracetamol', 'Morphine sulfate', 'Fentanyl', 'Methoxyflurane'],
+    acuteComplications: [
+      'Hypovolaemia & Hidden Blood Loss: Extracapsular femoral breaks can sequester 500–1,000 mL of blood into the thigh, compounded by anticoagulants.',
+      'Rhabdomyolysis & AKI: Long lies on hard floors after a fall break down skeletal muscle and impair kidney filtration.',
+      'Delirium & Hospital Morbidity: Severe untreated pain, hypothermia, VTE, and chest infections rapidly decompensate frail patients.',
+    ],
+  },
+  {
+    id: 'traumatic-brain-injury',
+    title: 'Traumatic Brain Injury (TBI)',
+    phoneticSpelling: 'traw-MAT-ik brayn IN-jer-ee',
+    category: 'Trauma & Injuries',
+    aliases: ['tbi', 'hi', 'head injury', 'concussion', 'subdural', 'extradural', 'diffuse axonal injury'],
+    overview:
+      'Structural or physiological disruption of brain function caused by external mechanical force—ranging from mild concussion to severe intracranial bleeding and diffuse axonal injury. Primary injury occurs at the moment of impact, while secondary brain injury develops minutes to hours later from hypoxia, hypotension, or rising intracranial pressure.',
+    causesAndPathophysiology: [
+      'Primary Impact: Direct skull fracture, cerebral contusion, or rotational shearing of white-matter tracts from rapid deceleration.',
+      'Intracranial Haemorrhage: Torn bridging veins (subdural), middle meningeal artery bleeding (extradural), or parenchymal bleeds expand inside the rigid skull.',
+      'Secondary Cascade: Low blood oxygen or low arterial pressure starves injured neurones, triggering cerebral oedema and rising ICP.',
+    ],
+    symptomsAndBaseline: [
+      'Acute Spectrum: Altered GCS, confusion, amnesia, vomiting, severe headache, focal limb weakness, or post-traumatic seizures.',
+      'Lucid Interval: Classic extradural haematomas can briefly recover alertness before abrupt coma as arterial bleeding expands.',
+      'Delayed Bleed Risk: Older adults and patients on anticoagulants (warfarin, DOACs) or antiplatelets can develop subdural bleeds days to weeks after minor knocks.',
+    ],
+    treatments: [
+      'Neuroprotection: Maintaining oxygenation, normal blood pressure, neutral head alignment, and normoglycaemia en route to an MTC or neurosurgical centre.',
+      'Neurosurgical Care: Urgent CT head scanning, reversal of anticoagulation, osmotic therapy, or craniotomy/burr-hole clot evacuation.',
+      'Neuro-Rehabilitation: Graduated cognitive/physical recovery or intensive care ICP monitoring in severe injuries.',
+    ],
+    commonMeds: ['Tranexamic acid', 'Levetiracetam', 'Paracetamol', 'Mannitol'],
+    acuteComplications: [
+      'Raised ICP & Herniation: Rising skull pressure compresses brainstem centres, causing falling GCS, unequal/fixed dilated pupils, and Cushing’s triad (hypertension, bradycardia, irregular breathing).',
+      'Secondary Hypoxic Injury: Even brief episodes of hypoxia or hypotension markedly worsen neurological survival after TBI.',
+      'Airway Compromise & Aspiration: Depressed consciousness impairs protective gag reflexes and upper-airway tone.',
+    ],
+  },
+  {
+    id: 'pneumothorax',
+    title: 'Pneumothorax & Tension Pneumothorax',
+    phoneticSpelling: 'nyoo-moh-THOR-aks',
+    category: 'Trauma & Injuries',
+    aliases: ['tension pneumothorax', 'collapsed lung', 'sucking chest wound', 'open pneumothorax', 'haemopneumothorax'],
+    overview:
+      'Accumulation of air inside the pleural space between the lung and chest wall, causing partial or complete collapse of the affected lung. In trauma, a one-way tissue valve can trap progressive air under pressure (tension pneumothorax), kinking the great veins and precipitating obstructive shock and cardiac arrest.',
+    causesAndPathophysiology: [
+      'Blunt Chest Trauma: Fractured ribs puncture the visceral pleura, or high intrathoracic pressure ruptures alveoli.',
+      'Penetrating & Open Wounds: Stab or ballistic wounds create a chest-wall communication ("sucking chest wound") or lacerate lung parenchyma.',
+      'Tension Physiology: Air enters the pleural cavity on inspiration without escaping, collapsing the lung and shifting the mediastinum toward the opposite chest.',
+    ],
+    symptomsAndBaseline: [
+      'Simple Pneumothorax: Sudden pleuritic chest pain, dyspnoea, tachypnoea, and reduced/absent breath sounds or hyper-resonance on the affected side.',
+      'Tension Features: Worsening respiratory distress, tachycardia, hypotension, neck vein distension (JVP), cyanosis, and surgical emphysema.',
+      'Underlying Bullae Risk: Patients with COPD or tall thin young adults can also develop spontaneous primary or secondary pneumothoraces.',
+    ],
+    treatments: [
+      'Decompression: Needle chest decompression or simple thoracostomy by appropriately trained/critical-care crews for tension physiology.',
+      'Chest Seals & Oxygen: Vented occlusive chest seals for open chest wounds alongside supplemental oxygen.',
+      'Definitive Drainage: Hospital intercostal chest drain (thoracostomy tube) connected to an underwater seal or surgical repair.',
+    ],
+    commonMeds: ['Oxygen', 'Morphine sulfate', 'Fentanyl', 'Paracetamol'],
+    acuteComplications: [
+      'Obstructive Shock: Compression of the vena cava and opposite lung starves the heart of venous return, leading to refractory hypotension and PEA cardiac arrest.',
+      'Severe Hypoxaemia: Large ventilation-perfusion mismatch across collapsed lung tissue drops arterial oxygen rapidly.',
+      'Haemopneumothorax: Concurrent bleeding from intercostal or lung vessels compounds hypoxia with hypovolaemic shock.',
+    ],
+  },
+  {
+    id: 'spinal-cord-injury',
+    title: 'Spinal Cord Injury',
+    phoneticSpelling: 'SPY-nul kord IN-jer-ee',
+    category: 'Trauma & Injuries',
+    aliases: ['c-spine', 'spinal trauma', 'neurogenic shock', 'spinal shock', 'autonomic dysreflexia', 'paraplegia', 'tetraplegia'],
+    overview:
+      'Damage to the spinal cord or nerve roots from vertebral fracture, dislocation, or compression—commonly resulting from road traffic collisions, falls from height, diving, or low-energy falls in elderly necks. Beyond motor and sensory paralysis, high cervical or thoracic cord lesions disrupt breathing and autonomic vascular tone.',
+    causesAndPathophysiology: [
+      'Mechanical Compression: Axial loading, hyperflexion, or hyperextension fractures vertebrae and bruises or transects spinal tracts.',
+      'Cord Ischaemia & Oedema: Secondary cord swelling over hours extends neurological deficits upward if perfusion drops.',
+      'Autonomic Disruption: Lesions at or above T6 interrupt sympathetic outflow, leaving unopposed vagal parasympathetic tone below the injury.',
+    ],
+    symptomsAndBaseline: [
+      'Acute Red Flags: Midline neck/back tenderness, paraesthesia, limb weakness or paralysis, loss of pain/temperature sensation, or priapism.',
+      'Chronic Injury Baseline: Patients living with healed T6+ cord injuries often use wheelchairs, intermittent/suprapubic catheters, and carry unusually low baseline blood pressures.',
+      'Skeletal Conditions: Ankylosing spondylitis and rheumatoid arthritis predispose patients to catastrophic cervical fractures after trivial falls.',
+    ],
+    treatments: [
+      'Motion Restriction: Neutral spinal alignment, manual in-line stabilisation during airway care, and scoop/vacuum-mattress packaging to an MTC.',
+      'Hospital Stabilisation: Urgent MRI/CT spine imaging, neurosurgical vertebral decompression/fixation, and mean arterial pressure targets.',
+      'Long-Term Care: Bowel/bladder regimes, spasticity control, and specialist spinal rehabilitation.',
+    ],
+    commonMeds: ['Baclofen', 'Gabapentin', 'Morphine sulfate', 'Paracetamol'],
+    acuteComplications: [
+      'Neurogenic Shock: High thoracic/cervical injury causes loss of sympathetic tone, producing hypotension alongside bradycardia and warm dry peripheries rather than cold clammy shock.',
+      'Respiratory Paralysis: C3–C5 injury impairs the phrenic nerve and diaphragm, while lower cervical injury paralyses intercostal muscles.',
+      'Autonomic Dysreflexia: In established T6+ injuries, noxious triggers (typically a blocked urinary catheter or faecal impaction) provoke sudden malignant hypertension, pounding headache, and bradycardia.',
+    ],
+  },
+  {
+    id: 'pelvic-long-bone-fractures',
+    title: 'Pelvic & Long-Bone Fractures',
+    phoneticSpelling: 'PEL-vik & long-bohn FRAK-cherz',
+    category: 'Trauma & Injuries',
+    aliases: ['pelvic fracture', 'open book fracture', 'femur fracture', 'tibia fracture', 'open fracture', 'compartment syndrome'],
+    overview:
+      'High-energy fractures of the pelvic ring or major long bones (femur, tibia, humerus) capable of causing massive internal blood loss, vascular compromise, and fat embolism. Open fractures expose bone directly through torn skin, carrying immediate risk of deep osteomyelitis and severe soft-tissue contamination.',
+    causesAndPathophysiology: [
+      'Pelvic Ring Disruption: High-force anteroposterior or lateral compression fractures the pelvic ring, shearing the retroperitoneal venous plexus and iliac arteries.',
+      'Femoral & Tibial Fractures: High-energy impacts snap cortical bone; sharp bone ends lacerate surrounding muscle beds, nerves, and limb arteries.',
+      'Open Contamination: Bone piercing skin introduces environmental bacteria into normally sterile medullary and muscle compartments.',
+    ],
+    symptomsAndBaseline: [
+      'Limb Signs: Severe pain, visible deformity, swelling, tense compartments, altered distal pulses/CRT, or bleeding skin wounds overlying bone.',
+      'Pelvic Clues: Groin/hip/lower-back pain, pelvic bruising, limb-length discrepancy, or haematuria/urethral bleeding after high-energy MOI.',
+      'Occult Instability: Unstable pelvic fractures can hold normal external appearance while bleeding profusely into the retroperitoneum.',
+    ],
+    treatments: [
+      'Pre-Hospital Splinting: Early pelvic binder application at greater trochanter level, traction/box splinting, sterile saline-soaked dressing for open fractures, and IV tranexamic acid.',
+      'Orthoplastic Surgery: Early IV antibiotics and tetanus cover in hospital, external fixation, or intramedullary nailing.',
+      'Vascular & Compartment Surgery: Emergency fasciotomy or arterial repair if limb perfusion fails.',
+    ],
+    commonMeds: ['Tranexamic acid', 'Morphine sulfate', 'Ketamine', 'Paracetamol'],
+    acuteComplications: [
+      'Catastrophic Haemorrhage: An unstable pelvic ring can hold several litres of blood in the pelvis and abdomen; a closed femoral shaft fracture can lose up to 1–1.5 litres.',
+      'Acute Compartment Syndrome: Swelling inside tight fascial sleeves starves muscle and nerves of blood, causing disproportionate severe pain, pain on passive stretch, and late pallor/pulselessness.',
+      'Fat Embolism Syndrome: Marrow fat droplets enter torn veins after long-bone fractures, causing delayed hypoxia, confusion, and petechial rash.',
+    ],
+  },
+  {
+    id: 'thermal-chemical-burns',
+    title: 'Thermal & Chemical Burns',
+    phoneticSpelling: 'THUR-mul & KEM-ik-ul bernz',
+    category: 'Trauma & Injuries',
+    aliases: ['burns', 'scald', 'smoke inhalation', 'chemical burn', 'alkali burn', 'acid burn', 'airway burn'],
+    overview:
+      'Coagulative or chemical destruction of skin and deeper tissues caused by flames, hot liquids/steam, contact heat, electricity, or corrosive acids and alkalis. Major burns (>15–20% TBSA in adults) trigger systemic capillary leak throughout the body alongside major airway threats if smoke or superheated gases were inhaled.',
+    causesAndPathophysiology: [
+      'Thermal Coagulation: Heat denatures dermal proteins; depth ranges from epidermal redness to pale/leathery painless full-thickness burns.',
+      'Chemical Liquefaction: Alkalis (drain cleaners, cement) penetrate deeply by liquefying fats, continuing tissue destruction until thoroughly irrigated.',
+      'Systemic Burn Shock: Inflammatory mediators cause widespread capillary leak, shifting plasma water into swollen tissues and concentrating blood.',
+    ],
+    symptomsAndBaseline: [
+      'Airway Inhalation Clues: Fires in enclosed spaces, soot in nose/mouth, singed nasal hairs, hoarse voice, cough with carbonaceous sputum, or stridor.',
+      'Cutaneous Findings: Erythema and painful blisters (partial thickness) versus dry, waxy, white/charred painless skin (full thickness).',
+      'Electrical Entry/Exit: High-voltage shocks can leave small surface skin marks hiding extensive deep muscle necrosis.',
+    ],
+    treatments: [
+      'First Aid & Protection: 20 minutes cool running water within 3 hours (avoiding hypothermia), cling-film wrap without circumferential tension, and prolonged irrigation for chemical burns.',
+      'Fluid Resuscitation: Calculated IV crystalloid (Parkland formula) in specialist burns centres alongside early intubation if airway oedema threatens.',
+      'Pain & Burn Surgery: Strong analgesia, debridement, escharotomy for tight chest/limb burns, and skin grafting.',
+    ],
+    commonMeds: ['Paracetamol', 'Morphine sulfate', 'Fentanyl', 'Hydroxocobalamin'],
+    acuteComplications: [
+      'Airway Oedema & Obstruction: Thermal upper-airway injury swells rapidly over hours, turning mild hoarseness into complete airway closure.',
+      'Carbon Monoxide & Cyanide Toxicity: House-fire smoke causes cellular hypoxia and altered consciousness despite deceptively normal pulse-oximeter SpO₂ readings.',
+      'Hypothermia & Circumferential Constriction: Large exposed burns lose heat rapidly, while full-thickness chest or limb burns act like tourniquets preventing breathing or blood flow.',
+    ],
+  },
+  {
+    id: 'haemorrhagic-shock',
+    title: 'Haemorrhagic Shock & Major Trauma',
+    phoneticSpelling: 'hem-uh-RAJ-ik shok',
+    category: 'Trauma & Injuries',
+    aliases: ['massive haemorrhage', 'major trauma', 'internal bleeding', 'hypovolaemic shock', 'lethal triad', 'haemothorax'],
+    overview:
+      'Critical failure of organ oxygen delivery caused by rapid loss of circulating blood volume from external wounds or hidden internal bleeding into the chest, abdomen, pelvis, or thighs. Untreated haemorrhage drives the trauma lethal triad—hypothermia, acidosis, and coagulopathy—making blood progressively unable to clot.',
+    causesAndPathophysiology: [
+      'Volume Depletion: Arterial or venous disruption drops venous return and cardiac output, triggering intense sympathetic vasoconstriction.',
+      'Hidden Cavities: Significant haemorrhage often hides in five sites—"blood on the floor and four more" (chest, abdomen, pelvis, and long bones).',
+      'Trauma-Induced Coagulopathy: Tissue hypoperfusion, lactic acidosis, and falling body temperature rapidly disable clotting factors and platelets.',
+    ],
+    symptomsAndBaseline: [
+      'Early Compensation: Rising respiratory rate, tachycardia, narrow pulse pressure, anxiety or restlessness, cool clammy skin, and prolonged CRT before BP falls.',
+      'Decompensated Shock: Hypotension (SBP <90 mmHg or absent radial pulse), falling GCS/confusion, and pale mottled peripheries.',
+      'Anticoagulant Amplifiers: Older trauma patients or those taking warfarin, DOACs, or beta-blockers can bleed severely without showing expected tachycardia.',
+    ],
+    treatments: [
+      'Haemorrhage Control (cABCDE): Direct pressure, haemostatic dressings, wound packing, arterial tourniquets, pelvic binders, and early IV tranexamic acid (within 3 hours).',
+      'Permissive Hypotension & MTC: Avoiding excessive cold crystalloid flushing while prioritising rapid transport and pre-hospital blood products where available.',
+      'Damage-Control Surgery: Major trauma centre massive transfusion (1:1:1 packed red cells, plasma, platelets), interventional radiology, or emergency laparotomy/thoracotomy.',
+    ],
+    commonMeds: ['Tranexamic acid', 'Ketamine', 'Fentanyl', 'Morphine sulfate'],
+    acuteComplications: [
+      'Trauma Lethal Triad: Hypothermia (<35°C), metabolic acidosis, and coagulopathy reinforce each other, turning survivable bleeding into unstoppable oozing.',
+      'Cardiac Arrest (PEA / Asystole): Empty heart chambers cannot maintain coronary or cerebral perfusion, rapidly progressing to low-volume arrest.',
+      'Multi-Organ Failure: Prolonged gut, renal, and myocardial hypoperfusion drives acute kidney injury and late post-trauma deterioration.',
     ],
   },
 ];
