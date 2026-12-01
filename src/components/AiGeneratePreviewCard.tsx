@@ -93,51 +93,51 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
     >
       {/* Top Interactive Call-to-Action Banner */}
       <div
-        className={`px-4 py-3 sm:px-5 sm:py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
+        className={`px-3.5 py-2 sm:px-5 sm:py-2.5 border-b flex items-center justify-between gap-2 ${
           isToxMed
             ? 'bg-gradient-to-r from-rose-50 via-rose-50/70 to-white border-rose-200/80'
             : 'bg-gradient-to-r from-emerald-50 via-emerald-50/70 to-white border-emerald-200/80'
         }`}
       >
-        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <div
-            className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border ${
               isToxMed
                 ? 'bg-rose-100 text-rose-600 border-rose-200'
                 : 'bg-emerald-100 text-ambulance-green border-emerald-200'
             }`}
           >
             {isGenerating ? (
-              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" aria-hidden="true" />
             ) : (
-              <Sparkles className="w-4 h-4" aria-hidden="true" />
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
             )}
           </div>
-          <p className="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">
+          <p className="text-xs sm:text-sm font-semibold text-slate-800 truncate">
             {isGenerating ? (
               <>
-                Generating UK {variantLabel} for{' '}
-                <strong className="text-slate-950">&ldquo;{displayTitle}&rdquo;</strong> with Gemini
-                AI…
+                Generating{' '}
+                <strong className="text-slate-950">&ldquo;{displayTitle}&rdquo;</strong>…
               </>
             ) : canGenerate ? (
               <>
-                Not in local library yet —{' '}
-                <span className={isToxMed ? 'text-rose-700 font-bold' : 'text-ambulance-green font-bold'}>
-                  tap this preview card or press Enter ↵
-                </span>{' '}
-                to generate
+                <span className={`sm:hidden font-bold ${isToxMed ? 'text-rose-700' : 'text-ambulance-green'}`}>
+                  Tap to generate
+                </span>
+                <span className={`hidden sm:inline font-bold ${isToxMed ? 'text-rose-700' : 'text-ambulance-green'}`}>
+                  Tap preview card or press Enter ↵ to generate
+                </span>
               </>
             ) : (
-              <>Keep typing to search or generate a custom card with Gemini AI…</>
+              <>Keep typing to generate…</>
             )}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {isGenerating ? (
             <span
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs ${
                 isToxMed ? 'bg-rose-600' : 'bg-ambulance-green'
               }`}
             >
@@ -153,7 +153,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     e.stopPropagation();
                     onClear();
                   }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Clear</span>
@@ -161,7 +161,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               )}
               {canGenerate && (
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs transition-transform group-hover:scale-[1.02] ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs transition-transform group-hover:scale-[1.02] ${
                     isToxMed
                       ? 'bg-rose-600 group-hover:bg-rose-700'
                       : 'bg-ambulance-green group-hover:bg-emerald-800'
@@ -181,7 +181,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
 
       {/* Shimmering Skeleton Card Frame matching real card layout */}
       {variant === 'assessment' && (
-        <div className="p-4 sm:p-5 space-y-3.5">
+        <div className="p-3 sm:p-5 space-y-2.5 sm:space-y-3.5">
           {/* Card Header Preview */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2 min-w-0">
@@ -200,11 +200,11 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
           </div>
 
           {/* 3-Section Assessment Skeleton Body */}
-          <div className="bg-slate-50/50 rounded-xl border border-slate-100 p-3 sm:p-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          <div className="bg-slate-50/50 rounded-xl border border-slate-100 p-2.5 sm:p-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
               {/* 1. Key Questions */}
-              <div className="bg-white rounded-xl border border-sky-200/90 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-2 pb-2 border-b border-sky-100">
+              <div className="bg-white rounded-xl border border-sky-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-sky-100">
                   <div className="p-1 rounded-md bg-sky-100 text-nhs-blue shrink-0">
                     <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
@@ -212,12 +212,10 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     Key Questions to Ask
                   </span>
                 </div>
-                <div className="space-y-2.5 mt-3" aria-hidden="true">
+                <div className="space-y-2 mt-2" aria-hidden="true">
                   {[
                     ['w-16', 'w-full'],
-                    ['w-20', 'w-11/12'],
-                    ['w-14', 'w-5/6'],
-                    ['w-20', 'w-4/5'],
+                    ['w-20', 'w-5/6'],
                   ].map(([labelW, bodyW], idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <span className={`h-3 ${labelW} rounded bg-sky-100 shrink-0 ${shimmerBarClass}`} />
@@ -228,8 +226,8 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* 2. Key Assessments */}
-              <div className="bg-white rounded-xl border border-emerald-200/90 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-2 pb-2 border-b border-emerald-100">
+              <div className="bg-white rounded-xl border border-emerald-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-emerald-100">
                   <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
                     <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
@@ -237,12 +235,10 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     Key Assessments to Make
                   </span>
                 </div>
-                <div className="space-y-2.5 mt-3" aria-hidden="true">
+                <div className="space-y-2 mt-2" aria-hidden="true">
                   {[
                     ['w-14', 'w-full'],
                     ['w-20', 'w-5/6'],
-                    ['w-16', 'w-11/12'],
-                    ['w-20', 'w-3/4'],
                   ].map(([labelW, bodyW], idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <span
@@ -255,8 +251,8 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* 3. Red Flags */}
-              <div className="lg:col-span-2 bg-rose-50/60 rounded-xl border-2 border-rose-200/90 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-2 pb-2 border-b border-rose-200/80">
+              <div className="lg:col-span-2 bg-rose-50/60 rounded-xl border-2 border-rose-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-rose-200/80">
                   <div className="p-1 rounded-md bg-rose-100 text-rose-700 shrink-0">
                     <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
@@ -264,8 +260,8 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     Red Flags
                   </span>
                 </div>
-                <div className="space-y-2.5 mt-3" aria-hidden="true">
-                  {['w-11/12', 'w-4/5', 'w-3/4'].map((w, idx) => (
+                <div className="space-y-2 mt-2" aria-hidden="true">
+                  {['w-11/12', 'w-4/5'].map((w, idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-300 shrink-0" />
                       <span className={`h-3 ${w} rounded bg-rose-200/75 ${shimmerBarClass}`} />
@@ -279,9 +275,9 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
       )}
 
       {variant === 'condition' && (
-        <div className="p-4 sm:p-5 space-y-3.5">
+        <div className="p-3 sm:p-5 space-y-2.5 sm:space-y-3.5">
           {/* Card Header Preview */}
-          <div className="space-y-2">
+          <div className="space-y-1.5 sm:space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
                 {displayTitle}
@@ -296,26 +292,26 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2" aria-hidden="true">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-hidden="true">
               <span
-                className={`inline-block h-5 w-36 rounded-md bg-slate-100 border border-slate-200 ${shimmerBarClass}`}
+                className={`inline-block h-5 w-28 sm:w-36 rounded-md bg-slate-100 border border-slate-200 ${shimmerBarClass}`}
               />
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-50 text-slate-400 border border-slate-200">
-                <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-slate-50 text-slate-400 border border-slate-200">
+                <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                 <span>Listen</span>
               </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50/70 text-emerald-700/60 border border-emerald-200/70">
-                <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-emerald-50/70 text-emerald-700/60 border border-emerald-200/70">
+                <Stethoscope className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                 <span>Search in Assessments</span>
               </span>
             </div>
           </div>
 
           {/* Condition Skeleton Body */}
-          <div className="bg-slate-50/50 rounded-xl border border-slate-100 p-3 sm:p-4 space-y-3.5">
+          <div className="bg-slate-50/50 rounded-xl border border-slate-100 p-2.5 sm:p-4 space-y-2.5 sm:space-y-3.5">
             {/* What It Is */}
-            <div className="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
-              <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <div className="bg-white rounded-xl border border-slate-200 p-2.5 sm:p-3.5 shadow-2xs">
+              <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-slate-100">
                 <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
                   <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
@@ -323,16 +319,16 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                   What It Is
                 </span>
               </div>
-              <div className="space-y-2 mt-2.5" aria-hidden="true">
+              <div className="space-y-1.5 sm:space-y-2 mt-2" aria-hidden="true">
                 <div className={`h-3 w-full rounded bg-slate-200/80 ${shimmerBarClass}`} />
                 <div className={`h-3 w-4/5 rounded bg-slate-200/80 ${shimmerBarClass}`} />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
               {/* Causes & Pathophysiology */}
-              <div className="bg-white rounded-xl border border-sky-200/90 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-2 pb-2 border-b border-sky-100">
+              <div className="bg-white rounded-xl border border-sky-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-sky-100">
                   <div className="p-1 rounded-md bg-sky-100 text-nhs-blue shrink-0">
                     <Activity className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
@@ -340,7 +336,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     Causes &amp; Pathophysiology
                   </span>
                 </div>
-                <div className="space-y-2.5 mt-3" aria-hidden="true">
+                <div className="space-y-2 mt-2" aria-hidden="true">
                   {[
                     ['w-16', 'w-full'],
                     ['w-20', 'w-5/6'],
@@ -354,8 +350,8 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* Symptoms & Typical Baseline */}
-              <div className="bg-white rounded-xl border border-teal-200/90 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-2 pb-2 border-b border-teal-100">
+              <div className="bg-white rounded-xl border border-teal-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-teal-100">
                   <div className="p-1 rounded-md bg-teal-100 text-teal-700 shrink-0">
                     <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
@@ -363,7 +359,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     Symptoms &amp; Typical Baseline
                   </span>
                 </div>
-                <div className="space-y-2.5 mt-3" aria-hidden="true">
+                <div className="space-y-2 mt-2" aria-hidden="true">
                   {[
                     ['w-20', 'w-11/12'],
                     ['w-16', 'w-4/5'],
@@ -379,8 +375,8 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* Treatments & Common Medications */}
-              <div className="lg:col-span-2 bg-white rounded-xl border border-emerald-200/90 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-2 pb-2 border-b border-emerald-100">
+              <div className="lg:col-span-2 bg-white rounded-xl border border-emerald-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-emerald-100">
                   <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
                     <Pill className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
@@ -388,12 +384,12 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     Treatments &amp; Common Medications
                   </span>
                 </div>
-                <div className="space-y-2.5 mt-3" aria-hidden="true">
+                <div className="space-y-2 mt-2" aria-hidden="true">
                   <div className="flex items-center gap-2">
                     <span className={`h-3 w-20 rounded bg-emerald-100 shrink-0 ${shimmerBarClass}`} />
                     <span className={`h-3 w-5/6 rounded bg-slate-200/80 ${shimmerBarClass}`} />
                   </div>
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="flex flex-wrap gap-2 pt-0.5">
                     {['w-24', 'w-28', 'w-20'].map((w, idx) => (
                       <span
                         key={idx}
@@ -405,8 +401,8 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* Acute Complications & Crises */}
-              <div className="lg:col-span-2 bg-white rounded-xl border border-amber-200/90 p-3.5 shadow-2xs">
-                <div className="flex items-center gap-2 pb-2 border-b border-amber-100">
+              <div className="lg:col-span-2 bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-amber-100">
                   <div className="p-1 rounded-md bg-amber-100 text-amber-700 shrink-0">
                     <Zap className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
@@ -414,7 +410,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     Acute Complications &amp; Crises
                   </span>
                 </div>
-                <div className="space-y-2.5 mt-3" aria-hidden="true">
+                <div className="space-y-2 mt-2" aria-hidden="true">
                   <div className="flex items-center gap-2">
                     <span className={`h-3 w-24 rounded bg-amber-100 shrink-0 ${shimmerBarClass}`} />
                     <span className={`h-3 w-11/12 rounded bg-slate-200/80 ${shimmerBarClass}`} />
