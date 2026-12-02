@@ -122,7 +122,7 @@ function buildMedListTextPrompt(scrubbedText) {
 }
 
 function buildAssessmentPrompt(conditionName) {
-  return `You are a UK Paramedic (JRCALC / NICE) pre-hospital clinical assessment expert. Create a rapid-reference pocketbook assessment checklist for a patient presenting with '${conditionName}'. Keep every bullet ultra-concise, telegraphic, and straight to the point (no prose explanations, no filler). For 'keyQuestions' and 'keyAssessments', start each string with a short 1-3 word label followed by a colon (max 24 chars before ':'), e.g. 'Onset: Sudden or gradual? What were they doing?' or 'Obs: RR, SpO2, HR, BP, Temp, BM, GCS'. Return ONLY a flat JSON object with exactly these 5 keys: 'title' (string: clean UK clinical title for the condition/presentation), 'category' (string: choose the closest fit from 'Cardiovascular', 'Respiratory', 'Neurological', 'Abdominal, GI & Renal', 'Medical, Endocrine & Sepsis', 'Trauma & MSK', or 'Maternity, Paeds & Mental Health'), 'keyQuestions' (array of 5 to 7 concise SOCRATES/SOCATE/ROS history questions in 'Label: question?' format), 'keyAssessments' (array of 4 to 6 concise bedside primary/secondary survey checks in 'Label: check' format), and 'redFlags' (array of 4 to 5 blunt time-critical red flag signs/symptoms). No markdown, no extra text.`;
+  return `You are a UK Paramedic (JRCALC / NICE) pre-hospital clinical assessment expert. Create a rapid-reference pocketbook assessment checklist for a patient presenting with '${conditionName}'. Keep every bullet ultra-concise, telegraphic, and straight to the point (no prose explanations, no filler). For 'keyQuestions', 'keyAssessments', and 'differentials', start each string with a short 1-3 word label followed by a colon (max 28 chars before ':'), e.g. 'Onset: Sudden or gradual? What were they doing?' or 'ACS / STEMI: Crushing chest pain, sweating, ECG changes'. Return ONLY a flat JSON object with exactly these 7 keys: 'title' (string: clean UK clinical title for the condition/presentation), 'category' (string: choose the closest fit from 'Cardiovascular', 'Respiratory', 'Neurological', 'Abdominal, GI & Renal', 'Medical, Endocrine & Sepsis', 'Trauma & MSK', or 'Maternity, Paeds & Mental Health'), 'presentationType' (string: 'symptom' if '${conditionName}' is a broad presenting complaint/symptom like Chest Pain, SOB, Dizziness, or Rash; 'condition' if it is a specific suspected diagnosis or syndrome like PE, Pericarditis, Ectopic Pregnancy, or Meningitis), 'keyQuestions' (array of 5 to 7 concise SOCRATES/SOCATE/ROS history questions in 'Label: question?' format), 'keyAssessments' (array of 4 to 6 concise bedside primary/secondary survey checks in 'Label: check' format), 'differentials' (array of 4 to 6 concise 'Condition: key distinguishing clue' strings — listing main can't-miss and common causes when 'presentationType' is 'symptom', or look-alike clinical mimics to rule out when 'presentationType' is 'condition'), and 'redFlags' (array of 4 to 5 blunt time-critical red flag signs/symptoms). No markdown, no extra text.`;
 }
 
 function buildConditionPrompt(conditionName) {
@@ -331,7 +331,10 @@ export default async function handler(req, res) {
     let lastStatus = 502;
     let lastJson = { error: 'Upstream Gemini request failed.' };
     const isMultiDrugMode =
-      body.mode === 'medlist' || body.mode === 'prescription' || body.mode === 'condition';
+      body.mode === 'medlist' ||
+      body.mode === 'prescription' ||
+      body.mode === 'condition' ||
+      body.mode === 'assessment';
     const maxOutputTokens = isMultiDrugMode
       ? MAX_MULTI_DRUG_OUTPUT_TOKENS
       : MAX_OUTPUT_TOKENS;

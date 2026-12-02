@@ -32,6 +32,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'chest-pain',
     title: 'Chest Pain',
     category: 'Cardiovascular',
+    presentationType: 'symptom',
     aliases: [
       'cp',
       'acs',
@@ -64,6 +65,14 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Chest: Inspect, palpate chest wall tenderness, percuss, auscultate air entry & crackles/wheeze/rub',
       'Peripheries: Check calves/ankles for unilateral DVT swelling or peripheral oedema',
     ],
+    differentials: [
+      'ACS / STEMI: Central crushing pain radiating to arm/jaw, clamminess, ECG changes',
+      'Pulmonary Embolism: Sudden pleuritic pain, SOB, unexplained tachycardia, VTE risk factors',
+      'Aortic Dissection: Abrupt tearing pain into back/scapulae, unequal radial pulses or BPs',
+      'Pneumothorax: Sudden unilateral pleuritic pain, SOB, reduced air entry',
+      'Pericarditis: Sharp central chest pain worse lying flat, eased leaning forward',
+      'GORD / MSK: Burning post-meal heartburn or reproducible chest-wall tenderness',
+    ],
     redFlags: [
       'STEMI, ST depression, T-wave inversion, new LBBB, or unstable arrhythmia on ECG',
       'Pale, clammy/sweaty skin, hypotension (SBP <90 mmHg), or syncope',
@@ -75,6 +84,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'palpitations',
     title: 'Palpitations / Arrhythmia',
     category: 'Cardiovascular',
+    presentationType: 'symptom',
     aliases: [
       'af',
       'svt',
@@ -103,6 +113,14 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Perfusion & BP: Check CRT, clamminess, and postural BP drop if safe',
       'Heart Failure Screen: Auscultate chest bases for crackles and check ankle/sacral oedema',
     ],
+    differentials: [
+      'Atrial Fibrillation: Irregularly irregular pulse with absent P waves on ECG',
+      'SVT / AVNRT: Abrupt fast regular narrow-complex rhythm (often 150–220 bpm)',
+      'VT / Cardiotoxicity: Broad-complex tachycardia — treat as VT until proven otherwise',
+      'Sinus Tachycardia: Secondary to sepsis, pain, hypoxia, bleeding, PE, or fever',
+      'Panic / Anxiety: Gradual build-up with tingling, hyperventilation, normal ECG',
+      'Endocrine / Drug: Hyperthyroidism, caffeine, stimulants, salbutamol, or anaemia',
+    ],
     redFlags: [
       'Syncope or pre-syncope associated with palpitations',
       'Chest pain or acute ischaemic changes on 12-lead ECG',
@@ -115,6 +133,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'collapse-syncope',
     title: 'Collapse / Syncope (T-LOC)',
     category: 'Cardiovascular',
+    presentationType: 'symptom',
     aliases: [
       'tloc',
       't-loc',
@@ -143,6 +162,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Neurological Exam: FAST screen, cranial nerves, pupils, and gait check',
       'Trauma Screen: Check head, C-spine, face, hips, and limbs for fall injuries sustained',
     ],
+    differentials: [
+      'Cardiac Arrhythmia: Sudden zero-warning collapse, exertional faint, or ECG abnormality',
+      'Vasovagal Syncope: Heat, prolonged standing, pain/fear prodrome, rapid full recovery',
+      'Postural Hypotension: Collapse shortly after standing — dehydration, meds, or illness',
+      'Occult Bleed / PE: Melaena, ectopic pregnancy, ruptured AAA, or massive PE with shock',
+      'Seizure vs Hypo: Prolonged post-ictal drowsiness, tongue biting, or low capillary BM',
+    ],
     redFlags: [
       'Collapse during exertion or whilst supine/seated',
       'Zero warning prodrome, or preceded by chest pain or palpitations',
@@ -155,6 +181,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'heart-failure',
     title: 'Acute Heart Failure / Pulmonary Oedema',
     category: 'Cardiovascular',
+    presentationType: 'condition',
     aliases: [
       'lvf',
       'ccf',
@@ -182,6 +209,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       '12-Lead ECG: Exclude acute ACS/STEMI, fast AF, or tachyarrhythmia',
       'Fluid Status: Check pitting ankle/sacral oedema and visible JVP elevation',
     ],
+    differentials: [
+      'COPD / Asthma: Prominent wheeze and smoking/atopy history rather than orthopnoea',
+      'Pneumonia / Sepsis: Fever, purulent sputum, focal unilateral crackles/dullness',
+      'Pulmonary Embolism: Sudden SOB with clear lungs, pleuritic pain, and VTE risks',
+      'Silent ACS / Arrhythmia: Ischaemic MI or fast AF acting as the acute trigger',
+      'Renal Fluid Overload: Missed dialysis or AKI causing systemic oedema',
+    ],
     redFlags: [
       'Pink frothy sputum, severe hypoxia, or silent/exhausted chest',
       'Cardiogenic shock: SBP <90 mmHg, cold clammy/mottled skin, confusion, or oliguria',
@@ -197,6 +231,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'difficulty-breathing',
     title: 'Difficulty Breathing / SOB',
     category: 'Respiratory',
+    presentationType: 'symptom',
     aliases: [
       'sob',
       'dib',
@@ -222,6 +257,14 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Peak Flow: PEFR in acute asthma if able',
       'Cardiac & Limbs: 12-lead ECG; check calves/ankles/sacrum for DVT signs or oedema',
     ],
+    differentials: [
+      'Asthma / COPD: Expiratory wheeze, tight chest, known airways disease or smoking PMH',
+      'Acute Heart Failure: Orthopnoea, bibasal fine crackles, frothy sputum, ankle oedema',
+      'Pulmonary Embolism: Sudden SOB with clear chest, pleuritic pain, tachycardia',
+      'Pneumonia / LRTI: Fever, productive purulent sputum, focal crackles/consolidation',
+      'Pneumothorax / Anaphylaxis: Absent unilateral air entry, or stridor + hives/swelling',
+      'DKA / Anxiety: Deep Kussmaul breathing (high BM/ketones) vs hyperventilation',
+    ],
     redFlags: [
       'Silent chest, exhaustion, poor respiratory effort, agitation, confusion, or reduced GCS',
       'Unable to speak in sentences, cyanosis, or SpO₂ <92% despite oxygen',
@@ -234,6 +277,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'asthma-attack',
     title: 'Asthma Attack',
     category: 'Respiratory',
+    presentationType: 'condition',
     aliases: [
       'acute asthma',
       'wheeze',
@@ -257,6 +301,12 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Peak Flow: Measure PEFR vs patient best/predicted if safe without delaying treatment',
       'Severity Check: Look for exhaustion, agitation, drowsiness, or cyanosis',
     ],
+    differentials: [
+      'Anaphylaxis: Sudden wheeze alongside hives, facial/tongue swelling, or hypotension',
+      'Pneumothorax: Sudden pleuritic chest pain and unilaterally absent breath sounds',
+      'COPD / Cardiac Wheeze: Older smoker or orthopnoea + basal crackles + oedema',
+      'Foreign Body / ILO: Sudden inspiratory stridor or throat tightness without wheeze',
+    ],
     redFlags: [
       'Silent chest, cyanosis, or feeble respiratory effort',
       'Exhaustion, confusion, agitation, or reduced GCS',
@@ -268,6 +318,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'copd-exacerbation',
     title: 'COPD Exacerbation',
     category: 'Respiratory',
+    presentationType: 'condition',
     aliases: [
       'copd',
       'emphysema',
@@ -293,6 +344,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'CO₂ Retention Check: Bounding pulse, warm vasodilated peripheries, asterixis (flapping tremor), drowsiness',
       '12-Lead ECG & Oedema: Screen for arrhythmia/cor pulmonale or co-existing heart failure',
     ],
+    differentials: [
+      'Secondary Pneumothorax: Sudden chest pain and unilateral absent breath sounds from ruptured bullae',
+      'Pneumonia / CAP: Fever, focal crackles, and dull percussion over one lung zone',
+      'Acute Heart Failure: Worsening orthopnoea, bibasal fine crackles, and raised JVP/oedema',
+      'Pulmonary Embolism: Sudden unexplained SOB drop without sputum change + VTE risk',
+      'ACS / MI: Silent myocardial ischaemia triggered by hypoxia and infection',
+    ],
     redFlags: [
       'New drowsiness, confusion, asterixis (flap), or falling GCS (hypercapnic narcosis)',
       'Silent chest, exhaustion, or severe respiratory fatigue',
@@ -304,6 +362,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'suspected-pe',
     title: 'Suspected PE / Pleuritic Pain',
     category: 'Respiratory',
+    presentationType: 'condition',
     aliases: [
       'pe',
       'pulmonary embolism',
@@ -327,6 +386,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Calves & Thighs: Inspect & measure/palpate both legs for asymmetry, pitting oedema, warmth, or deep tenderness',
       'Wells Score: Tally DVT signs, HR >100, immobility/surgery, prior VTE, haemoptysis, malignancy, PE most likely',
     ],
+    differentials: [
+      'Pneumothorax: Sudden pleuritic pain & SOB, but unilateral absent breath sounds',
+      'ACS / MI: Chest pain, SOB, or syncope — check ECG for ischaemic changes',
+      'Pneumonia / Pleurisy: Gradual fever, productive cough, and focal coarse crackles',
+      'Aortic Dissection: Sudden tearing chest/back pain with unequal radial pulses or BPs',
+      'MSK / Pericarditis: Reproducible chest tenderness, or pain relieved leaning forward',
+    ],
     redFlags: [
       'Massive PE signs: SBP <90 mmHg, syncope, pale/mottled skin, or cardiac arrest',
       'Resting hypoxia or severe tachypnoea/tachycardia',
@@ -341,6 +407,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'headache',
     title: 'Headache',
     category: 'Neurological',
+    presentationType: 'symptom',
     aliases: [
       'migraine',
       'thunderclap',
@@ -367,6 +434,14 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Meningism: Gently check neck stiffness and photophobia',
       'Skin Check: Inspect trunk and limbs for non-blanching petechial or purpuric rash (glass test)',
     ],
+    differentials: [
+      'Subarachnoid Bleed (SAH): Instant maximal "thunderclap" pain with nausea or neck stiffness',
+      'Meningitis / Encephalitis: Fever, neck stiffness, photophobia, confusion, or non-blanching rash',
+      'Temporal Arteritis (GCA): Age >50 with temple tenderness, jaw claudication, or visual threat',
+      'Subdural Haematoma: Gradual headache/confusion after head bump (especially on blood thinners)',
+      'CO Toxicity / Pre-Eclampsia: Unventilated boiler exposure, or high BP in pregnancy',
+      'Migraine / Tension: Familiar throbbing aura or bilateral tight band without red flags',
+    ],
     redFlags: [
       'Sudden maximal "thunderclap" headache peaking within minutes (suspected SAH)',
       'Fever, neck stiffness, photophobia, seizures, or non-blanching rash (meningitis/encephalitis)',
@@ -379,6 +454,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'stroke-tia',
     title: 'Stroke / TIA (FAST)',
     category: 'Neurological',
+    presentationType: 'condition',
     aliases: [
       'stroke',
       'tia',
@@ -406,6 +482,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Obs: BP (avoid aggressive lowering on scene), HR/rhythm, RR, SpO₂, Temp, GCS + pupils',
       '12-Lead ECG: Check for AF/MI only if rapid and does not delay transfer',
     ],
+    differentials: [
+      'Hypoglycaemia: Classic FAST mimic that resolves rapidly once BM is corrected',
+      'Todd’s Paresis: Temporary one-sided post-seizure weakness following a recent fit',
+      'Bell’s Palsy: Isolated peripheral lower motor neurone facial droop (affects forehead too)',
+      'Hemiplegic Migraine: Gradual visual/sensory aura + headache in known migraineurs',
+      'Sepsis / Delirium / SDH: Acute confusion or worsening old stroke deficits during infection',
+    ],
     redFlags: [
       'Any acute FAST-positive or posterior stroke deficit within hyperacute stroke window (pre-alert stroke unit)',
       'Falling GCS, unequal/fixed pupils, severe thunderclap headache, or hypertension + bradycardia (haemorrhage)',
@@ -417,6 +500,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'seizure',
     title: 'Seizure / Convulsion',
     category: 'Neurological',
+    presentationType: 'symptom',
     aliases: [
       'fit',
       'fitting',
@@ -442,6 +526,14 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Neuro & Skin: Pupils, FAST / Todd’s paresis check, neck stiffness, non-blanching rash, head trauma check',
       '12-Lead ECG: Mandatory in first-ever seizure or suspected overdose (arrhythmia, long QTc, wide QRS)',
     ],
+    differentials: [
+      'Known Epilepsy Breakthrough: Missed meds, sleep loss, or intercurrent infection',
+      'Hypoglycaemia / Electrolyte: Low BM (<3.0 mmol/L) or severe hyponatraemia',
+      'Convulsive Syncope: Brief jerks (<15s) during cardiac or vasovagal faint with fast recovery',
+      'Intracranial / Sepsis / Eclampsia: Head bleed, meningitis, fever (children), or pregnancy',
+      'Alcohol Withdrawal / Toxicity: Cessation tremor/fits, or TCA / stimulant overdose',
+      'NEAD / PNES: Dissociative non-epileptic episodes with closed resisted eyes or asynchronous jerks',
+    ],
     redFlags: [
       'Seizure lasting ≥5 minutes or ≥2 seizures without full recovery between (status epilepticus)',
       'First-ever seizure, pregnant/postpartum (eclampsia), or post-head injury',
@@ -453,6 +545,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'acute-confusion',
     title: 'Acute Confusion / Delirium',
     category: 'Neurological',
+    presentationType: 'symptom',
     aliases: [
       'delirium',
       'amts',
@@ -478,6 +571,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Source Exam: Auscultate chest, palpate abdomen for suprapubic bladder distension/tenderness, check skin/calves/catheter',
       '12-Lead ECG: Exclude silent MI, fast AF, or heart block',
     ],
+    differentials: [
+      'Infection / Sepsis: UTI, chest infection, blocked catheter, or wound sepsis',
+      'Hypoxia / Hypercapnia: Low SpO₂ or CO₂ retention drowsiness in COPD',
+      'Metabolic / Endocrine: Hypoglycaemia, dehydration, AKI, or severe hyponatraemia',
+      'Subdural / Stroke: Minor recent fall on blood thinners or acute intracranial event',
+      'Medications / Retention: New opioids/anticholinergics, alcohol withdrawal, severe constipation, or urinary retention',
+    ],
     redFlags: [
       'Hypoxia, hypotension, hypoglycaemia, or sepsis high-risk NEWS2 criteria',
       'Falling GCS, new drowsiness (hypoactive delirium), or acute focal neurology',
@@ -493,6 +593,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'abdominal-pain',
     title: 'Abdominal Pain',
     category: 'Abdominal, GI & Renal',
+    presentationType: 'symptom',
     aliases: ['abdo pain', 'abdo', 'stomach pain', 'tummy pain', 'epigastric pain'],
     keyQuestions: [
       'Site & Radiation: Exact region/quadrant? Radiating or migrated to RIF, back, shoulder-tip, or groin?',
@@ -510,6 +611,14 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Auscultate & Loins: Bowel sounds present/absent; check lower back / renal angle tenderness',
       '12-Lead ECG: Perform for epigastric/upper abdo pain, SOB, or autonomic signs',
     ],
+    differentials: [
+      'Ruptured AAA / Mesenteric: Older adult with sudden tearing pain, shock, or pulsatile mass',
+      'Ectopic / Ovarian: Lower abdominal pain, PV bleed, or missed period in childbearing age',
+      'Appendicitis / Peritonitis: Pain migrating to RIF, fever, guarding, or rigid abdomen',
+      'Cholecystitis / Pancreatitis: RUQ or epigastric pain radiating to back/scapula + vomiting',
+      'Bowel Obstruction / Renal Colic: Colicky pain + bilious vomiting, or loin-to-groin pain',
+      'Extra-Abdominal Mimics: Inferior MI, basal pneumonia, or diabetic ketoacidosis (DKA)',
+    ],
     redFlags: [
       'Severe abdo/back pain with hypotension, pale/clammy skin, syncope, or pulsating mass',
       'Possible pregnancy with abdo/pelvic pain, PV bleed, shoulder-tip pain, or syncope',
@@ -521,6 +630,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'gi-bleed',
     title: 'GI Bleed (Haematemesis / PR / Melaena)',
     category: 'Abdominal, GI & Renal',
+    presentationType: 'symptom',
     aliases: [
       'upper gi bleed',
       'lower gi bleed',
@@ -549,6 +659,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Abdominal Exam: Distension/ascites, epigastric or generalised tenderness, guarding, rigidity',
       '12-Lead ECG: Perform if tachycardic, hypotensive, chest symptoms, or older adult',
     ],
+    differentials: [
+      'Peptic Ulcer Disease: Epigastric pain, coffee-ground vomit, or melaena (NSAIDs/anticoagulants)',
+      'Oesophageal Varices: Large-volume bright red haematemesis in chronic liver disease',
+      'Mallory-Weiss Tear: Streaks of fresh blood following forceful non-bloody retching',
+      'Lower GI / Diverticular: Brisk maroon/fresh PR bleeding — diverticular, IBD, or malignancy',
+      'Mimics (Iron / Nosebleed): Black stools from iron/bismuth tablets, or swallowed epistaxis/haemoptysis',
+    ],
     redFlags: [
       'Ongoing large-volume haematemesis or fresh PR bleeding with clots',
       'Tachycardia (HR >100), SBP <90–100 mmHg, postural drop, syncope, or cold/clammy skin',
@@ -560,6 +677,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'vomiting-diarrhoea',
     title: 'Vomiting & Diarrhoea (D&V)',
     category: 'Abdominal, GI & Renal',
+    presentationType: 'symptom',
     aliases: [
       'dnv',
       'd&v',
@@ -584,6 +702,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Abdominal Exam: Distension, localised guarding/rebound, active vs absent bowel sounds',
       '12-Lead ECG: Check if epigastric pain, older adult (inferior MI), or severe electrolyte loss risk',
     ],
+    differentials: [
+      'Viral / Food Gastroenteritis: Crampy pain eased by diarrhoea + sick contacts/suspect food',
+      'Sepsis / UTI / C. diff: Fever, confusion, recent antibiotics, or non-GI infection source',
+      'Surgical / Obstruction: Severe constant pain, guarding, or bilious/faeculent vomiting',
+      'DKA / Addisonian Crisis: High ketones or refractory shock in steroid-dependent patients',
+      'Cardiac / Neuro / Pregnancy: Inferior MI nausea, raised ICP vomiting, or hyperemesis/ectopic',
+    ],
     redFlags: [
       'Hypotension, tachycardia, CRT >2s, confusion, or no urine output >12–18 hours',
       'Haematemesis, coffee-ground, bilious, or faecal vomiting, or bloody diarrhoea/melaena',
@@ -595,6 +720,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'urinary-flank-pain',
     title: 'Urinary / Renal / Flank Pain',
     category: 'Abdominal, GI & Renal',
+    presentationType: 'symptom',
     aliases: [
       'uti',
       'renal colic',
@@ -621,6 +747,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Loins: Gently check unilateral vs bilateral renal angle (CVA) tenderness',
       'Catheter Check: Inspect tubing/bag for kinks, output volume, clots, or sediment if catheterised',
     ],
+    differentials: [
+      'Renal Colic (Stone): Excruciating loin-to-groin colicky waves — patient unable to lie still',
+      'Pyelonephritis / Urosepsis: Fever, rigors, nausea, and unilateral loin tenderness',
+      'Lower UTI / Blocked Catheter: Dysuria, frequency, confusion in elderly, or bypassing tubing',
+      'Ruptured AAA (Mimic): Loin/flank pain in >50 yrs with hypotension or syncope',
+      'Acute Retention / Ovarian: Palpable suprapubic bladder, or torsion/ectopic pelvic pain',
+    ],
     redFlags: [
       'Flank/back pain in patient >50 yrs with hypotension, syncope, or pulsatile abdo mass (ruptured AAA)',
       'Fever/rigors, tachycardia, hypotension, or confusion with loin pain (obstructed infected kidney / urosepsis)',
@@ -636,6 +769,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'suspected-sepsis',
     title: 'Suspected Sepsis / Infection',
     category: 'Medical, Endocrine & Sepsis',
+    presentationType: 'condition',
     aliases: [
       'sepsis',
       'news2',
@@ -658,6 +792,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Identify Source: Auscultate chest, palpate abdomen, inspect wounds/ulcers/IV lines/catheters, check meningism',
       '12-Lead ECG: Check if tachycardic, hypotensive, or unwell older adult',
     ],
+    differentials: [
+      'Uncomplicated Viral Illness: Mild fever/aches without high NEWS2, confusion, or shock',
+      'Anaphylaxis / PE: Acute hypotension/tachycardia with bronchospasm or pleuritic SOB',
+      'DKA / Thyroid / Addisonian: Metabolic shock or dehydration mimicking septic collapse',
+      'Cardiogenic / Hypovolaemic Shock: Silent MI, hidden GI bleed, or ruptured AAA',
+      'Drug Toxicity: Serotonin syndrome or stimulant overdose driving fever and tachycardia',
+    ],
     redFlags: [
       'Objective new confusion / altered behaviour / reduced GCS, or NEWS2 ≥7',
       'RR ≥25/min, or new O₂ >40% required to keep SpO₂ ≥92% (≥88% in hypercapnic COPD)',
@@ -670,6 +811,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'diabetic-emergency',
     title: 'Diabetic Emergency (Hypo / Hyper / DKA)',
     category: 'Medical, Endocrine & Sepsis',
+    presentationType: 'condition',
     aliases: [
       'diabetes',
       'hypoglycaemia',
@@ -698,6 +840,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Neurological Screen: Pupils & FAST (confirm focal signs resolve fully after hypo treatment)',
       '12-Lead ECG: Screen for silent MI trigger and hyper/hypokalaemic T-wave changes',
     ],
+    differentials: [
+      'Sepsis / Infection: Often co-exists and triggers DKA/HHS — check Temp & NEWS2',
+      'Salicylate (Aspirin) Overdose: Deep fast breathing mimicking DKA without very high BM',
+      'Stroke / Intoxication: Focal deficits or slurred speech that fail to resolve post-glucose',
+      'Euglycaemic DKA: Acidosis + high ketones on SGLT2 inhibitors despite near-normal BM',
+      'Acute Surgical Abdomen: Pancreatitis/appendicitis mimicking DKA vomiting/abdo pain',
+    ],
     redFlags: [
       'BM <4.0 mmol/L with reduced GCS, airway risk, seizure, or failure to recover after glucose/glucagon',
       'Blood ketones ≥3.0 mmol/L, Kussmaul breathing, acetone breath, or vomiting/abdo pain (DKA)',
@@ -709,6 +858,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'anaphylaxis',
     title: 'Anaphylaxis / Allergic Reaction',
     category: 'Medical, Endocrine & Sepsis',
+    presentationType: 'condition',
     aliases: [
       'allergy',
       'allergic reaction',
@@ -733,6 +883,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Circulation: HR, BP, CRT, skin pallor/flushing — keep patient flat/legs raised (do NOT sit/stand upright if hypotensive)',
       'Skin Check: Inspect trunk/limbs for urticaria/erythema (remember skin signs are absent in ~20% of cases)',
     ],
+    differentials: [
+      'Severe Asthma Attack: Acute wheeze without facial swelling, hives, GI cramps, or shock',
+      'ACEi / Hereditary Angioedema: Isolated lip/tongue swelling without hives or hypotension',
+      'Vasovagal Faint: Sudden pallor, sweat, and bradycardia rather than tachycardia + airway signs',
+      'Panic / Globus: Throat tightness and fast breathing with normal chest sounds and sats',
+      'Mild Allergy / Urticaria: Itchy rash or mild hives with completely clear A, B, and C',
+    ],
     redFlags: [
       'Any Airway (swollen tongue/throat, hoarse voice, stridor), Breathing (SOB, wheeze, hypoxia), or Circulation (hypotension, collapse) compromise',
       'Rapid progression within minutes of trigger or poor/transient response to IM adrenaline',
@@ -744,6 +901,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'epistaxis',
     title: 'Epistaxis (Nosebleed)',
     category: 'Medical, Endocrine & Sepsis',
+    presentationType: 'symptom',
     aliases: ['nosebleed', 'nose bleed', 'nasal bleed', 'epistaxis'],
     keyQuestions: [
       'Onset & Duration: Exact start time, continuous bleed duration, one nostril vs both nostrils?',
@@ -757,6 +915,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Obs: HR, BP (screen both hypotension/shock and severe hypertension), RR, SpO₂, CRT, GCS',
       'Inspect: Check nostrils and posterior oropharynx (with torch) for ongoing arterial/posterior trickle',
       'Bleeding Screen: Check conjunctiva/skin for pallor, unexplained bruising, or petechiae',
+    ],
+    differentials: [
+      'Anterior (Little’s Area): Unilateral nose picking/dryness — stops with soft-nose pressure',
+      'Posterior Arterial Bleed: Heavy bleeding down throat / spitting blood despite pressure',
+      'Anticoagulant / Coagulopathy: Prolonged bleeding on warfarin, DOACs, or low platelets',
+      'Hypertensive Urgency: Severely raised BP driving persistent nasal ooze',
+      'Facial / Base-of-Skull Trauma: Post-impact epistaxis alongside CSF leak or nasal fracture',
     ],
     redFlags: [
       'Airway compromise, aspiration risk, or brisk posterior bleeding into the pharynx',
@@ -773,6 +938,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'elderly-fall',
     title: 'Fall in Older Adult / Frailty',
     category: 'Trauma & MSK',
+    presentationType: 'symptom',
     aliases: [
       'falls',
       'mechanical fall',
@@ -799,6 +965,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Hips & Limbs: Check shortened externally rotated leg (#NOF), straight-leg raise, distal pulses/sensation, weight-bearing if safe',
       'Long-Lie Effects: Skin/pressure areas, core temperature (hypothermia), hydration, dark urine/muscle tenderness (rhabdomyolysis)',
     ],
+    differentials: [
+      'Extrinsic Trip / Slip: Clear environmental hazard without dizziness or blackout',
+      'Postural Hypotension: Standing drop from dehydration, ACEi/diuretics, or new meds',
+      'Cardiac / Arrhythmia: Silent MI, AF, heart block, or aortic stenosis syncope',
+      'Infection / Delirium / Stroke: Hidden UTI, pneumonia, sepsis, or acute TIA/stroke weakness',
+      'Hypo / Polypharmacy / Injury: Low BM, sedatives, or hidden #NOF / subdural bleed',
+    ],
     redFlags: [
       'Head strike on anticoagulants/antiplatelets, GCS <15, focal neurology, amnesia, or vomiting',
       'Midline cervical/spinal tenderness, limb numbness/weakness, or positive C-spine rule',
@@ -810,6 +983,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'back-pain',
     title: 'Back Pain',
     category: 'Trauma & MSK',
+    presentationType: 'symptom',
     aliases: [
       'cauda equina',
       'ces',
@@ -833,6 +1007,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Abdo & Bladder: Palpate abdomen to exclude pulsatile AAA mass and suprapubic distended bladder (urinary retention)',
       'Loins: Check renal angle tenderness if fever or urinary symptoms present',
     ],
+    differentials: [
+      'Cauda Equina (CES): Saddle numbness, urinary retention/incontinence, bilateral sciatica',
+      'Ruptured AAA / Dissection: Sudden tearing back/flank pain + shock in >50 yrs',
+      'Malignancy / Discitis: Constant night pain, cancer history, or fever + IVDU',
+      'Renal Colic / Pyelonephritis: Colicky loin-to-groin waves or fever + renal tenderness',
+      'Mechanical / Sciatica: Lifting trigger eased by posture, unilateral nerve-root pain',
+    ],
     redFlags: [
       'Saddle anaesthesia, urinary retention/incontinence, faecal incontinence, or progressive/bilateral leg weakness (Cauda Equina)',
       'Sudden tearing back/flank/abdo pain with shock, syncope, or pulsatile mass >50 yrs (ruptured AAA)',
@@ -844,6 +1025,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'major-trauma-burns',
     title: 'Major Trauma / Head Injury / Burns',
     category: 'Trauma & MSK',
+    presentationType: 'condition',
     aliases: [
       'trauma',
       'rtc',
@@ -870,6 +1052,12 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Disability: GCS (E/V/M), pupils, BM, 4-limb movement/sensation; check CSF fluid or Battle’s/panda eyes',
       'Exposure & Burns: Estimate %TBSA (Wallace Rule of 9s / palm = 1%), check facial burns/soot/singed nasal hairs/hoarseness, keep warm',
     ],
+    differentials: [
+      'Medical Collapse Trigger: Did STEMI, arrhythmia, stroke, seizure, or hypo cause the RTC/fall?',
+      'Hidden Haemorrhage: Chest, abdomen, pelvis, or femurs bleeding silently behind normal early BP',
+      'Tension / Tamponade: Shock driven by obstructed chest return rather than pure blood loss',
+      'Neurogenic Shock / CO: Bradycardic hypotension (high C-spine injury) or smoke CO/cyanide toxicity',
+    ],
     redFlags: [
       'RR <10 or >29, SBP <90 mmHg / absent radial pulse, HR >120, or tourniquet applied (Major Trauma Centre triage)',
       'GCS ≤13, GCS motor ≤4, unequal pupils, focal neurology, >1 vomit, open/basal skull #, or anticoagulated head injury',
@@ -885,6 +1073,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'maternity-obstetric',
     title: 'Maternity / Labour / PV Bleed',
     category: 'Maternity, Paeds & Mental Health',
+    presentationType: 'symptom',
     aliases: [
       'pregnancy',
       'labour',
@@ -911,6 +1100,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'External Visual (Consent/Chaperone): ONLY inspect perineum if crowning/urge to push, heavy bleed, or cord prolapse suspected',
       'If Baby Born: Dry/warm newborn, tone, breathing/crying, HR (<100 / <60), APGAR at 1 & 5 mins, maternal blood loss (PPH >500 mL) & placenta check',
     ],
+    differentials: [
+      'Ectopic (<24w): One-sided abdo/pelvic pain, PV bleed, shoulder-tip pain, or syncope',
+      'Miscarriage / Show: Crampy PV bleed/clots <24w, or harmless pink mucous plug near term',
+      'Abruption vs Praevia (≥24w): Painful woody-hard uterus (abruption) vs painless bright bleed (praevia)',
+      'Pre-Eclampsia / Eclampsia: BP ≥140/90 with headache, visual spots, RUQ pain, or seizure',
+      'Active Labour / Sepsis: Regular worsening contractions, ruptured membranes, or maternal fever/tachycardia',
+    ],
     redFlags: [
       'Imminent/complicated birth: crowning/urge to push, cord prolapse, breech/limb presentation, shoulder dystocia, or thick meconium',
       'Heavy PV bleed, woody-hard painful abdomen (placental abruption), or PPH >500 mL / maternal shock',
@@ -922,6 +1118,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'paediatric-assessment',
     title: 'Unwell Child / Paediatric Assessment',
     category: 'Maternity, Paeds & Mental Health',
+    presentationType: 'symptom',
     aliases: [
       'paeds',
       'paediatric',
@@ -947,6 +1144,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Circulation: Age-specific HR, central (sternum) & peripheral CRT, skin temperature/mottling/turgor, fontanelle (bulging vs sunken)',
       'Disability & Exposure: AVPU/GCS, pupils, Temp, BM (if drowsy/fitting/poor intake), full undressed skin check for non-blanching rash',
     ],
+    differentials: [
+      'Croup vs Epiglottitis: Barking cough + stridor (croup) vs silent toxic drooling child (epiglottitis — hands off throat)',
+      'Bronchiolitis / VIW: Infant <12m with coryza, fine crackles/wheeze, and feeding difficulty',
+      'Sepsis / Meningococcal: Fever, lethargy, persistent tachycardia, or non-blanching rash',
+      'Gastroenteritis / Pyloric: Fluid loss with sunken fontanelle/dry nappies, or green/projectile vomiting',
+      'Febrile Seizure vs NAI: Brief fever fit with fast recovery, or inconsistent injury/delay',
+    ],
     redFlags: [
       'Pale/mottled/ashen/blue skin, no response to social cues, won’t wake/stay awake, or weak high-pitched/continuous cry',
       'Grunting, apnoea, RR >60/min, moderate-severe chest indrawing, stridor at rest, or drooling (epiglottitis)',
@@ -958,6 +1162,7 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
     id: 'mental-health-crisis',
     title: 'Mental Health / Overdose / Self-Harm',
     category: 'Maternity, Paeds & Mental Health',
+    presentationType: 'symptom',
     aliases: [
       'mh',
       'mental health',
@@ -985,6 +1190,13 @@ export const PREGENERATED_ASSESSMENTS: ClinicalAssessmentItem[] = [
       'Injuries & Wounds: Assess depth, bleeding, tendon/neurovascular integrity if self-harmed',
       '12-Lead ECG: Essential for suspected overdose (check QTc prolongation, QRS widening, arrhythmias)',
       'Capacity (MCA): Assess & document 2-stage capacity if refusing essential emergency physical treatment or conveyance',
+    ],
+    differentials: [
+      'Medical Delirium Mimics: Hypoglycaemia, hypoxia, sepsis, head injury, or alcohol withdrawal causing agitation',
+      'Mixed / Delayed Overdose: Staggered paracetamol, MR/XL tablets, or TCA cardiac toxicity',
+      'Panic Attack vs Medical: Hyperventilation/SOB — always exclude PE, asthma, and ACS first',
+      'Acute Psychosis / Mania: Hallucinations, paranoia, or severe distress affecting self-care/safety',
+      'Suicidal Crisis / DSH: Acute situational distress alongside self-injury requiring safeguarding/MHA review',
     ],
     redFlags: [
       'Active suicidal intent with plan/means, recent high-lethality attempt, or inability to maintain safety',

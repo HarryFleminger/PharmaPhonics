@@ -1,3 +1,5 @@
+export type AssessmentPresentationType = 'symptom' | 'condition';
+
 /**
  * Structured pre-hospital clinical assessment checklist for a medical condition or
  * common 999 ambulance call-out presentation.
@@ -8,12 +10,16 @@ export interface ClinicalAssessmentItem {
   title: string;
   /** System or call-out category (e.g. "Cardiovascular", "Respiratory", "Abdominal & GI") */
   category: string;
+  /** Whether the prompt is a broad presenting symptom or a specific suspected condition */
+  presentationType: AssessmentPresentationType;
   /** Common UK pre-hospital abbreviations & synonyms for instant local search */
   aliases: string[];
   /** Focused SOCRATES/SOCATE/ROS questions to ask */
   keyQuestions: string[];
   /** Direct bedside assessments & primary/secondary survey checks */
   keyAssessments: string[];
+  /** Key differentials ("What Could This Be?") or clinical mimics ("What Else Could It Be?") */
+  differentials: string[];
   /** High-risk red flags requiring urgent escalation */
   redFlags: string[];
 }

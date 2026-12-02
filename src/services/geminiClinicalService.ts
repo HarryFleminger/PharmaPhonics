@@ -43,7 +43,7 @@ const MAX_DRUG_NAME_LENGTH = 120;
 const CLINICAL_STORAGE_KEY = 'medspeak_clinical_cache_v1';
 const TOXICITY_STORAGE_KEY = 'medspeak_toxicity_cache_v1';
 const PRESCRIPTION_SCAN_STORAGE_KEY = 'medspeak_prescription_scan_cache_v2';
-const ASSESSMENT_STORAGE_KEY = 'medspeak_assessment_cache_v1';
+const ASSESSMENT_STORAGE_KEY = 'medspeak_assessment_cache_v2';
 const CONDITION_STORAGE_KEY = 'medspeak_condition_cache_v2';
 const BRAND_STORAGE_KEY = 'medspeak_brand_cache_v3';
 const MAX_PERSISTED_PRESCRIPTION_SCANS = 25;
@@ -169,10 +169,12 @@ function isValidAssessmentItem(value: unknown): value is ClinicalAssessmentItem 
     record.title.trim() !== '' &&
     typeof record.category === 'string' &&
     record.category.trim() !== '' &&
+    (record.presentationType === 'symptom' || record.presentationType === 'condition') &&
     Array.isArray(record.aliases) &&
     record.aliases.every((item) => typeof item === 'string') &&
     isNonEmptyStringArray(record.keyQuestions) &&
     isNonEmptyStringArray(record.keyAssessments) &&
+    isNonEmptyStringArray(record.differentials) &&
     isNonEmptyStringArray(record.redFlags)
   );
 }
@@ -1035,14 +1037,17 @@ function parseAndValidateAssessmentJson(
 
   const title = typeof record.title === 'string' ? record.title.trim() : '';
   const rawCategory = typeof record.category === 'string' ? record.category.trim() : '';
+  const presentationType = record.presentationType === 'condition' ? 'condition' : 'symptom';
   const keyQuestions = toCleanStringArray(record.keyQuestions);
   const keyAssessments = toCleanStringArray(record.keyAssessments);
+  const differentials = toCleanStringArray(record.differentials);
   const redFlags = toCleanStringArray(record.redFlags);
 
   if (
     !title ||
     keyQuestions.length === 0 ||
     keyAssessments.length === 0 ||
+    differentials.length === 0 ||
     redFlags.length === 0
   ) {
     throw new Error('Gemini assessment response missing required checklist fields.');
@@ -1060,9 +1065,11 @@ function parseAndValidateAssessmentJson(
     id: `ai-${slug || 'condition'}`,
     title,
     category: normalizeAssessmentCategory(rawCategory),
+    presentationType,
     aliases: normalizedQuery ? [normalizedQuery] : [],
     keyQuestions,
     keyAssessments,
+    differentials,
     redFlags,
   };
 }

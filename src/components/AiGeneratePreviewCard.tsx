@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   BookOpen,
   HelpCircle,
+  Lightbulb,
   Loader2,
   Pill,
   Skull,
@@ -265,6 +266,31 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     <div key={idx} className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-rose-300 shrink-0" />
                       <span className={`h-3 ${w} rounded bg-rose-200/75 ${shimmerBarClass}`} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4. What Could This Be? / Differentials */}
+              <div className="lg:col-span-2 bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-amber-100">
+                  <div className="p-1 rounded-md bg-amber-100 text-amber-700 shrink-0">
+                    <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
+                    What Could This Be?
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2" aria-hidden="true">
+                  {[
+                    ['w-20', 'w-5/6'],
+                    ['w-24', 'w-3/4'],
+                  ].map(([labelW, bodyW], idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <span
+                        className={`h-3 ${labelW} rounded bg-amber-100 shrink-0 ${shimmerBarClass}`}
+                      />
+                      <span className={`h-3 ${bodyW} rounded bg-slate-200/80 ${shimmerBarClass}`} />
                     </div>
                   ))}
                 </div>

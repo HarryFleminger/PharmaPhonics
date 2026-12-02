@@ -3,6 +3,7 @@ import {
   HelpCircle,
   Stethoscope,
   AlertTriangle,
+  Lightbulb,
   Sparkles,
   ChevronDown,
   ChevronUp,
@@ -195,6 +196,47 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                 ))}
               </ul>
             </section>
+
+            {/* 4. Smart Differentials ("What Could This Be?" / "What Else Could It Be?") */}
+            {assessment.differentials.length > 0 && (
+              <section
+                aria-label={
+                  assessment.presentationType === 'condition'
+                    ? `What else ${assessment.title} could be`
+                    : `What ${assessment.title} could be`
+                }
+                className="lg:col-span-2 bg-white rounded-xl border border-amber-200 p-3.5 sm:p-4 shadow-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-amber-100">
+                  <div className="flex items-center gap-2">
+                    <div className="p-1 rounded-md bg-amber-100 text-amber-700 shrink-0">
+                      <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">
+                      {assessment.presentationType === 'condition'
+                        ? 'What Else Could It Be?'
+                        : 'What Could This Be?'}
+                    </h3>
+                  </div>
+                  <span className="text-[11px] font-medium text-amber-800/80">
+                    {assessment.presentationType === 'condition'
+                      ? 'Mimics to rule out'
+                      : 'Key differentials'}
+                  </span>
+                </div>
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1.5 mt-2.5">
+                  {assessment.differentials.map((differential, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2 text-xs sm:text-sm leading-snug"
+                    >
+                      <span className="text-amber-600 font-bold select-none shrink-0">-</span>
+                      <span>{renderChecklistLine(differential, 'text-amber-800')}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           {/* Gemini AI Attribution / Disclaimer */}

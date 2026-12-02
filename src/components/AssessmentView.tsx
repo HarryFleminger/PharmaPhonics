@@ -94,6 +94,7 @@ function searchAssessments(
     } else if (
       item.keyQuestions.some((line) => normalizeSearchText(line).includes(qNorm)) ||
       item.keyAssessments.some((line) => normalizeSearchText(line).includes(qNorm)) ||
+      item.differentials.some((line) => normalizeSearchText(line).includes(qNorm)) ||
       item.redFlags.some((line) => normalizeSearchText(line).includes(qNorm))
     ) {
       score = 25;
