@@ -30,6 +30,13 @@ import { AiGeneratePreviewCard } from './AiGeneratePreviewCard';
 import { trackEvent, scrubSearchTermForAnalytics } from '../services/analyticsService';
 import { scrollElementBelowStickyHeader } from '../utils/scrollUtils';
 
+export interface ExternalConditionRequest {
+  mode: 'open' | 'generate';
+  conditionId?: string;
+  conditionTitle: string;
+  trigger: number;
+}
+
 interface ConditionViewProps {
   onOpenCondition?: () => void;
   onSelectMedication: (drugName: string, conditionTitle: string) => void;
@@ -39,11 +46,7 @@ interface ConditionViewProps {
   onListen: (id: string, name: string) => void;
   isQuickCategoriesMinimized?: boolean;
   onSetQuickCategoriesMinimized?: (minimized: boolean | ((prev: boolean) => boolean)) => void;
-  externalConditionRequest?: {
-    conditionId: string;
-    conditionTitle: string;
-    trigger: number;
-  } | null;
+  externalConditionRequest?: ExternalConditionRequest | null;
 }
 
 function normalizeSearchText(text: string): string {
@@ -217,6 +220,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   }, [aiConditions]);
 
   const lastHandledExternalTriggerRef = useRef<number>(0);
+  const handleLookupWithAiRef = useRef<((rawCondition: string) => Promise<void>) | null>(null);
 
   useEffect(() => {
     if (
@@ -240,11 +244,8 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
       }
     }
     const mergedList = Array.from(mergedMap.values());
-    const matched = mergedList.find(
-      (item) => item.id === externalConditionRequest.conditionId
-    );
 
-    if (matched) {
+    const openMatchedCondition = (matched: ClinicalConditionItem) => {
       setQuery('');
       setAiError(null);
       setActiveCategory(matched.category);
@@ -254,6 +255,39 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
       setExpandedIds({ [matched.id]: true });
       pendingCardScrollIdRef.current = matched.id;
       setCardScrollTrigger((prev) => prev + 1);
+    };
+
+    if (externalConditionRequest.mode === 'generate') {
+      const targetTitle = externalConditionRequest.conditionTitle.trim();
+      const targetLower = targetTitle.toLowerCase();
+      const existingMatch = mergedList.find(
+        (item) =>
+          item.title.toLowerCase() === targetLower ||
+          item.aliases.some((alias) => alias.toLowerCase() === targetLower)
+      );
+
+      if (existingMatch) {
+        openMatchedCondition(existingMatch);
+      } else {
+        setSelectedConditionId(null);
+        setActiveCategory(null);
+        setIsCategoryDrawerMinimized(true);
+        setQuickCategoriesMinimized(true);
+        setExpandedIds({});
+        setAiError(null);
+        setQuery(targetTitle);
+        pendingScrollRef.current = true;
+        void handleLookupWithAiRef.current?.(targetTitle);
+      }
+      return;
+    }
+
+    const matched = mergedList.find(
+      (item) => item.id === externalConditionRequest.conditionId
+    );
+
+    if (matched) {
+      openMatchedCondition(matched);
     } else {
       setActiveCategory(null);
       setIsCategoryDrawerMinimized(false);
@@ -443,6 +477,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
       setIsAiLoading(false);
     }
   };
+  handleLookupWithAiRef.current = handleLookupWithAi;
 
   const trimmedQuery = query.trim();
   const hasSearchQuery = trimmedQuery !== '';

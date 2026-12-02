@@ -1004,7 +1004,7 @@ export const PREGENERATED_CONDITIONS: ClinicalConditionItem[] = [
     title: 'Ischaemic Heart Disease & Angina (IHD)',
     phoneticSpelling: 'iss-KEE-mik hart dih-ZEEZ',
     category: 'Cardiovascular',
-    aliases: ['ihd', 'cad', 'coronary artery disease', 'angina', 'acs', 'stemi', 'nstemi', 'previous mi', 'cabg', 'stents', 'pci'],
+    aliases: ['ihd', 'cad', 'coronary artery disease', 'angina', 'acs', 'stemi', 'nstemi', 'mi', 'previous mi', 'cabg', 'stents', 'pci'],
     overview:
       'Impaired myocardial blood supply caused by atherosclerotic narrowing of the coronary arteries. Stable angina causes predictable exertional chest tightness relieved by rest or GTN, whereas plaque rupture causes Acute Coronary Syndromes (NSTEMI/STEMI).',
     causesAndPathophysiology: [

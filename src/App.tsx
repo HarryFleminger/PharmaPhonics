@@ -46,7 +46,7 @@ import { BrandProductGroupCard, getBrandGroupDomId } from './components/BrandPro
 import { NoticeModal } from './components/NoticeModal';
 import { WelcomePage } from './components/WelcomePage';
 import { AssessmentView } from './components/AssessmentView';
-import { ConditionView } from './components/ConditionView';
+import { ConditionView, ExternalConditionRequest } from './components/ConditionView';
 import { HowToUseCard } from './components/HowToUseCard';
 import { Footer } from './components/Footer';
 import { FeedbackModal } from './components/FeedbackModal';
@@ -96,11 +96,8 @@ export function App() {
     query: string;
     trigger: number;
   } | null>(null);
-  const [externalConditionRequest, setExternalConditionRequest] = useState<{
-    conditionId: string;
-    conditionTitle: string;
-    trigger: number;
-  } | null>(null);
+  const [externalConditionRequest, setExternalConditionRequest] =
+    useState<ExternalConditionRequest | null>(null);
 
   // Toxicity Mode state & Tox Calculator inputs
   const [isToxicityMode, setIsToxicityMode] = useState(false);
@@ -942,6 +939,7 @@ export function App() {
         assessment_title: assessmentTitle,
         condition_id: condition.id,
         condition_title: condition.title,
+        is_ai_generate: false,
       });
       if (activeSection !== 'conditions') {
         setActiveSection('conditions');
@@ -950,8 +948,31 @@ export function App() {
       }
       setIsConditionCategoriesMinimized(true);
       setExternalConditionRequest((prev) => ({
+        mode: 'open',
         conditionId: condition.id,
         conditionTitle: condition.title,
+        trigger: (prev?.trigger ?? 0) + 1,
+      }));
+    },
+    [activeSection]
+  );
+
+  const handleGenerateAssessmentCondition = useCallback(
+    (conditionLabel: string, assessmentTitle: string) => {
+      trackEvent('assessment_condition_clicked', {
+        assessment_title: assessmentTitle,
+        condition_title: conditionLabel,
+        is_ai_generate: true,
+      });
+      if (activeSection !== 'conditions') {
+        setActiveSection('conditions');
+        trackEvent('section_switched', { section: 'conditions' });
+        trackPageView('/conditions');
+      }
+      setIsConditionCategoriesMinimized(true);
+      setExternalConditionRequest((prev) => ({
+        mode: 'generate',
+        conditionTitle: conditionLabel,
         trigger: (prev?.trigger ?? 0) + 1,
       }));
     },
@@ -1413,6 +1434,7 @@ export function App() {
             <AssessmentView
               onOpenAssessment={triggerFirstTimeClinicalWarning}
               onSelectCondition={handleSelectAssessmentCondition}
+              onGenerateCondition={handleGenerateAssessmentCondition}
               isActive={activeSection === 'assessments'}
               isQuickCategoriesMinimized={isAssessmentCategoriesMinimized}
               onSetQuickCategoriesMinimized={setIsAssessmentCategoriesMinimized}

@@ -39,6 +39,27 @@ export const CHANGELOG_SEEN_STORAGE_KEY = 'medspeak_last_seen_changelog_version'
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: 'v1.7',
+    date: 'December 2026',
+    title: 'Smart Differentials & One-Tap Condition Links',
+    summary:
+      'Assessment cards now surface key differentials and clinical mimics—with clickable pills to open matching Condition refreshers instantly or generate new ones with AI.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Smart Differentials section on every 999 Assessment card—automatically adapting between "What Could This Be?" for broad symptoms (e.g. Chest Pain) and "What Else Could It Be?" mimics for specific diagnoses (e.g. Suspected PE).',
+      },
+      {
+        badge: 'New Feature',
+        text: 'One-tap Condition Refresher pills beneath differentials: tap green pills to jump straight to pre-built or cached Conditions, or tap dashed AI pills to generate a new refresher live in the Conditions tab.',
+      },
+      {
+        badge: 'New Feature',
+        text: 'Added a Trauma & Injuries Quick Category in Conditions covering 7 common UK pre-hospital traumas (#NOF, TBI, Pneumothorax, Spinal Cord Injury, Pelvic & Long-Bone Fractures, Burns, and Haemorrhagic Shock).',
+      },
+    ],
+  },
+  {
     version: 'v1.6',
     date: 'November 2026',
     title: 'Interactive Shimmering AI Preview Cards',

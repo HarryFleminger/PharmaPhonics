@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { ClinicalAssessmentItem } from '../types/assessment';
 import { ClinicalConditionItem } from '../types/condition';
+import { DifferentialConditionLink } from '../utils/differentialConditionMatcher';
 import { GlossaryText } from './ClinicalGlossary';
 
 interface AssessmentCardProps {
@@ -19,8 +20,9 @@ interface AssessmentCardProps {
   assessment: ClinicalAssessmentItem;
   isExpanded: boolean;
   onToggle: (assessment: ClinicalAssessmentItem) => void;
-  matchedConditions?: ClinicalConditionItem[];
+  differentialLinks?: DifferentialConditionLink[];
   onSelectCondition?: (condition: ClinicalConditionItem, assessmentTitle: string) => void;
+  onGenerateCondition?: (conditionLabel: string, assessmentTitle: string) => void;
 }
 
 /**
@@ -64,9 +66,15 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
   assessment,
   isExpanded,
   onToggle,
-  matchedConditions,
+  differentialLinks,
   onSelectCondition,
+  onGenerateCondition,
 }) => {
+  const visibleLinks = (differentialLinks ?? []).filter((link) =>
+    link.type === 'existing' ? Boolean(onSelectCondition) : Boolean(onGenerateCondition)
+  );
+  const hasExistingLinks = visibleLinks.some((link) => link.type === 'existing');
+  const hasGenerateLinks = visibleLinks.some((link) => link.type === 'generate');
   return (
     <article
       id={id}
@@ -243,24 +251,45 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                   ))}
                 </ul>
 
-                {matchedConditions && matchedConditions.length > 0 && onSelectCondition && (
+                {visibleLinks.length > 0 && (
                   <div className="mt-3.5 pt-3 border-t border-amber-100">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
-                      Related Condition Refreshers (tap to open in Conditions)
+                      {hasExistingLinks && hasGenerateLinks
+                        ? 'Condition Refreshers (tap to open or generate with AI)'
+                        : hasExistingLinks
+                        ? 'Related Condition Refreshers (tap to open in Conditions)'
+                        : 'Condition Refreshers (tap to generate with AI in Conditions)'}
                     </p>
                     <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                      {matchedConditions.map((condition) => (
-                        <button
-                          key={condition.id}
-                          type="button"
-                          onClick={() => onSelectCondition(condition, assessment.title)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border border-emerald-200 hover:border-ambulance-green text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
-                        >
-                          <HeartPulse className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{condition.title}</span>
-                          <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
-                        </button>
-                      ))}
+                      {visibleLinks.map((link) =>
+                        link.type === 'existing' ? (
+                          <button
+                            key={`existing-${link.condition.id}`}
+                            type="button"
+                            onClick={() => onSelectCondition?.(link.condition, assessment.title)}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border border-emerald-200 hover:border-ambulance-green text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
+                          >
+                            <HeartPulse className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{link.condition.title}</span>
+                            <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
+                          </button>
+                        ) : (
+                          <button
+                            key={`gen-${link.label.toLowerCase()}`}
+                            type="button"
+                            title={`Generate ${link.label} refresher with Gemini AI`}
+                            onClick={() => onGenerateCondition?.(link.label, assessment.title)}
+                            className="group/pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-nhs-blue text-nhs-blue hover:text-white border border-dashed border-sky-300 hover:border-nhs-blue hover:border-solid text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
+                          >
+                            <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{link.label}</span>
+                            <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-100/90 group-hover/pill:bg-white/20 text-nhs-blue group-hover/pill:text-white transition-colors">
+                              AI
+                            </span>
+                            <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
+                          </button>
+                        )
+                      )}
                     </div>
                   </div>
                 )}

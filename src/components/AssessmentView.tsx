@@ -30,11 +30,12 @@ import { AssessmentCard, getAssessmentCardDomId } from './AssessmentCard';
 import { AiGeneratePreviewCard } from './AiGeneratePreviewCard';
 import { trackEvent, scrubSearchTermForAnalytics } from '../services/analyticsService';
 import { scrollElementBelowStickyHeader } from '../utils/scrollUtils';
-import { findMatchingConditionsForDifferentials } from '../utils/differentialConditionMatcher';
+import { buildDifferentialConditionLinks } from '../utils/differentialConditionMatcher';
 
 interface AssessmentViewProps {
   onOpenAssessment?: () => void;
   onSelectCondition?: (condition: ClinicalConditionItem, assessmentTitle: string) => void;
+  onGenerateCondition?: (conditionLabel: string, assessmentTitle: string) => void;
   isActive?: boolean;
   isQuickCategoriesMinimized?: boolean;
   onSetQuickCategoriesMinimized?: (minimized: boolean | ((prev: boolean) => boolean)) => void;
@@ -118,6 +119,7 @@ function searchAssessments(
 export const AssessmentView: React.FC<AssessmentViewProps> = ({
   onOpenAssessment,
   onSelectCondition,
+  onGenerateCondition,
   isActive,
   isQuickCategoriesMinimized,
   onSetQuickCategoriesMinimized,
@@ -847,11 +849,12 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
               assessment={assessment}
               isExpanded={Boolean(expandedIds[assessment.id]) || hasSingleSearchMatch}
               onToggle={handleToggleCard}
-              matchedConditions={findMatchingConditionsForDifferentials(
+              differentialLinks={buildDifferentialConditionLinks(
                 assessment.differentials,
                 availableConditions
               )}
               onSelectCondition={onSelectCondition}
+              onGenerateCondition={onGenerateCondition}
             />
           ))}
 
@@ -889,11 +892,12 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
             assessment={selectedAssessment}
             isExpanded={expandedIds[selectedAssessment.id] ?? true}
             onToggle={handleToggleCard}
-            matchedConditions={findMatchingConditionsForDifferentials(
+            differentialLinks={buildDifferentialConditionLinks(
               selectedAssessment.differentials,
               availableConditions
             )}
             onSelectCondition={onSelectCondition}
+            onGenerateCondition={onGenerateCondition}
           />
         </section>
       ) : null}
