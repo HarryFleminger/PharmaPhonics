@@ -526,6 +526,7 @@ export const PREGENERATED_CONDITIONS: ClinicalConditionItem[] = [
     category: 'Endocrine & Metabolic',
     aliases: [
       'addison',
+      'addisonian',
       'adrenal insufficiency',
       'adrenal crisis',
       'addisonian crisis',
@@ -1003,7 +1004,7 @@ export const PREGENERATED_CONDITIONS: ClinicalConditionItem[] = [
     title: 'Ischaemic Heart Disease & Angina (IHD)',
     phoneticSpelling: 'iss-KEE-mik hart dih-ZEEZ',
     category: 'Cardiovascular',
-    aliases: ['ihd', 'cad', 'coronary artery disease', 'angina', 'previous mi', 'cabg', 'stents', 'pci'],
+    aliases: ['ihd', 'cad', 'coronary artery disease', 'angina', 'acs', 'stemi', 'nstemi', 'previous mi', 'cabg', 'stents', 'pci'],
     overview:
       'Impaired myocardial blood supply caused by atherosclerotic narrowing of the coronary arteries. Stable angina causes predictable exertional chest tightness relieved by rest or GTN, whereas plaque rupture causes Acute Coronary Syndromes (NSTEMI/STEMI).',
     causesAndPathophysiology: [
@@ -1032,7 +1033,7 @@ export const PREGENERATED_CONDITIONS: ClinicalConditionItem[] = [
     title: 'Hypertension',
     phoneticSpelling: 'hy-per-TEN-shun',
     category: 'Cardiovascular',
-    aliases: ['htn', 'high blood pressure', 'malignant hypertension', 'hypertensive emergency'],
+    aliases: ['htn', 'high blood pressure', 'malignant hypertension', 'hypertensive emergency', 'hypertensive urgency', 'hypertensive crisis'],
     overview:
       'Persistently elevated systemic arterial blood pressure (≥140/90 mmHg in clinic) that chronically damages blood vessel endothelium and forces the heart to pump against higher afterload. Usually asymptomatic at baseline, it underpins stroke, heart failure, aortic dissection, and CKD.',
     causesAndPathophysiology: [
@@ -1234,7 +1235,7 @@ export const PREGENERATED_CONDITIONS: ClinicalConditionItem[] = [
     title: 'Traumatic Brain Injury (TBI)',
     phoneticSpelling: 'traw-MAT-ik brayn IN-jer-ee',
     category: 'Trauma & Injuries',
-    aliases: ['tbi', 'hi', 'head injury', 'concussion', 'subdural', 'extradural', 'diffuse axonal injury'],
+    aliases: ['tbi', 'hi', 'head injury', 'concussion', 'sdh', 'subdural', 'subdural haematoma', 'subdural bleed', 'extradural', 'diffuse axonal injury'],
     overview:
       'Structural or physiological disruption of brain function caused by external mechanical force—ranging from mild concussion to severe intracranial bleeding and diffuse axonal injury. Primary injury occurs at the moment of impact, while secondary brain injury develops minutes to hours later from hypoxia, hypotension, or rising intracranial pressure.',
     causesAndPathophysiology: [
@@ -1264,7 +1265,7 @@ export const PREGENERATED_CONDITIONS: ClinicalConditionItem[] = [
     title: 'Pneumothorax & Tension Pneumothorax',
     phoneticSpelling: 'nyoo-moh-THOR-aks',
     category: 'Trauma & Injuries',
-    aliases: ['tension pneumothorax', 'collapsed lung', 'sucking chest wound', 'open pneumothorax', 'haemopneumothorax'],
+    aliases: ['pneumothorax', 'tension pneumothorax', 'collapsed lung', 'sucking chest wound', 'open pneumothorax', 'haemopneumothorax'],
     overview:
       'Accumulation of air inside the pleural space between the lung and chest wall, causing partial or complete collapse of the affected lung. In trauma, a one-way tissue valve can trap progressive air under pressure (tension pneumothorax), kinking the great veins and precipitating obstructive shock and cardiac arrest.',
     causesAndPathophysiology: [

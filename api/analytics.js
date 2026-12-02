@@ -47,6 +47,7 @@ const ALLOWED_EVENTS = new Set([
   'assessment_viewed',
   'assessment_search_no_match',
   'assessment_ai_generated',
+  'assessment_condition_clicked',
   'condition_category_selected',
   'condition_viewed',
   'condition_search_no_match',

@@ -12,6 +12,7 @@ import {
   GeminiClinicalDetails,
   GeminiToxicityDetails,
 } from './types/medication';
+import { ClinicalConditionItem } from './types/condition';
 import { useDebounce } from './hooks/useDebounce';
 import { searchMedicationsWithBrandHierarchy } from './services/openPrescribingService';
 import {
@@ -93,6 +94,11 @@ export function App() {
   );
   const [externalAssessmentSearch, setExternalAssessmentSearch] = useState<{
     query: string;
+    trigger: number;
+  } | null>(null);
+  const [externalConditionRequest, setExternalConditionRequest] = useState<{
+    conditionId: string;
+    conditionTitle: string;
     trigger: number;
   } | null>(null);
 
@@ -930,6 +936,28 @@ export function App() {
     [activeSection]
   );
 
+  const handleSelectAssessmentCondition = useCallback(
+    (condition: ClinicalConditionItem, assessmentTitle: string) => {
+      trackEvent('assessment_condition_clicked', {
+        assessment_title: assessmentTitle,
+        condition_id: condition.id,
+        condition_title: condition.title,
+      });
+      if (activeSection !== 'conditions') {
+        setActiveSection('conditions');
+        trackEvent('section_switched', { section: 'conditions' });
+        trackPageView('/conditions');
+      }
+      setIsConditionCategoriesMinimized(true);
+      setExternalConditionRequest((prev) => ({
+        conditionId: condition.id,
+        conditionTitle: condition.title,
+        trigger: (prev?.trigger ?? 0) + 1,
+      }));
+    },
+    [activeSection]
+  );
+
   const handleOpenFeedback = useCallback(
     (source: 'footer' | 'updates_modal' | 'welcome_guide') => {
       setIsFeedbackModalOpen(true);
@@ -1384,6 +1412,8 @@ export function App() {
         >
             <AssessmentView
               onOpenAssessment={triggerFirstTimeClinicalWarning}
+              onSelectCondition={handleSelectAssessmentCondition}
+              isActive={activeSection === 'assessments'}
               isQuickCategoriesMinimized={isAssessmentCategoriesMinimized}
               onSetQuickCategoriesMinimized={setIsAssessmentCategoriesMinimized}
               externalSearchRequest={externalAssessmentSearch}
@@ -1492,6 +1522,7 @@ export function App() {
               onListen={handleListenClick}
               isQuickCategoriesMinimized={isConditionCategoriesMinimized}
               onSetQuickCategoriesMinimized={setIsConditionCategoriesMinimized}
+              externalConditionRequest={externalConditionRequest}
             />
             <HowToUseCard
               isToxicityMode={false}

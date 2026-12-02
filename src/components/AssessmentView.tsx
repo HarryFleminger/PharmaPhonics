@@ -21,15 +21,21 @@ import {
 import {
   fetchConditionAssessment,
   getAllCachedAiAssessments,
+  getAllCachedAiConditions,
 } from '../services/geminiClinicalService';
+import { PREGENERATED_CONDITIONS } from '../data/pregeneratedConditions';
 import { ClinicalAssessmentItem } from '../types/assessment';
+import { ClinicalConditionItem } from '../types/condition';
 import { AssessmentCard, getAssessmentCardDomId } from './AssessmentCard';
 import { AiGeneratePreviewCard } from './AiGeneratePreviewCard';
 import { trackEvent, scrubSearchTermForAnalytics } from '../services/analyticsService';
 import { scrollElementBelowStickyHeader } from '../utils/scrollUtils';
+import { findMatchingConditionsForDifferentials } from '../utils/differentialConditionMatcher';
 
 interface AssessmentViewProps {
   onOpenAssessment?: () => void;
+  onSelectCondition?: (condition: ClinicalConditionItem, assessmentTitle: string) => void;
+  isActive?: boolean;
   isQuickCategoriesMinimized?: boolean;
   onSetQuickCategoriesMinimized?: (minimized: boolean | ((prev: boolean) => boolean)) => void;
   externalSearchRequest?: { query: string; trigger: number } | null;
@@ -111,6 +117,8 @@ function searchAssessments(
 
 export const AssessmentView: React.FC<AssessmentViewProps> = ({
   onOpenAssessment,
+  onSelectCondition,
+  isActive,
   isQuickCategoriesMinimized,
   onSetQuickCategoriesMinimized,
   externalSearchRequest,
@@ -197,6 +205,19 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
     }
     return Array.from(mergedMap.values());
   }, [aiAssessments]);
+
+  const availableConditions = useMemo(() => {
+    const mergedMap = new Map<string, ClinicalConditionItem>();
+    for (const item of PREGENERATED_CONDITIONS) {
+      mergedMap.set(item.id, item);
+    }
+    for (const item of getAllCachedAiConditions()) {
+      if (!mergedMap.has(item.id)) {
+        mergedMap.set(item.id, item);
+      }
+    }
+    return Array.from(mergedMap.values());
+  }, [isActive]);
 
   const lastHandledExternalTriggerRef = useRef<number>(0);
 
@@ -826,6 +847,11 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
               assessment={assessment}
               isExpanded={Boolean(expandedIds[assessment.id]) || hasSingleSearchMatch}
               onToggle={handleToggleCard}
+              matchedConditions={findMatchingConditionsForDifferentials(
+                assessment.differentials,
+                availableConditions
+              )}
+              onSelectCondition={onSelectCondition}
             />
           ))}
 
@@ -863,6 +889,11 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
             assessment={selectedAssessment}
             isExpanded={expandedIds[selectedAssessment.id] ?? true}
             onToggle={handleToggleCard}
+            matchedConditions={findMatchingConditionsForDifferentials(
+              selectedAssessment.differentials,
+              availableConditions
+            )}
+            onSelectCondition={onSelectCondition}
           />
         </section>
       ) : null}

@@ -4,11 +4,14 @@ import {
   Stethoscope,
   AlertTriangle,
   Lightbulb,
+  HeartPulse,
+  ChevronRight,
   Sparkles,
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
 import { ClinicalAssessmentItem } from '../types/assessment';
+import { ClinicalConditionItem } from '../types/condition';
 import { GlossaryText } from './ClinicalGlossary';
 
 interface AssessmentCardProps {
@@ -16,6 +19,8 @@ interface AssessmentCardProps {
   assessment: ClinicalAssessmentItem;
   isExpanded: boolean;
   onToggle: (assessment: ClinicalAssessmentItem) => void;
+  matchedConditions?: ClinicalConditionItem[];
+  onSelectCondition?: (condition: ClinicalConditionItem, assessmentTitle: string) => void;
 }
 
 /**
@@ -59,6 +64,8 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
   assessment,
   isExpanded,
   onToggle,
+  matchedConditions,
+  onSelectCondition,
 }) => {
   return (
     <article
@@ -235,6 +242,28 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                     </li>
                   ))}
                 </ul>
+
+                {matchedConditions && matchedConditions.length > 0 && onSelectCondition && (
+                  <div className="mt-3.5 pt-3 border-t border-amber-100">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                      Related Condition Refreshers (tap to open in Conditions)
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                      {matchedConditions.map((condition) => (
+                        <button
+                          key={condition.id}
+                          type="button"
+                          onClick={() => onSelectCondition(condition, assessment.title)}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border border-emerald-200 hover:border-ambulance-green text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
+                        >
+                          <HeartPulse className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{condition.title}</span>
+                          <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </section>
             )}
           </div>

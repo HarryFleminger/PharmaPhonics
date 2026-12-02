@@ -39,6 +39,11 @@ interface ConditionViewProps {
   onListen: (id: string, name: string) => void;
   isQuickCategoriesMinimized?: boolean;
   onSetQuickCategoriesMinimized?: (minimized: boolean | ((prev: boolean) => boolean)) => void;
+  externalConditionRequest?: {
+    conditionId: string;
+    conditionTitle: string;
+    trigger: number;
+  } | null;
 }
 
 function normalizeSearchText(text: string): string {
@@ -125,6 +130,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   onListen,
   isQuickCategoriesMinimized,
   onSetQuickCategoriesMinimized,
+  externalConditionRequest,
 }) => {
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string | null>(COMMON_CONDITIONS_CATEGORY);
@@ -209,6 +215,56 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
     }
     return Array.from(mergedMap.values());
   }, [aiConditions]);
+
+  const lastHandledExternalTriggerRef = useRef<number>(0);
+
+  useEffect(() => {
+    if (
+      !externalConditionRequest ||
+      externalConditionRequest.trigger === lastHandledExternalTriggerRef.current
+    ) {
+      return;
+    }
+    lastHandledExternalTriggerRef.current = externalConditionRequest.trigger;
+
+    const freshAiConditions = getAllCachedAiConditions();
+    setAiConditions(freshAiConditions);
+
+    const mergedMap = new Map<string, ClinicalConditionItem>();
+    for (const item of PREGENERATED_CONDITIONS) {
+      mergedMap.set(item.id, item);
+    }
+    for (const item of freshAiConditions) {
+      if (!mergedMap.has(item.id)) {
+        mergedMap.set(item.id, item);
+      }
+    }
+    const mergedList = Array.from(mergedMap.values());
+    const matched = mergedList.find(
+      (item) => item.id === externalConditionRequest.conditionId
+    );
+
+    if (matched) {
+      setQuery('');
+      setAiError(null);
+      setActiveCategory(matched.category);
+      setIsCategoryDrawerMinimized(true);
+      setQuickCategoriesMinimized(true);
+      setSelectedConditionId(matched.id);
+      setExpandedIds({ [matched.id]: true });
+      pendingCardScrollIdRef.current = matched.id;
+      setCardScrollTrigger((prev) => prev + 1);
+    } else {
+      setActiveCategory(null);
+      setIsCategoryDrawerMinimized(false);
+      setSelectedConditionId(null);
+      setAiError(null);
+      setQuickCategoriesMinimized(true);
+      setExpandedIds({});
+      pendingScrollRef.current = true;
+      setQuery(externalConditionRequest.conditionTitle.trim());
+    }
+  }, [externalConditionRequest, setQuickCategoriesMinimized]);
 
   const conditionsByCategory = useMemo(() => {
     const map: Record<string, ClinicalConditionItem[]> = {};
