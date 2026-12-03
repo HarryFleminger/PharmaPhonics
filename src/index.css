@@ -56,3 +56,43 @@
 .medspeak-shimmer-fast::after {
   animation-duration: 1s;
 }
+
+/* 3D Card Flip utilities for Assessment sub-card "Why?" explanations */
+.medspeak-flip-scene {
+  perspective: 1400px;
+  -webkit-perspective: 1400px;
+}
+
+.medspeak-flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.medspeak-flip-inner.is-dragging {
+  transition: none;
+}
+
+.medspeak-flip-face,
+.medspeak-flip-back {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.medspeak-flip-face {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.medspeak-flip-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medspeak-flip-inner {
+    transition-duration: 0.01s;
+  }
+}

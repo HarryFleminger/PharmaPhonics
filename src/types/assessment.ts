@@ -22,4 +22,12 @@ export interface ClinicalAssessmentItem {
   differentials: string[];
   /** High-risk red flags requiring urgent escalation */
   redFlags: string[];
+  /** Optional point-by-point clinical rationale for flipping "Key Questions to Ask" */
+  whyQuestions?: string[];
+  /** Optional point-by-point clinical rationale for flipping "Key Assessments to Make" */
+  whyAssessments?: string[];
+  /** Optional point-by-point pathophysiology / escalation rationale for flipping "Red Flags" */
+  whyRedFlags?: string[];
+  /** Optional clinical traps & differentiation pearls for flipping "What Could This Be?" */
+  whyDifferentials?: string[];
 }
