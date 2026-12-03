@@ -102,7 +102,11 @@ function searchAssessments(
       item.keyQuestions.some((line) => normalizeSearchText(line).includes(qNorm)) ||
       item.keyAssessments.some((line) => normalizeSearchText(line).includes(qNorm)) ||
       item.differentials.some((line) => normalizeSearchText(line).includes(qNorm)) ||
-      item.redFlags.some((line) => normalizeSearchText(line).includes(qNorm))
+      item.redFlags.some((line) => normalizeSearchText(line).includes(qNorm)) ||
+      item.whyQuestions.some((line) => normalizeSearchText(line).includes(qNorm)) ||
+      item.whyAssessments.some((line) => normalizeSearchText(line).includes(qNorm)) ||
+      item.whyRedFlags.some((line) => normalizeSearchText(line).includes(qNorm)) ||
+      item.whyDifferentials.some((line) => normalizeSearchText(line).includes(qNorm))
     ) {
       score = 25;
     }

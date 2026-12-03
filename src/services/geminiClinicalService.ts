@@ -43,7 +43,7 @@ const MAX_DRUG_NAME_LENGTH = 120;
 const CLINICAL_STORAGE_KEY = 'medspeak_clinical_cache_v1';
 const TOXICITY_STORAGE_KEY = 'medspeak_toxicity_cache_v1';
 const PRESCRIPTION_SCAN_STORAGE_KEY = 'medspeak_prescription_scan_cache_v2';
-const ASSESSMENT_STORAGE_KEY = 'medspeak_assessment_cache_v2';
+const ASSESSMENT_STORAGE_KEY = 'medspeak_assessment_cache_v3';
 const CONDITION_STORAGE_KEY = 'medspeak_condition_cache_v2';
 const BRAND_STORAGE_KEY = 'medspeak_brand_cache_v3';
 const MAX_PERSISTED_PRESCRIPTION_SCANS = 25;
@@ -175,7 +175,11 @@ function isValidAssessmentItem(value: unknown): value is ClinicalAssessmentItem 
     isNonEmptyStringArray(record.keyQuestions) &&
     isNonEmptyStringArray(record.keyAssessments) &&
     isNonEmptyStringArray(record.differentials) &&
-    isNonEmptyStringArray(record.redFlags)
+    isNonEmptyStringArray(record.redFlags) &&
+    isNonEmptyStringArray(record.whyQuestions) &&
+    isNonEmptyStringArray(record.whyAssessments) &&
+    isNonEmptyStringArray(record.whyRedFlags) &&
+    isNonEmptyStringArray(record.whyDifferentials)
   );
 }
 
@@ -1042,13 +1046,21 @@ function parseAndValidateAssessmentJson(
   const keyAssessments = toCleanStringArray(record.keyAssessments);
   const differentials = toCleanStringArray(record.differentials);
   const redFlags = toCleanStringArray(record.redFlags);
+  const whyQuestions = toCleanStringArray(record.whyQuestions);
+  const whyAssessments = toCleanStringArray(record.whyAssessments);
+  const whyRedFlags = toCleanStringArray(record.whyRedFlags);
+  const whyDifferentials = toCleanStringArray(record.whyDifferentials);
 
   if (
     !title ||
     keyQuestions.length === 0 ||
     keyAssessments.length === 0 ||
     differentials.length === 0 ||
-    redFlags.length === 0
+    redFlags.length === 0 ||
+    whyQuestions.length === 0 ||
+    whyAssessments.length === 0 ||
+    whyRedFlags.length === 0 ||
+    whyDifferentials.length === 0
   ) {
     throw new Error('Gemini assessment response missing required checklist fields.');
   }
@@ -1071,6 +1083,10 @@ function parseAndValidateAssessmentJson(
     keyAssessments,
     differentials,
     redFlags,
+    whyQuestions,
+    whyAssessments,
+    whyRedFlags,
+    whyDifferentials,
   };
 }
 
