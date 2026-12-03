@@ -332,8 +332,20 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                     aria-hidden="true"
                   />
                   <span>
+                    <strong>Swipe-to-Flip &ldquo;Why?&rdquo; Cards:</strong> Swipe sideways or tap{' '}
+                    <strong>Why?</strong> on any assessment box (questions, checks, red flags, or
+                    differentials) to flip it for the clinical reasoning and look-alike traps.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2
+                    className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
                     <strong>Custom AI Checklists:</strong> Search any unlisted presentation,
-                    symptom, or informal description to generate a pocketbook checklist in seconds.
+                    symptom, or informal description to generate a pocketbook checklist with full
+                    clinical reasoning in seconds.
                   </span>
                 </li>
               </ul>

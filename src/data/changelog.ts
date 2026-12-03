@@ -39,6 +39,27 @@ export const CHANGELOG_SEEN_STORAGE_KEY = 'medspeak_last_seen_changelog_version'
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: 'v1.8',
+    date: 'December 2026',
+    title: 'Swipe-to-Flip "Why?" Clinical Reasoning Cards',
+    summary:
+      'Every 999 Assessment sub-card now flips 180° to explain the clinical reasoning behind what we ask, what we check, red flags, and differential traps.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Swipe left/right (or tap "Why?") on Key Questions, Key Assessments, Red Flags, and What Could This Be? across all 26 pre-loaded assessments to flip for point-by-point pathophysiology and clinical traps.',
+      },
+      {
+        badge: 'New Feature',
+        text: 'Custom AI-generated 999 Assessments now automatically generate matching "Why?" clinical reasoning and differentiation pearls on the back of every card.',
+      },
+      {
+        badge: 'Improvement',
+        text: 'Added explicit "MedSpeak is for learning only" and dedicated Toxicity Mode clinical-use disclaimers.',
+      },
+    ],
+  },
+  {
     version: 'v1.7',
     date: 'December 2026',
     title: 'Smart Differentials & One-Tap Condition Links',
