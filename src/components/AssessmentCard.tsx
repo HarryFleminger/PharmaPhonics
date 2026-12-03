@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   HelpCircle,
   Stethoscope,
@@ -67,8 +67,8 @@ type SubCardKey = 'questions' | 'assessments' | 'redFlags' | 'differentials';
 
 interface FlippableSubCardProps {
   canFlip: boolean;
-  isFlipped: boolean;
-  onToggleFlip: () => void;
+  rotationDeg: number;
+  onFlipDirection: (direction: 1 | -1) => void;
   outerClassName?: string;
   front: React.ReactNode;
   back?: React.ReactNode;
@@ -76,14 +76,49 @@ interface FlippableSubCardProps {
 
 const FlippableSubCard: React.FC<FlippableSubCardProps> = ({
   canFlip,
-  isFlipped,
-  onToggleFlip,
+  rotationDeg,
+  onFlipDirection,
   outerClassName = '',
   front,
   back,
 }) => {
   const touchStartRef = useRef<{ x: number; y: number; ignored: boolean } | null>(null);
+  const frontRef = useRef<HTMLDivElement | null>(null);
+  const backRef = useRef<HTMLDivElement | null>(null);
   const [dragOffsetDeg, setDragOffsetDeg] = useState(0);
+  const [heights, setHeights] = useState<{ front: number | null; back: number | null }>({
+    front: null,
+    back: null,
+  });
+
+  const isFlipped = Math.abs(Math.round(rotationDeg / 180)) % 2 === 1;
+
+  useLayoutEffect(() => {
+    if (!canFlip || !back) return;
+    const frontEl = frontRef.current;
+    const backEl = backRef.current;
+    if (!frontEl || !backEl) return;
+
+    const measure = () => {
+      const nextFront = Math.ceil(frontEl.scrollHeight);
+      const nextBack = Math.ceil(backEl.scrollHeight);
+      setHeights((prev) =>
+        prev.front === nextFront && prev.back === nextBack
+          ? prev
+          : { front: nextFront, back: nextBack }
+      );
+    };
+
+    measure();
+
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      measure();
+    });
+    observer.observe(frontEl);
+    observer.observe(backEl);
+    return () => observer.disconnect();
+  }, [canFlip, back, front, isFlipped]);
 
   if (!canFlip || !back) {
     return outerClassName ? <div className={outerClassName}>{front}</div> : <>{front}</>;
@@ -111,7 +146,7 @@ const FlippableSubCard: React.FC<FlippableSubCardProps> = ({
     const dy = touch.clientY - start.y;
 
     if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      const clampedTilt = Math.max(-20, Math.min(20, dx * 0.18));
+      const clampedTilt = Math.max(-24, Math.min(24, dx * 0.22));
       setDragOffsetDeg(clampedTilt);
     }
   };
@@ -128,7 +163,7 @@ const FlippableSubCard: React.FC<FlippableSubCardProps> = ({
     const dy = touch.clientY - start.y;
 
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.35) {
-      onToggleFlip();
+      onFlipDirection(dx > 0 ? 1 : -1);
     }
   };
 
@@ -138,7 +173,8 @@ const FlippableSubCard: React.FC<FlippableSubCardProps> = ({
   };
 
   const isDragging = dragOffsetDeg !== 0;
-  const rotationDeg = (isFlipped ? 180 : 0) + dragOffsetDeg;
+  const activeHeight = isFlipped ? heights.back : heights.front;
+  const displayRotationDeg = rotationDeg + dragOffsetDeg;
 
   return (
     <div
@@ -149,16 +185,23 @@ const FlippableSubCard: React.FC<FlippableSubCardProps> = ({
       onTouchCancel={handleTouchCancel}
     >
       <div
-        className={`medspeak-flip-inner ${isDragging ? 'is-dragging select-none' : ''}`}
-        style={{ transform: `rotateY(${rotationDeg}deg)` }}
+        className={`medspeak-flip-inner ${isDragging ? 'is-dragging select-none' : ''} ${
+          activeHeight === null ? 'is-unmeasured' : ''
+        }`}
+        style={{
+          transform: `rotateY(${displayRotationDeg}deg)`,
+          height: activeHeight !== null ? `${activeHeight}px` : undefined,
+        }}
       >
         <div
+          ref={frontRef}
           aria-hidden={isFlipped}
           className={`medspeak-flip-face ${isFlipped ? 'pointer-events-none' : ''}`}
         >
           {front}
         </div>
         <div
+          ref={backRef}
           aria-hidden={!isFlipped}
           className={`medspeak-flip-back ${!isFlipped ? 'pointer-events-none' : ''}`}
         >
@@ -178,26 +221,26 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
   onSelectCondition,
   onGenerateCondition,
 }) => {
-  const [flippedCards, setFlippedCards] = useState<Record<SubCardKey, boolean>>({
-    questions: false,
-    assessments: false,
-    redFlags: false,
-    differentials: false,
+  const [flipAngles, setFlipAngles] = useState<Record<SubCardKey, number>>({
+    questions: 0,
+    assessments: 0,
+    redFlags: 0,
+    differentials: 0,
   });
 
   useEffect(() => {
-    setFlippedCards({
-      questions: false,
-      assessments: false,
-      redFlags: false,
-      differentials: false,
+    setFlipAngles({
+      questions: 0,
+      assessments: 0,
+      redFlags: 0,
+      differentials: 0,
     });
   }, [assessment.id, isExpanded]);
 
-  const toggleFlip = (key: SubCardKey) => {
-    setFlippedCards((prev) => ({
+  const flipSubCard = (key: SubCardKey, direction: 1 | -1) => {
+    setFlipAngles((prev) => ({
       ...prev,
-      [key]: !prev[key],
+      [key]: prev[key] + direction * 180,
     }));
   };
 
@@ -287,12 +330,12 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
             {/* 1. Key Questions to Ask */}
             <FlippableSubCard
               canFlip={hasWhyQuestions}
-              isFlipped={flippedCards.questions}
-              onToggleFlip={() => toggleFlip('questions')}
+              rotationDeg={flipAngles.questions}
+              onFlipDirection={(dir) => flipSubCard('questions', dir)}
               front={
                 <section
                   aria-label={`Key questions to ask for ${assessment.title}`}
-                  className="h-full bg-white rounded-xl border border-sky-200 p-3.5 sm:p-4 shadow-xs"
+                  className="bg-white rounded-xl border border-sky-200 p-3.5 sm:p-4 shadow-xs"
                 >
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-sky-100">
                     <div className="flex items-center gap-2 min-w-0">
@@ -306,7 +349,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                     {hasWhyQuestions && (
                       <button
                         type="button"
-                        onClick={() => toggleFlip('questions')}
+                        onClick={() => flipSubCard('questions', 1)}
                         aria-label={`Flip Key Questions to see clinical reasoning for ${assessment.title}`}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 hover:bg-nhs-blue text-nhs-blue hover:text-white border border-sky-200 hover:border-nhs-blue text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                       >
@@ -332,7 +375,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                 hasWhyQuestions ? (
                   <section
                     aria-label={`Why we ask these questions for ${assessment.title}`}
-                    className="h-full bg-gradient-to-br from-sky-50/90 via-white to-white rounded-xl border-2 border-sky-300 p-3.5 sm:p-4 shadow-xs"
+                    className="bg-gradient-to-br from-sky-50/90 via-white to-white rounded-xl border-2 border-sky-300 p-3.5 sm:p-4 shadow-xs"
                   >
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-sky-200/80">
                       <div className="flex items-center gap-2 min-w-0">
@@ -345,7 +388,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                       </div>
                       <button
                         type="button"
-                        onClick={() => toggleFlip('questions')}
+                        onClick={() => flipSubCard('questions', -1)}
                         aria-label={`Flip back to Key Questions checklist for ${assessment.title}`}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white hover:bg-sky-100 text-nhs-blue border border-sky-300 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                       >
@@ -372,12 +415,12 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
             {/* 2. Key Assessments to Make */}
             <FlippableSubCard
               canFlip={hasWhyAssessments}
-              isFlipped={flippedCards.assessments}
-              onToggleFlip={() => toggleFlip('assessments')}
+              rotationDeg={flipAngles.assessments}
+              onFlipDirection={(dir) => flipSubCard('assessments', dir)}
               front={
                 <section
                   aria-label={`Key assessments to make for ${assessment.title}`}
-                  className="h-full bg-white rounded-xl border border-emerald-200 p-3.5 sm:p-4 shadow-xs"
+                  className="bg-white rounded-xl border border-emerald-200 p-3.5 sm:p-4 shadow-xs"
                 >
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-emerald-100">
                     <div className="flex items-center gap-2 min-w-0">
@@ -391,7 +434,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                     {hasWhyAssessments && (
                       <button
                         type="button"
-                        onClick={() => toggleFlip('assessments')}
+                        onClick={() => flipSubCard('assessments', 1)}
                         aria-label={`Flip Key Assessments to see clinical reasoning for ${assessment.title}`}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border border-emerald-200 hover:border-ambulance-green text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                       >
@@ -417,7 +460,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                 hasWhyAssessments ? (
                   <section
                     aria-label={`Why we check these assessments for ${assessment.title}`}
-                    className="h-full bg-gradient-to-br from-emerald-50/90 via-white to-white rounded-xl border-2 border-emerald-300 p-3.5 sm:p-4 shadow-xs"
+                    className="bg-gradient-to-br from-emerald-50/90 via-white to-white rounded-xl border-2 border-emerald-300 p-3.5 sm:p-4 shadow-xs"
                   >
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-emerald-200/80">
                       <div className="flex items-center gap-2 min-w-0">
@@ -430,7 +473,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                       </div>
                       <button
                         type="button"
-                        onClick={() => toggleFlip('assessments')}
+                        onClick={() => flipSubCard('assessments', -1)}
                         aria-label={`Flip back to Key Assessments checklist for ${assessment.title}`}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white hover:bg-emerald-100 text-ambulance-green border border-emerald-300 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                       >
@@ -458,12 +501,12 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
             <FlippableSubCard
               outerClassName="lg:col-span-2"
               canFlip={hasWhyRedFlags}
-              isFlipped={flippedCards.redFlags}
-              onToggleFlip={() => toggleFlip('redFlags')}
+              rotationDeg={flipAngles.redFlags}
+              onFlipDirection={(dir) => flipSubCard('redFlags', dir)}
               front={
                 <section
                   aria-label={`Red flags for ${assessment.title}`}
-                  className="h-full bg-rose-50/80 rounded-xl border-2 border-rose-200 p-3.5 sm:p-4 shadow-xs"
+                  className="bg-rose-50/80 rounded-xl border-2 border-rose-200 p-3.5 sm:p-4 shadow-xs"
                 >
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-rose-200/80">
                     <div className="flex items-center gap-2 min-w-0">
@@ -477,7 +520,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                     {hasWhyRedFlags && (
                       <button
                         type="button"
-                        onClick={() => toggleFlip('redFlags')}
+                        onClick={() => flipSubCard('redFlags', 1)}
                         aria-label={`Flip Red Flags to see why they are urgent for ${assessment.title}`}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/90 hover:bg-rose-700 text-rose-700 hover:text-white border border-rose-300 hover:border-rose-700 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                       >
@@ -505,7 +548,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                 hasWhyRedFlags ? (
                   <section
                     aria-label={`Why these red flags matter for ${assessment.title}`}
-                    className="h-full bg-gradient-to-br from-rose-100/85 via-rose-50/60 to-white rounded-xl border-2 border-rose-300 p-3.5 sm:p-4 shadow-xs"
+                    className="bg-gradient-to-br from-rose-100/85 via-rose-50/60 to-white rounded-xl border-2 border-rose-300 p-3.5 sm:p-4 shadow-xs"
                   >
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-rose-200/90">
                       <div className="flex items-center gap-2 min-w-0">
@@ -518,7 +561,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                       </div>
                       <button
                         type="button"
-                        onClick={() => toggleFlip('redFlags')}
+                        onClick={() => flipSubCard('redFlags', -1)}
                         aria-label={`Flip back to Red Flags for ${assessment.title}`}
                         className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white hover:bg-rose-100 text-rose-700 border border-rose-300 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                       >
@@ -547,8 +590,8 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
               <FlippableSubCard
                 outerClassName="lg:col-span-2"
                 canFlip={hasWhyDifferentials}
-                isFlipped={flippedCards.differentials}
-                onToggleFlip={() => toggleFlip('differentials')}
+                rotationDeg={flipAngles.differentials}
+                onFlipDirection={(dir) => flipSubCard('differentials', dir)}
                 front={
                   <section
                     aria-label={
@@ -556,7 +599,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                         ? `What else ${assessment.title} could be`
                         : `What ${assessment.title} could be`
                     }
-                    className="h-full bg-white rounded-xl border border-amber-200 p-3.5 sm:p-4 shadow-xs"
+                    className="bg-white rounded-xl border border-amber-200 p-3.5 sm:p-4 shadow-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-amber-100">
                       <div className="flex items-center gap-2 min-w-0">
@@ -578,7 +621,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                         {hasWhyDifferentials && (
                           <button
                             type="button"
-                            onClick={() => toggleFlip('differentials')}
+                            onClick={() => flipSubCard('differentials', 1)}
                             aria-label={`Flip differentials to see clinical traps and how to distinguish for ${assessment.title}`}
                             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-600 text-amber-800 hover:text-white border border-amber-300 hover:border-amber-600 text-[11px] font-bold transition-colors cursor-pointer"
                           >
@@ -648,7 +691,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                   hasWhyDifferentials ? (
                     <section
                       aria-label={`Clinical traps and how to distinguish differentials for ${assessment.title}`}
-                      className="h-full bg-gradient-to-br from-amber-50/90 via-white to-white rounded-xl border-2 border-amber-300 p-3.5 sm:p-4 shadow-xs"
+                      className="bg-gradient-to-br from-amber-50/90 via-white to-white rounded-xl border-2 border-amber-300 p-3.5 sm:p-4 shadow-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-amber-200/80">
                         <div className="flex items-center gap-2 min-w-0">
@@ -661,7 +704,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                         </div>
                         <button
                           type="button"
-                          onClick={() => toggleFlip('differentials')}
+                          onClick={() => flipSubCard('differentials', -1)}
                           aria-label={`Flip back to Differentials for ${assessment.title}`}
                           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                         >

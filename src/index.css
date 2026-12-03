@@ -64,23 +64,31 @@
 }
 
 .medspeak-flip-inner {
-  display: grid;
-  height: 100%;
+  position: relative;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, height;
 }
 
 .medspeak-flip-inner.is-dragging {
-  transition: none;
+  transition: height 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .medspeak-flip-face,
 .medspeak-flip-back {
-  grid-area: 1 / 1;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+.medspeak-flip-inner.is-unmeasured .medspeak-flip-face {
+  position: relative;
 }
 
 .medspeak-flip-face {
