@@ -3,7 +3,7 @@ import { AlertTriangle, Volume2, X } from 'lucide-react';
 
 interface NoticeModalProps {
   isOpen: boolean;
-  variant: 'clinical-warning' | 'pronunciation-notice';
+  variant: 'clinical-warning' | 'toxicity-warning' | 'pronunciation-notice';
   title: string;
   message: string;
   confirmLabel: string;
@@ -23,6 +23,7 @@ export const NoticeModal: React.FC<NoticeModalProps> = ({
   if (!isOpen) return null;
 
   const isWarning = variant === 'clinical-warning';
+  const isToxicityWarning = variant === 'toxicity-warning';
 
   return (
     <div
@@ -39,7 +40,9 @@ export const NoticeModal: React.FC<NoticeModalProps> = ({
         {/* Top Accent Banner */}
         <div
           className={`px-5 py-4 flex items-center justify-between gap-3 border-b ${
-            isWarning
+            isToxicityWarning
+              ? 'bg-rose-50 border-rose-200 text-rose-950'
+              : isWarning
               ? 'bg-amber-50 border-amber-200 text-amber-950'
               : 'bg-emerald-50 border-emerald-200 text-emerald-950'
           }`}
@@ -47,12 +50,14 @@ export const NoticeModal: React.FC<NoticeModalProps> = ({
           <div className="flex items-center gap-2.5 min-w-0">
             <div
               className={`p-2 rounded-xl flex items-center justify-center shrink-0 ${
-                isWarning
+                isToxicityWarning
+                  ? 'bg-rose-100 text-rose-700 border border-rose-300/80'
+                  : isWarning
                   ? 'bg-amber-100 text-amber-700 border border-amber-300/80'
                   : 'bg-emerald-100 text-ambulance-green border border-emerald-300/80'
               }`}
             >
-              {isWarning ? (
+              {isToxicityWarning || isWarning ? (
                 <AlertTriangle className="w-5 h-5" aria-hidden="true" />
               ) : (
                 <Volume2 className="w-5 h-5" aria-hidden="true" />
@@ -87,7 +92,9 @@ export const NoticeModal: React.FC<NoticeModalProps> = ({
               type="button"
               onClick={onConfirm}
               className={`w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-semibold text-sm text-white shadow-sm transition-all cursor-pointer active:scale-[0.99] ${
-                isWarning
+                isToxicityWarning
+                  ? 'bg-rose-600 hover:bg-rose-700'
+                  : isWarning
                   ? 'bg-amber-600 hover:bg-amber-700'
                   : 'bg-ambulance-green hover:bg-emerald-800'
               }`}

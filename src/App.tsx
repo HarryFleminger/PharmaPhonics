@@ -123,6 +123,9 @@ export function App() {
   const [hasSeenJrcalcWarning, setHasSeenJrcalcWarning] = useState(false);
   const [isJrcalcModalOpen, setIsJrcalcModalOpen] = useState(false);
 
+  const [hasSeenToxicityWarning, setHasSeenToxicityWarning] = useState(false);
+  const [isToxicityModalOpen, setIsToxicityModalOpen] = useState(false);
+
   const [hasSeenVoiceNotice, setHasSeenVoiceNotice] = useState(false);
   const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
   const [pendingSpeech, setPendingSpeech] = useState<{ id: string; name: string } | null>(
@@ -299,6 +302,17 @@ export function App() {
     }
   }, [hasSeenJrcalcWarning]);
 
+  // Triggers the first-time Toxicity Mode disclaimer modal whenever
+  // Toxicity Mode is entered or revealed from anywhere in the app
+  const triggerFirstTimeToxicityWarning = useCallback((): boolean => {
+    if (!hasSeenToxicityWarning) {
+      setHasSeenToxicityWarning(true);
+      setIsToxicityModalOpen(true);
+      return true;
+    }
+    return false;
+  }, [hasSeenToxicityWarning]);
+
   const handleSelectMedication = useCallback(
     (item: BnfMedicationItem) => {
       const cardKey = getCardKey(item);
@@ -363,9 +377,13 @@ export function App() {
         source: sourceOverride ?? (clickedMedication ? 'card_button' : 'header_badge'),
       });
 
+      const openedToxWarning = nextToxMode ? triggerFirstTimeToxicityWarning() : false;
+
       const nextSelectedKeys = { ...selectedCardKeys };
       if (clickedMedication) {
-        triggerFirstTimeClinicalWarning();
+        if (!openedToxWarning) {
+          triggerFirstTimeClinicalWarning();
+        }
         nextSelectedKeys[getCardKey(clickedMedication)] = true;
         setSelectedCardKeys(nextSelectedKeys);
       }
@@ -410,6 +428,7 @@ export function App() {
       loadToxicityDetailsForMedication,
       loadClinicalDetailsForMedication,
       triggerFirstTimeClinicalWarning,
+      triggerFirstTimeToxicityWarning,
     ]
   );
 
@@ -888,8 +907,11 @@ export function App() {
         trackEvent('section_switched', { section: nextSection });
         trackPageView(getSectionVirtualPath(nextSection));
       }
+      if (nextSection === 'medications' && isToxicityMode) {
+        triggerFirstTimeToxicityWarning();
+      }
     },
-    [activeSection]
+    [activeSection, isToxicityMode, triggerFirstTimeToxicityWarning]
   );
 
   const handleSelectConditionMedication = useCallback(
@@ -1041,10 +1063,20 @@ export function App() {
       <NoticeModal
         isOpen={isJrcalcModalOpen}
         variant="clinical-warning"
-        title="JRCALC Clinical Disclaimer"
+        title="MedSpeak is for learning only"
         message="Practitioners must always check JRCALC+ (or local Trust clinical guidelines) for use on the road. Do not make any clinical decisions based on the information on this app — it is for learning purposes only."
         confirmLabel="I Understand"
         onConfirm={() => setIsJrcalcModalOpen(false)}
+      />
+
+      {/* First-Time Toxicity Mode Learning Disclaimer Modal */}
+      <NoticeModal
+        isOpen={isToxicityModalOpen}
+        variant="toxicity-warning"
+        title="Toxicity Mode — Learning Only"
+        message="This toxicity and overdose section is strictly for learning purposes only. Clinicians must NOT make any clinical decision using the information or calculations in this part of the app. Always consult TOXBASE, NPIS, JRCALC+, and local Trust clinical guidelines."
+        confirmLabel="I Understand — Learning Only"
+        onConfirm={() => setIsToxicityModalOpen(false)}
       />
 
       {/* First-Time Voice Pronunciation Notice Modal */}
@@ -1518,6 +1550,8 @@ export function App() {
                 handleSwitchSection('medications');
                 if (!isToxicityMode) {
                   handleToggleToxicityMode(undefined, 'how_to_use');
+                } else {
+                  triggerFirstTimeToxicityWarning();
                 }
                 setIsToxCalculatorMinimized(false);
                 requestAnimationFrame(() => {
@@ -1624,6 +1658,8 @@ export function App() {
                 handleSwitchSection('medications');
                 if (!isToxicityMode) {
                   handleToggleToxicityMode(undefined, 'how_to_use');
+                } else {
+                  triggerFirstTimeToxicityWarning();
                 }
                 setIsToxCalculatorMinimized(false);
                 requestAnimationFrame(() => {

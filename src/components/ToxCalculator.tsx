@@ -242,6 +242,18 @@ export const ToxCalculator: React.FC<ToxCalculatorProps> = ({
       {/* Inputs & Live Calculated Outputs (Hidden when Minimized) */}
       {!isMinimized && (
         <div className="p-4 sm:p-5 space-y-4">
+        <div
+          role="note"
+          className="rounded-xl bg-rose-50/90 border border-rose-200 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-rose-950"
+        >
+          <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="leading-snug">
+            <strong>Learning purposes only:</strong> Clinicians must <strong>NOT</strong> make any
+            clinical decision using the information or calculations in this part of the app. Always
+            consult TOXBASE, NPIS, and local guidelines.
+          </p>
+        </div>
+
         {/* Three Number Inputs */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           {/* 1. Dose per pill (mg or mcg) */}
