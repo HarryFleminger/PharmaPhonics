@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 
 interface HowToUseCardProps {
+  activeSection?: 'medications' | 'assessments' | 'conditions';
   isToxicityMode?: boolean;
   onClickSearchDrugs: () => void;
   onClickUploadMedList: () => void;
@@ -21,6 +22,7 @@ interface HowToUseCardProps {
 }
 
 export const HowToUseCard: React.FC<HowToUseCardProps> = ({
+  activeSection = 'assessments',
   isToxicityMode = false,
   onClickSearchDrugs,
   onClickUploadMedList,
@@ -29,6 +31,45 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
   onClickConditions,
   onClickToxicityMode,
 }) => {
+  const headerBadgeClass = isToxicityMode
+    ? 'bg-rose-50 text-rose-600 border-rose-200'
+    : activeSection === 'medications'
+    ? 'bg-amber-50 text-amber-700 border-amber-200'
+    : activeSection === 'conditions'
+    ? 'bg-sky-50 text-nhs-blue border-sky-200'
+    : 'bg-emerald-50 text-ambulance-green border-emerald-200';
+
+  const quickCategoriesRowHoverClass = isToxicityMode
+    ? 'hover:bg-rose-50/70 hover:border-rose-300'
+    : activeSection === 'medications'
+    ? 'hover:bg-amber-50/70 hover:border-amber-300'
+    : activeSection === 'conditions'
+    ? 'hover:bg-sky-50/70 hover:border-sky-300'
+    : 'hover:bg-emerald-50/70 hover:border-emerald-300';
+
+  const quickCategoriesIconClass = isToxicityMode
+    ? 'bg-rose-100 text-rose-600'
+    : activeSection === 'medications'
+    ? 'bg-amber-100 text-amber-700'
+    : activeSection === 'conditions'
+    ? 'bg-sky-100 text-nhs-blue'
+    : 'bg-emerald-100 text-ambulance-green';
+
+  const quickCategoriesChevronClass = isToxicityMode
+    ? 'group-hover:text-rose-600'
+    : activeSection === 'medications'
+    ? 'group-hover:text-amber-700'
+    : activeSection === 'conditions'
+    ? 'group-hover:text-nhs-blue'
+    : 'group-hover:text-ambulance-green';
+
+  const quickCategoriesDescription =
+    activeSection === 'medications'
+      ? 'tap any category above to browse commonly encountered UK emergency and prescription drugs.'
+      : activeSection === 'conditions'
+      ? 'tap any category above to browse common, complex, or system-based medical conditions.'
+      : 'tap any category above to browse common 999 call-outs and presenting symptoms.';
+
   return (
     <div
       className={`bg-white rounded-2xl border p-4 sm:p-8 max-w-2xl mx-auto my-3 sm:my-6 shadow-sm ${
@@ -37,11 +78,7 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
     >
       <div className="flex flex-col items-center text-center mb-3.5 sm:mb-5">
         <div
-          className={`w-12 h-12 rounded-2xl border flex items-center justify-center mb-3 ${
-            isToxicityMode
-              ? 'bg-rose-50 text-rose-600 border-rose-200'
-              : 'bg-emerald-50 text-ambulance-green border-emerald-200'
-          }`}
+          className={`w-12 h-12 rounded-2xl border flex items-center justify-center mb-3 ${headerBadgeClass}`}
         >
           {isToxicityMode ? (
             <Skull className="w-6 h-6" aria-hidden="true" />
@@ -64,7 +101,7 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
             className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left transition-all cursor-pointer active:scale-[0.99] group ${
               isToxicityMode
                 ? 'hover:bg-rose-50/70 hover:border-rose-300'
-                : 'hover:bg-emerald-50/70 hover:border-emerald-300'
+                : 'hover:bg-amber-50/70 hover:border-amber-300'
             }`}
           >
             <div className="flex items-start gap-3 min-w-0">
@@ -72,7 +109,7 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
                 className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
                   isToxicityMode
                     ? 'bg-rose-100 text-rose-600'
-                    : 'bg-emerald-100 text-ambulance-green'
+                    : 'bg-amber-100 text-amber-700'
                 }`}
               >
                 <Search className="w-4 h-4" aria-hidden="true" />
@@ -86,7 +123,7 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
               className={`w-4 h-4 text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 ${
                 isToxicityMode
                   ? 'group-hover:text-rose-600'
-                  : 'group-hover:text-ambulance-green'
+                  : 'group-hover:text-amber-700'
               }`}
               aria-hidden="true"
             />
@@ -97,79 +134,6 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
           <button
             type="button"
             onClick={onClickUploadMedList}
-            className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left transition-all cursor-pointer active:scale-[0.99] group ${
-              isToxicityMode
-                ? 'hover:bg-rose-50/70 hover:border-rose-300'
-                : 'hover:bg-emerald-50/70 hover:border-emerald-300'
-            }`}
-          >
-            <div className="flex items-start gap-3 min-w-0">
-              <div
-                className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
-                  isToxicityMode
-                    ? 'bg-rose-100 text-rose-600'
-                    : 'bg-emerald-100 text-ambulance-green'
-                }`}
-              >
-                <Camera className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <span className="text-xs sm:text-sm text-slate-700 leading-snug">
-                <strong className="text-slate-900">Multiple Meds / Prescription</strong> — type or
-                paste multiple medications to study, or snap a prescription photo for a holistic
-                overview.
-              </span>
-            </div>
-            <ChevronRight
-              className={`w-4 h-4 text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                isToxicityMode
-                  ? 'group-hover:text-rose-600'
-                  : 'group-hover:text-ambulance-green'
-              }`}
-              aria-hidden="true"
-            />
-          </button>
-        </li>
-
-        <li>
-          <button
-            type="button"
-            onClick={onClickQuickCategories}
-            className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left transition-all cursor-pointer active:scale-[0.99] group ${
-              isToxicityMode
-                ? 'hover:bg-rose-50/70 hover:border-rose-300'
-                : 'hover:bg-emerald-50/70 hover:border-emerald-300'
-            }`}
-          >
-            <div className="flex items-start gap-3 min-w-0">
-              <div
-                className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
-                  isToxicityMode
-                    ? 'bg-rose-100 text-rose-600'
-                    : 'bg-emerald-100 text-ambulance-green'
-                }`}
-              >
-                <FolderOpen className="w-4 h-4" aria-hidden="true" />
-              </div>
-              <span className="text-xs sm:text-sm text-slate-700 leading-snug">
-                <strong className="text-slate-900">Quick Categories</strong> — tap any category
-                above to browse commonly encountered emergency drugs or 999 call-outs.
-              </span>
-            </div>
-            <ChevronRight
-              className={`w-4 h-4 text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 ${
-                isToxicityMode
-                  ? 'group-hover:text-rose-600'
-                  : 'group-hover:text-ambulance-green'
-              }`}
-              aria-hidden="true"
-            />
-          </button>
-        </li>
-
-        <li>
-          <button
-            type="button"
-            onClick={onClickAssessments}
             className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left transition-all cursor-pointer active:scale-[0.99] group ${
               isToxicityMode
                 ? 'hover:bg-rose-50/70 hover:border-rose-300'
@@ -184,6 +148,67 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
                     : 'bg-amber-100 text-amber-700'
                 }`}
               >
+                <Camera className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span className="text-xs sm:text-sm text-slate-700 leading-snug">
+                <strong className="text-slate-900">Multiple Meds / Prescription</strong> — type or
+                paste multiple medications to study, or snap a prescription photo for a holistic
+                overview.
+              </span>
+            </div>
+            <ChevronRight
+              className={`w-4 h-4 text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 ${
+                isToxicityMode
+                  ? 'group-hover:text-rose-600'
+                  : 'group-hover:text-amber-700'
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+        </li>
+
+        <li>
+          <button
+            type="button"
+            onClick={onClickQuickCategories}
+            className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left transition-all cursor-pointer active:scale-[0.99] group ${quickCategoriesRowHoverClass}`}
+          >
+            <div className="flex items-start gap-3 min-w-0">
+              <div
+                className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${quickCategoriesIconClass}`}
+              >
+                <FolderOpen className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <span className="text-xs sm:text-sm text-slate-700 leading-snug">
+                <strong className="text-slate-900">Quick Categories</strong> —{' '}
+                {quickCategoriesDescription}
+              </span>
+            </div>
+            <ChevronRight
+              className={`w-4 h-4 text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 ${quickCategoriesChevronClass}`}
+              aria-hidden="true"
+            />
+          </button>
+        </li>
+
+        <li>
+          <button
+            type="button"
+            onClick={onClickAssessments}
+            className={`w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-left transition-all cursor-pointer active:scale-[0.99] group ${
+              isToxicityMode
+                ? 'hover:bg-rose-50/70 hover:border-rose-300'
+                : 'hover:bg-emerald-50/70 hover:border-emerald-300'
+            }`}
+          >
+            <div className="flex items-start gap-3 min-w-0">
+              <div
+                className={`p-1.5 rounded-lg shrink-0 mt-0.5 ${
+                  isToxicityMode
+                    ? 'bg-rose-100 text-rose-600'
+                    : 'bg-emerald-100 text-ambulance-green'
+                }`}
+              >
                 <Stethoscope className="w-4 h-4" aria-hidden="true" />
               </div>
               <span className="text-xs sm:text-sm text-slate-700 leading-snug">
@@ -195,7 +220,7 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
               className={`w-4 h-4 text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 ${
                 isToxicityMode
                   ? 'group-hover:text-rose-600'
-                  : 'group-hover:text-amber-700'
+                  : 'group-hover:text-ambulance-green'
               }`}
               aria-hidden="true"
             />

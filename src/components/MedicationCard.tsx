@@ -87,7 +87,7 @@ function renderPhoneticSyllables(phonetic: string, isToxicityMode = false): Reac
                   isStressed
                     ? isToxicityMode
                       ? 'font-bold text-rose-800 underline decoration-rose-500/70 decoration-2 underline-offset-4'
-                      : 'font-bold text-emerald-800 underline decoration-emerald-500/70 decoration-2 underline-offset-4'
+                      : 'font-bold text-amber-900 underline decoration-amber-500/70 decoration-2 underline-offset-4'
                     : 'text-slate-700 font-medium'
                 }
               >
@@ -137,7 +137,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
         isSelected || isSpeaking || isAudioLoading
           ? isToxicityMode
             ? 'border-rose-600 ring-2 ring-rose-600/30 shadow-md'
-            : 'border-ambulance-green ring-2 ring-ambulance-green/30 shadow-md'
+            : 'border-amber-500 ring-2 ring-amber-500/30 shadow-md'
           : isToxicityMode
           ? 'border-rose-200/80 shadow-sm hover:shadow-md hover:border-rose-300'
           : 'border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300'
@@ -151,7 +151,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
               className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${
                 isToxicityMode
                   ? 'bg-rose-50 text-rose-800 border-rose-200'
-                  : 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                  : 'bg-amber-50 text-amber-800 border-amber-200'
               }`}
             >
               {medication.type}
@@ -169,7 +169,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
             className={`inline-flex items-center gap-1 text-xs font-semibold transition-colors cursor-pointer ${
               isToxicityMode
                 ? 'text-rose-600 hover:text-rose-800'
-                : 'text-ambulance-green hover:text-emerald-800'
+                : 'text-amber-700 hover:text-amber-900'
             }`}
           >
             {isToxicityMode ? (
@@ -241,14 +241,14 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                 isAudioLoading
                   ? isToxicityMode
                     ? 'bg-rose-800 text-rose-50 ring-2 ring-rose-500/40'
-                    : 'bg-emerald-800 text-emerald-50 ring-2 ring-emerald-500/40'
+                    : 'bg-amber-800 text-amber-50 ring-2 ring-amber-500/40'
                   : isSpeaking
                   ? isToxicityMode
                     ? 'bg-rose-700 text-white ring-4 ring-rose-500/30 animate-pulse'
-                    : 'bg-emerald-700 text-white ring-4 ring-emerald-500/30 animate-pulse'
+                    : 'bg-amber-700 text-white ring-4 ring-amber-500/30 animate-pulse'
                   : isToxicityMode
                   ? 'bg-rose-600 text-white hover:bg-rose-700 active:scale-[0.98]'
-                  : 'bg-ambulance-green text-white hover:bg-emerald-800 active:scale-[0.98]'
+                  : 'bg-amber-700 text-white hover:bg-amber-800 active:scale-[0.98]'
               }`}
             >
               {isAudioLoading ? (
@@ -452,7 +452,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                   aria-busy="true"
                   className="space-y-3 py-2 animate-pulse"
                 >
-                  <div className="flex items-center gap-2 text-xs font-semibold text-ambulance-green">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-amber-700">
                     <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
                     <span>Generating UK BNF clinical details…</span>
                   </div>
@@ -481,7 +481,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                     <button
                       type="button"
                       onClick={() => onRetryClinical(medication)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-ambulance-green hover:underline cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 hover:underline cursor-pointer shrink-0"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Retry</span>
@@ -521,10 +521,10 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                   </div>
 
                   {/* Prominent Paramedic Pre-Hospital Overview: "On-Scene Context" */}
-                  <div className="rounded-xl bg-emerald-50/70 border border-emerald-200/80 p-3.5 sm:p-4">
+                  <div className="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3.5 sm:p-4">
                     <div className="flex items-center gap-2 mb-1.5">
                       <Stethoscope
-                        className="w-4 h-4 text-ambulance-green shrink-0"
+                        className="w-4 h-4 text-amber-700 shrink-0"
                         aria-hidden="true"
                       />
                       <h3 className="text-sm sm:text-base font-bold text-slate-900">
@@ -548,7 +548,7 @@ export const MedicationCard: React.FC<MedicationCardProps> = ({
                           className="flex items-start gap-2 text-sm sm:text-[15px] text-slate-700 leading-snug"
                         >
                           <CheckCircle2
-                            className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                            className="w-4 h-4 text-amber-600 shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
                           <span>

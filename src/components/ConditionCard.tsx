@@ -193,7 +193,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
               type="button"
               onClick={() => onSearchInAssessments(condition.title)}
               aria-label={`Search ${spokenTitle} in Assessments`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-700 hover:text-white hover:border-amber-700 transition-all cursor-pointer active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-ambulance-green border border-emerald-200 hover:bg-ambulance-green hover:text-white hover:border-ambulance-green transition-all cursor-pointer active:scale-[0.98]"
             >
               <Stethoscope className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Search in Assessments</span>
@@ -329,7 +329,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
               </ul>
 
               {condition.commonMeds.length > 0 && (
-                <div className="mt-3.5 pt-3 border-t border-emerald-100">
+                <div className="mt-3.5 pt-3 border-t border-slate-100">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
                     Common UK Medications Seen (tap to open in Medications)
                   </p>
@@ -339,7 +339,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
                         key={med}
                         type="button"
                         onClick={() => onSelectMedication(med, condition.title)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border border-emerald-200 hover:border-ambulance-green text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-700 text-amber-800 hover:text-white border border-amber-200 hover:border-amber-700 text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
                       >
                         <Pill className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{med}</span>

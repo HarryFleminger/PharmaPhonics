@@ -1121,7 +1121,7 @@ export function App() {
               activeSection === 'medications'
                 ? isToxicityMode
                   ? 'bg-white text-rose-700 ring-1 ring-rose-200/90 shadow-sm font-bold'
-                  : 'bg-white text-ambulance-green ring-1 ring-emerald-200/90 shadow-sm font-bold'
+                  : 'bg-white text-amber-800 ring-1 ring-amber-300/90 shadow-sm font-bold'
                 : 'text-slate-600 hover:text-slate-900 font-semibold'
             }`}
           >
@@ -1130,8 +1130,8 @@ export function App() {
                 activeSection === 'medications'
                   ? isToxicityMode
                     ? 'text-rose-600'
-                    : 'text-ambulance-green'
-                  : 'text-slate-500 group-hover:text-ambulance-green'
+                    : 'text-amber-600'
+                  : 'text-slate-500 group-hover:text-amber-700'
               }`}
               aria-hidden="true"
             />
@@ -1144,15 +1144,15 @@ export function App() {
             aria-pressed={activeSection === 'assessments'}
             className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
               activeSection === 'assessments'
-                ? 'bg-white text-amber-800 ring-1 ring-amber-300/90 shadow-sm font-bold'
+                ? 'bg-white text-ambulance-green ring-1 ring-emerald-200/90 shadow-sm font-bold'
                 : 'text-slate-600 hover:text-slate-900 font-semibold'
             }`}
           >
             <Stethoscope
               className={`w-4 h-4 shrink-0 transition-colors ${
                 activeSection === 'assessments'
-                  ? 'text-amber-600'
-                  : 'text-slate-500 group-hover:text-amber-700'
+                  ? 'text-ambulance-green'
+                  : 'text-slate-500 group-hover:text-ambulance-green'
               }`}
               aria-hidden="true"
             />
@@ -1289,6 +1289,7 @@ export function App() {
         ) : !hasActiveQuery ? (
           /* Initial Prompt State before >2 chars are entered */
           <HowToUseCard
+            activeSection="medications"
             isToxicityMode={isToxicityMode}
             onClickSearchDrugs={() => {
               trackEvent('how_to_use_shortcut_clicked', {
@@ -1496,6 +1497,7 @@ export function App() {
               externalSearchRequest={externalAssessmentSearch}
             />
             <HowToUseCard
+              activeSection="assessments"
               isToxicityMode={false}
               onClickSearchDrugs={() => {
                 trackEvent('how_to_use_shortcut_clicked', {
@@ -1604,6 +1606,7 @@ export function App() {
               externalConditionRequest={externalConditionRequest}
             />
             <HowToUseCard
+              activeSection="conditions"
               isToxicityMode={false}
               onClickSearchDrugs={() => {
                 trackEvent('how_to_use_shortcut_clicked', {

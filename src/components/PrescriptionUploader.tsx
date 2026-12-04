@@ -388,7 +388,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
       } ${
         isToxicityMode
           ? 'bg-rose-50/50 border-rose-200'
-          : 'bg-emerald-50/40 border-emerald-200'
+          : 'bg-amber-50/40 border-amber-200'
       }`}
     >
       {/* Hidden File Inputs for Photo Library / File Picker and Mobile Camera */}
@@ -432,10 +432,10 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
               activeTab === 'photo'
                 ? isToxicityMode
                   ? 'bg-rose-600 text-white shadow-sm'
-                  : 'bg-ambulance-green text-white shadow-sm'
+                  : 'bg-amber-700 text-white shadow-sm'
                 : isToxicityMode
                 ? 'bg-white text-slate-700 border border-slate-200/80 hover:border-rose-300 hover:text-rose-700 shadow-2xs'
-                : 'bg-white text-slate-700 border border-slate-200/80 hover:border-emerald-300 hover:text-ambulance-green shadow-2xs'
+                : 'bg-white text-slate-700 border border-slate-200/80 hover:border-amber-300 hover:text-amber-800 shadow-2xs'
             }`}
           >
             <Camera className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -457,10 +457,10 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
               activeTab === 'paste'
                 ? isToxicityMode
                   ? 'bg-rose-600 text-white shadow-sm'
-                  : 'bg-ambulance-green text-white shadow-sm'
+                  : 'bg-amber-700 text-white shadow-sm'
                 : isToxicityMode
                 ? 'bg-white text-rose-700 border border-rose-200 hover:border-rose-400 hover:bg-rose-50/70 shadow-2xs'
-                : 'bg-white text-ambulance-green border border-emerald-200 hover:border-ambulance-green hover:bg-emerald-50/70 shadow-2xs'
+                : 'bg-white text-amber-800 border border-amber-200 hover:border-amber-400 hover:bg-amber-50/70 shadow-2xs'
             }`}
           >
             <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -505,17 +505,17 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
               isDragging
                 ? isToxicityMode
                   ? 'border-rose-600 bg-rose-100/60 scale-[0.99]'
-                  : 'border-ambulance-green bg-emerald-100/60 scale-[0.99]'
+                  : 'border-amber-600 bg-amber-100/60 scale-[0.99]'
                 : isToxicityMode
                 ? 'border-rose-300 bg-white/90 hover:border-rose-500 hover:bg-white'
-                : 'border-emerald-300 bg-white/90 hover:border-ambulance-green hover:bg-white'
+                : 'border-amber-300 bg-white/90 hover:border-amber-600 hover:bg-white'
             }`}
           >
             <div
               className={`w-10 h-10 rounded-full mx-auto mb-2.5 flex items-center justify-center ${
                 isToxicityMode
                   ? 'bg-rose-100 text-rose-600'
-                  : 'bg-emerald-100 text-ambulance-green'
+                  : 'bg-amber-100 text-amber-700'
               }`}
             >
               <Upload className="w-5 h-5" aria-hidden="true" />
@@ -539,7 +539,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white shadow-xs transition-all cursor-pointer active:scale-[0.98] ${
                   isToxicityMode
                     ? 'bg-rose-600 hover:bg-rose-700'
-                    : 'bg-ambulance-green hover:bg-emerald-800'
+                    : 'bg-amber-700 hover:bg-amber-800'
                 }`}
               >
                 <Camera className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -553,7 +553,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border shadow-2xs transition-all cursor-pointer active:scale-[0.98] ${
                   isToxicityMode
                     ? 'border-rose-300 text-rose-700 hover:bg-rose-50'
-                    : 'border-emerald-300 text-ambulance-green hover:bg-emerald-50'
+                    : 'border-amber-300 text-amber-800 hover:bg-amber-50'
                 }`}
               >
                 <ImageIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -577,7 +577,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                 {isScanning ? (
                   <p
                     className={`inline-flex items-center gap-1.5 text-xs font-semibold mt-0.5 ${
-                      isToxicityMode ? 'text-rose-600' : 'text-ambulance-green'
+                      isToxicityMode ? 'text-rose-600' : 'text-amber-700'
                     }`}
                   >
                     <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
@@ -629,7 +629,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
             className={`w-full p-3 text-base bg-slate-50 border rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:bg-white transition-all resize-y ${
               isToxicityMode
                 ? 'border-rose-200 focus:ring-rose-600 focus:border-rose-600'
-                : 'border-slate-300 focus:ring-ambulance-green focus:border-ambulance-green'
+                : 'border-slate-300 focus:ring-amber-600 focus:border-amber-600'
             }`}
           />
 
@@ -637,7 +637,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
             <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs text-slate-500">
               <ShieldCheck
                 className={`w-3.5 h-3.5 shrink-0 ${
-                  isToxicityMode ? 'text-rose-600' : 'text-ambulance-green'
+                  isToxicityMode ? 'text-rose-600' : 'text-amber-700'
                 }`}
                 aria-hidden="true"
               />
@@ -667,7 +667,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs transition-all cursor-pointer active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed ${
                   isToxicityMode
                     ? 'bg-rose-600 hover:bg-rose-700'
-                    : 'bg-ambulance-green hover:bg-emerald-800'
+                    : 'bg-amber-700 hover:bg-amber-800'
                 }`}
               >
                 {isScanning ? (
@@ -704,7 +704,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
               <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                 <Sparkles
                   className={`w-3.5 h-3.5 ${
-                    isToxicityMode ? 'text-rose-600' : 'text-ambulance-green'
+                    isToxicityMode ? 'text-rose-600' : 'text-amber-700'
                   }`}
                   aria-hidden="true"
                 />
@@ -743,10 +743,10 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                           isBrandActive
                             ? isToxicityMode
                               ? 'border-rose-500 ring-2 ring-rose-500/20'
-                              : 'border-ambulance-green ring-2 ring-ambulance-green/20'
+                              : 'border-amber-600 ring-2 ring-amber-500/20'
                             : isToxicityMode
                             ? 'border-rose-200/90 hover:border-rose-400'
-                            : 'border-emerald-200/90 hover:border-ambulance-green'
+                            : 'border-amber-200/90 hover:border-amber-500'
                         }`}
                       >
                         <div
@@ -754,10 +754,10 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                             isBrandActive
                               ? isToxicityMode
                                 ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
-                                : 'bg-ambulance-green text-white border-ambulance-green shadow-sm'
+                                : 'bg-amber-700 text-white border-amber-700 shadow-sm'
                               : isToxicityMode
                               ? 'bg-rose-50/70 border-rose-200 group-hover:border-rose-500 text-slate-900'
-                              : 'bg-emerald-50/70 border-emerald-200 group-hover:border-ambulance-green text-slate-900'
+                              : 'bg-amber-50/70 border-amber-200 group-hover:border-amber-600 text-slate-900'
                           }`}
                         >
                           <div className="min-w-0">
@@ -768,7 +768,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                                     ? 'bg-white/20 text-white'
                                     : isToxicityMode
                                     ? 'bg-rose-600 text-white'
-                                    : 'bg-ambulance-green text-white'
+                                    : 'bg-amber-700 text-white'
                                 }`}
                               >
                                 <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -788,7 +788,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                                   ? 'text-white/90'
                                   : isToxicityMode
                                   ? 'text-rose-900/80'
-                                  : 'text-emerald-900/80'
+                                  : 'text-amber-900/80'
                               }`}
                             >
                               Comprises:{' '}
@@ -800,7 +800,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                         {/* Tree-Connected Separate Constituent Drug Rows (clicking any row selects the parent brand) */}
                         <div
                           className={`mt-2 ml-2 pl-3 border-l-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5 ${
-                            isToxicityMode ? 'border-rose-300' : 'border-emerald-300'
+                            isToxicityMode ? 'border-rose-300' : 'border-amber-300'
                           }`}
                         >
                           {group.constituents.map((item) => (
@@ -808,19 +808,19 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                               <span
                                 aria-hidden="true"
                                 className={`hidden sm:block absolute -left-3 top-1/2 -translate-y-1/2 w-2.5 h-0.5 ${
-                                  isToxicityMode ? 'bg-rose-300' : 'bg-emerald-300'
+                                  isToxicityMode ? 'bg-rose-300' : 'bg-amber-300'
                                 }`}
                               />
                               <div
                                 className={`w-full flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-left text-xs border transition-colors ${
                                   isToxicityMode
                                     ? 'bg-slate-50 border-rose-200/80 text-slate-800 font-medium'
-                                    : 'bg-slate-50 border-emerald-200/80 text-slate-800 font-medium'
+                                    : 'bg-slate-50 border-amber-200/80 text-slate-800 font-medium'
                                 }`}
                               >
                                 <ArrowDownRight
                                   className={`w-3 h-3 shrink-0 ${
-                                    isToxicityMode ? 'text-rose-500' : 'text-emerald-600'
+                                    isToxicityMode ? 'text-rose-500' : 'text-amber-600'
                                   }`}
                                   aria-hidden="true"
                                 />
@@ -864,10 +864,10 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                             isActiveDrug
                               ? isToxicityMode
                                 ? 'bg-rose-600 text-white border-rose-600 font-semibold shadow-sm'
-                                : 'bg-ambulance-green text-white border-ambulance-green font-semibold shadow-sm'
+                                : 'bg-amber-700 text-white border-amber-700 font-semibold shadow-sm'
                               : isToxicityMode
                               ? 'bg-white border-rose-200 text-slate-800 font-medium hover:border-rose-600 hover:shadow-sm'
-                              : 'bg-white border-emerald-200 text-slate-800 font-medium hover:border-ambulance-green hover:shadow-sm'
+                              : 'bg-white border-amber-200 text-slate-800 font-medium hover:border-amber-600 hover:shadow-sm'
                           }`}
                         >
                           <span className="inline-flex items-center gap-1.5 min-w-0">
@@ -876,10 +876,10 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                                 isActiveDrug
                                   ? isToxicityMode
                                     ? 'text-rose-200'
-                                    : 'text-nhs-warmYellow'
+                                    : 'text-amber-200'
                                   : isToxicityMode
                                   ? 'text-rose-600'
-                                  : 'text-emerald-600'
+                                  : 'text-amber-600'
                               }`}
                               aria-hidden="true"
                             />
@@ -902,7 +902,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                 className={`rounded-xl border p-3.5 sm:p-4 shadow-2xs transition-colors ${
                   isToxicityMode
                     ? 'bg-white border-rose-300 ring-1 ring-rose-200/70'
-                    : 'bg-white border-emerald-300 ring-1 ring-emerald-200/70'
+                    : 'bg-white border-amber-300 ring-1 ring-amber-200/70'
                 }`}
               >
                 {isToxicityMode ? (
@@ -975,10 +975,10 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                       <div>
                         <div className="flex items-center gap-2 mb-2">
                           <Stethoscope
-                            className="w-4 h-4 text-ambulance-green shrink-0"
+                            className="w-4 h-4 text-amber-700 shrink-0"
                             aria-hidden="true"
                           />
-                          <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-emerald-900">
+                          <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-900">
                             Likely Patient Conditions
                           </h4>
                         </div>
@@ -989,7 +989,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                               className="flex items-start gap-2 text-sm text-slate-700 leading-snug"
                             >
                               <CheckCircle2
-                                className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                                className="w-4 h-4 text-amber-600 shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
                               <span>
@@ -1005,7 +1005,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                       <div
                         className={
                           patientConditions.length > 0
-                            ? 'pt-3 border-t border-emerald-100'
+                            ? 'pt-3 border-t border-amber-100'
                             : ''
                         }
                       >
@@ -1019,7 +1019,7 @@ export const PrescriptionUploader: React.FC<PrescriptionUploaderProps> = ({
                               className="flex items-start gap-2 text-sm text-slate-700 leading-snug"
                             >
                               <CheckCircle2
-                                className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                                className="w-4 h-4 text-amber-600 shrink-0 mt-0.5"
                                 aria-hidden="true"
                               />
                               <span>

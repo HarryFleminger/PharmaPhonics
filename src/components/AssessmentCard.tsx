@@ -266,7 +266,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
       onClick={() => onToggle(assessment)}
       className={`group bg-white rounded-2xl border transition-all duration-200 overflow-hidden cursor-pointer ${
         isExpanded
-          ? 'border-amber-500 ring-2 ring-amber-500/25 shadow-md'
+          ? 'border-ambulance-green ring-2 ring-ambulance-green/25 shadow-md'
           : 'border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300'
       }`}
     >
@@ -276,11 +276,11 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
           <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug">
             {assessment.title}
           </h2>
-          <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
+          <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
             {assessment.category}
           </span>
           {assessment.id.startsWith('ai-') && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50/80 text-amber-800 border border-amber-200 shrink-0">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50/80 text-ambulance-green border border-emerald-200 shrink-0">
               <Sparkles className="w-3 h-3" aria-hidden="true" />
               <span>AI</span>
             </span>
@@ -299,7 +299,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
               ? `Hide ${assessment.title} assessment`
               : `View ${assessment.title} assessment`
           }
-          className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-900 transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-ambulance-green hover:text-emerald-800 transition-colors cursor-pointer shrink-0"
         >
           <span>{isExpanded ? 'Hide' : 'Open'}</span>
           {isExpanded ? (
@@ -317,8 +317,8 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
           className="border-t border-slate-100 bg-slate-50/40 px-4 pb-4 pt-3 sm:px-5 sm:pb-5 cursor-default"
         >
           {hasAnyWhy && (
-            <div className="mb-3 flex items-center justify-center gap-1.5 rounded-lg bg-amber-50/80 border border-amber-200/80 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-amber-950">
-              <RotateCw className="w-3.5 h-3.5 text-amber-700 shrink-0" aria-hidden="true" />
+            <div className="mb-3 flex items-center justify-center gap-1.5 rounded-lg bg-emerald-50/80 border border-emerald-200/80 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-emerald-900">
+              <RotateCw className="w-3.5 h-3.5 text-ambulance-green shrink-0" aria-hidden="true" />
               <span>
                 <strong>Study Mode:</strong> Swipe any card sideways or tap <strong>Why?</strong>{' '}
                 to flip for the clinical reasoning

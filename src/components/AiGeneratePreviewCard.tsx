@@ -72,59 +72,59 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
     ? isToxMed
       ? 'border-2 border-rose-500 ring-4 ring-rose-500/15 shadow-md'
       : isAssessment
-      ? 'border-2 border-amber-500 ring-4 ring-amber-500/15 shadow-md'
+      ? 'border-2 border-ambulance-green ring-4 ring-emerald-500/15 shadow-md'
       : isCondition
       ? 'border-2 border-nhs-blue ring-4 ring-nhs-blue/15 shadow-md'
-      : 'border-2 border-ambulance-green ring-4 ring-emerald-500/15 shadow-md'
+      : 'border-2 border-amber-500 ring-4 ring-amber-500/15 shadow-md'
     : canGenerate
     ? isToxMed
       ? 'border-2 border-dashed border-rose-300 hover:border-rose-600 ring-4 ring-rose-500/10 hover:ring-rose-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
       : isAssessment
-      ? 'border-2 border-dashed border-amber-400/90 hover:border-amber-600 ring-4 ring-amber-500/10 hover:ring-amber-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
+      ? 'border-2 border-dashed border-emerald-400/90 hover:border-ambulance-green ring-4 ring-emerald-500/10 hover:ring-emerald-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
       : isCondition
       ? 'border-2 border-dashed border-sky-400/90 hover:border-nhs-blue ring-4 ring-nhs-blue/10 hover:ring-nhs-blue/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
-      : 'border-2 border-dashed border-emerald-400/90 hover:border-ambulance-green ring-4 ring-emerald-500/10 hover:ring-emerald-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
+      : 'border-2 border-dashed border-amber-400/90 hover:border-amber-600 ring-4 ring-amber-500/10 hover:ring-amber-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
     : 'border-2 border-dashed border-slate-300 shadow-sm';
 
   const bannerToneClass = isToxMed
     ? 'bg-gradient-to-r from-rose-50 via-rose-50/70 to-white border-rose-200/80'
     : isAssessment
-    ? 'bg-gradient-to-r from-amber-50 via-amber-50/70 to-white border-amber-200/80'
+    ? 'bg-gradient-to-r from-emerald-50 via-emerald-50/70 to-white border-emerald-200/80'
     : isCondition
     ? 'bg-gradient-to-r from-sky-50 via-sky-50/70 to-white border-sky-200/80'
-    : 'bg-gradient-to-r from-emerald-50 via-emerald-50/70 to-white border-emerald-200/80';
+    : 'bg-gradient-to-r from-amber-50 via-amber-50/70 to-white border-amber-200/80';
 
   const bannerIconClass = isToxMed
     ? 'bg-rose-100 text-rose-600 border-rose-200'
     : isAssessment
-    ? 'bg-amber-100 text-amber-700 border-amber-200'
+    ? 'bg-emerald-100 text-ambulance-green border-emerald-200'
     : isCondition
     ? 'bg-sky-100 text-nhs-blue border-sky-200'
-    : 'bg-emerald-100 text-ambulance-green border-emerald-200';
+    : 'bg-amber-100 text-amber-700 border-amber-200';
 
   const bannerTextAccentClass = isToxMed
     ? 'text-rose-700'
     : isAssessment
-    ? 'text-amber-800'
+    ? 'text-ambulance-green'
     : isCondition
     ? 'text-nhs-blue'
-    : 'text-ambulance-green';
+    : 'text-amber-800';
 
   const ctaButtonClass = isToxMed
     ? 'bg-rose-600 group-hover:bg-rose-700'
     : isAssessment
-    ? 'bg-amber-700 group-hover:bg-amber-800'
+    ? 'bg-ambulance-green group-hover:bg-emerald-800'
     : isCondition
     ? 'bg-nhs-blue group-hover:bg-nhs-darkBlue'
-    : 'bg-ambulance-green group-hover:bg-emerald-800';
+    : 'bg-amber-700 group-hover:bg-amber-800';
 
   const generatingPillClass = isToxMed
     ? 'bg-rose-600'
     : isAssessment
-    ? 'bg-amber-700'
+    ? 'bg-ambulance-green'
     : isCondition
     ? 'bg-nhs-blue'
-    : 'bg-ambulance-green';
+    : 'bg-amber-700';
 
   return (
     <div
@@ -227,10 +227,10 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                 {displayTitle}
               </h2>
               <span
-                className={`inline-block h-5 w-24 rounded-full bg-amber-100/80 border border-amber-200/70 ${shimmerBarClass}`}
+                className={`inline-block h-5 w-24 rounded-full bg-emerald-100/80 border border-emerald-200/70 ${shimmerBarClass}`}
                 aria-hidden="true"
               />
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-ambulance-green border border-emerald-200">
                 <Sparkles className="w-3 h-3" aria-hidden="true" />
                 <span>AI Pocketbook</span>
               </span>
@@ -363,7 +363,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                 <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                 <span>Listen</span>
               </span>
-              <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-50/70 text-amber-800/70 border border-amber-200/70">
+              <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-emerald-50/70 text-emerald-700/70 border border-emerald-200/70">
                 <Stethoscope className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                 <span>Search in Assessments</span>
               </span>
@@ -456,7 +456,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     {['w-24', 'w-28', 'w-20'].map((w, idx) => (
                       <span
                         key={idx}
-                        className={`h-7 ${w} rounded-lg bg-emerald-50 border border-emerald-200/80 ${shimmerBarClass}`}
+                        className={`h-7 ${w} rounded-lg bg-amber-50 border border-amber-200/80 ${shimmerBarClass}`}
                       />
                     ))}
                   </div>
@@ -495,7 +495,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                   className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border ${
                     isToxMed
                       ? 'bg-rose-50 text-rose-800 border-rose-200'
-                      : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                      : 'bg-amber-50 text-amber-800 border-amber-200'
                   }`}
                 >
                   AI Direct Lookup
@@ -513,7 +513,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
             <div className="flex items-center gap-2 shrink-0" aria-hidden="true">
               <span
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white/80 ${
-                  isToxMed ? 'bg-rose-400' : 'bg-ambulance-green/70'
+                  isToxMed ? 'bg-rose-400' : 'bg-amber-700/75'
                 }`}
               >
                 <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -570,15 +570,15 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* On-Scene Context */}
-              <div className="rounded-xl bg-emerald-50/60 border border-emerald-200/80 p-3.5">
+              <div className="rounded-xl bg-amber-50/60 border border-amber-200/80 p-3.5">
                 <div className="flex items-center gap-2 mb-2">
-                  <Stethoscope className="w-4 h-4 text-ambulance-green shrink-0" aria-hidden="true" />
+                  <Stethoscope className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
                   <span className="text-sm font-bold text-slate-900">On-Scene Context</span>
                 </div>
                 <div className="space-y-2" aria-hidden="true">
-                  <div className={`h-3 w-full rounded bg-emerald-200/60 ${shimmerBarClass}`} />
-                  <div className={`h-3 w-11/12 rounded bg-emerald-200/60 ${shimmerBarClass}`} />
-                  <div className={`h-3 w-3/4 rounded bg-emerald-200/60 ${shimmerBarClass}`} />
+                  <div className={`h-3 w-full rounded bg-amber-200/60 ${shimmerBarClass}`} />
+                  <div className={`h-3 w-11/12 rounded bg-amber-200/60 ${shimmerBarClass}`} />
+                  <div className={`h-3 w-3/4 rounded bg-amber-200/60 ${shimmerBarClass}`} />
                 </div>
               </div>
 
@@ -590,7 +590,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                 <div className="space-y-2" aria-hidden="true">
                   {['w-3/4', 'w-2/3', 'w-1/2'].map((w, idx) => (
                     <div key={idx} className="flex items-center gap-2">
-                      <span className="w-3.5 h-3.5 rounded-full bg-emerald-100 shrink-0" />
+                      <span className="w-3.5 h-3.5 rounded-full bg-amber-100 shrink-0" />
                       <span className={`h-3 ${w} rounded bg-slate-200/80 ${shimmerBarClass}`} />
                     </div>
                   ))}
