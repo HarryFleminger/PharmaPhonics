@@ -39,6 +39,31 @@ export const CHANGELOG_SEEN_STORAGE_KEY = 'medspeak_last_seen_changelog_version'
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: 'v1.9',
+    date: 'December 2026',
+    title: 'Colour-Coded Sections & Adaptive Sub-Card Layout',
+    summary:
+      'Gave Assessments, Conditions, and Medications distinct colour identities, clearer search cues, and a tighter 2×2 desktop card grid with zero dead whitespace.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Distinct colour themes and section header strips across all three tools: Ambulance Green for 999 Clinical Assessments, NHS Blue for Condition Refreshers, and Warm Amber for UK BNF Medications (keeping Crimson Rose exclusively for Toxicity Mode).',
+      },
+      {
+        badge: 'Improvement',
+        text: 'Context-aware "How to Use MedSpeak" guide and Quick Categories shortcuts that automatically adapt to the active section, plus clearer 999 call-out vs condition search wording.',
+      },
+      {
+        badge: 'Improvement',
+        text: 'Updated cross-section pills to match their destination colours—with instant NHS Sky Blue pills for local Conditions and distinct Purple "AI" pills for live-generated Conditions under What Could This Be?.',
+      },
+      {
+        badge: 'Improvement',
+        text: 'Redesigned Assessment and Condition sub-cards into a uniform adaptive 2×2 desktop grid so lower cards tuck cleanly beneath shorter cards above them without unnecessary scrolling.',
+      },
+    ],
+  },
+  {
     version: 'v1.8',
     date: 'December 2026',
     title: 'Swipe-to-Flip "Why?" Clinical Reasoning Cards',
