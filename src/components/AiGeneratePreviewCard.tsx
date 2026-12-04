@@ -14,6 +14,7 @@ import {
   X,
   Zap,
 } from 'lucide-react';
+import { AdaptiveSubCardGrid } from './AdaptiveSubCardGrid';
 
 export interface AiGeneratePreviewCardProps {
   variant: 'assessment' | 'condition' | 'medication';
@@ -239,9 +240,15 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
 
           {/* 3-Section Assessment Skeleton Body */}
           <div className="bg-slate-50/50 rounded-xl border border-slate-100 p-2.5 sm:p-4">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
-              {/* 1. Key Questions */}
-              <div className="bg-white rounded-xl border border-sky-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+            <AdaptiveSubCardGrid
+              colGapClassName="gap-2.5 sm:gap-3.5"
+              stackClassName="space-y-2.5 sm:space-y-3.5"
+              items={[
+                /* 1. Key Questions */
+                <div
+                  key="questions"
+                  className="bg-white rounded-xl border border-sky-200/90 p-2.5 sm:p-3.5 shadow-2xs"
+                >
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-sky-100">
                   <div className="p-1 rounded-md bg-sky-100 text-nhs-blue shrink-0">
                     <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -261,10 +268,13 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     </div>
                   ))}
                 </div>
-              </div>
+              </div>,
 
-              {/* 2. Key Assessments */}
-              <div className="bg-white rounded-xl border border-emerald-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                /* 2. Key Assessments */
+                <div
+                  key="assessments"
+                  className="bg-white rounded-xl border border-emerald-200/90 p-2.5 sm:p-3.5 shadow-2xs"
+                >
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-emerald-100">
                   <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
                     <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
@@ -286,10 +296,13 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     </div>
                   ))}
                 </div>
-              </div>
+              </div>,
 
-              {/* 3. Red Flags */}
-              <div className="bg-rose-50/60 rounded-xl border-2 border-rose-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                /* 3. Red Flags */
+                <div
+                  key="redFlags"
+                  className="bg-rose-50/60 rounded-xl border-2 border-rose-200/90 p-2.5 sm:p-3.5 shadow-2xs"
+                >
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-rose-200/80">
                   <div className="p-1 rounded-md bg-rose-100 text-rose-700 shrink-0">
                     <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -306,10 +319,13 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     </div>
                   ))}
                 </div>
-              </div>
+              </div>,
 
-              {/* 4. What Could This Be? / Differentials */}
-              <div className="bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                /* 4. What Could This Be? / Differentials */
+                <div
+                  key="differentials"
+                  className="bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs"
+                >
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-amber-100">
                   <div className="p-1 rounded-md bg-amber-100 text-amber-700 shrink-0">
                     <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
@@ -331,8 +347,9 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
+              </div>,
+              ]}
+            />
           </div>
         </div>
       )}
@@ -388,9 +405,15 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 sm:gap-3.5">
-              {/* Causes & Pathophysiology */}
-              <div className="bg-white rounded-xl border border-sky-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+            <AdaptiveSubCardGrid
+              colGapClassName="gap-2.5 sm:gap-3.5"
+              stackClassName="space-y-2.5 sm:space-y-3.5"
+              items={[
+                /* Causes & Pathophysiology */
+                <div
+                  key="causes"
+                  className="bg-white rounded-xl border border-sky-200/90 p-2.5 sm:p-3.5 shadow-2xs"
+                >
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-sky-100">
                   <div className="p-1 rounded-md bg-sky-100 text-nhs-blue shrink-0">
                     <Activity className="w-3.5 h-3.5" aria-hidden="true" />
@@ -410,10 +433,13 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     </div>
                   ))}
                 </div>
-              </div>
+              </div>,
 
-              {/* Symptoms & Typical Baseline */}
-              <div className="bg-white rounded-xl border border-teal-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                /* Symptoms & Typical Baseline */
+                <div
+                  key="symptoms"
+                  className="bg-white rounded-xl border border-teal-200/90 p-2.5 sm:p-3.5 shadow-2xs"
+                >
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-teal-100">
                   <div className="p-1 rounded-md bg-teal-100 text-teal-700 shrink-0">
                     <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
@@ -435,10 +461,13 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     </div>
                   ))}
                 </div>
-              </div>
+              </div>,
 
-              {/* Treatments & Common Medications */}
-              <div className="bg-white rounded-xl border border-emerald-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                /* Treatments & Common Medications */
+                <div
+                  key="treatments"
+                  className="bg-white rounded-xl border border-emerald-200/90 p-2.5 sm:p-3.5 shadow-2xs"
+                >
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-emerald-100">
                   <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
                     <Pill className="w-3.5 h-3.5" aria-hidden="true" />
@@ -461,10 +490,13 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     ))}
                   </div>
                 </div>
-              </div>
+              </div>,
 
-              {/* Acute Complications & Crises */}
-              <div className="bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+                /* Acute Complications & Crises */
+                <div
+                  key="complications"
+                  className="bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs"
+                >
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-amber-100">
                   <div className="p-1 rounded-md bg-amber-100 text-amber-700 shrink-0">
                     <Zap className="w-3.5 h-3.5" aria-hidden="true" />
@@ -479,8 +511,9 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     <span className={`h-3 w-11/12 rounded bg-slate-200/80 ${shimmerBarClass}`} />
                   </div>
                 </div>
-              </div>
-            </div>
+              </div>,
+              ]}
+            />
           </div>
         </div>
       )}

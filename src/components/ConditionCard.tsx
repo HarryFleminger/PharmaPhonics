@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { ClinicalConditionItem } from '../types/condition';
 import { GlossaryText } from './ClinicalGlossary';
+import { AdaptiveSubCardGrid } from './AdaptiveSubCardGrid';
 
 interface ConditionCardProps {
   id?: string;
@@ -249,10 +250,12 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
             </p>
           </section>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-            {/* 1. Causes & Pathophysiology */}
-            <section
-              aria-label={`Causes and pathophysiology for ${condition.title}`}
+          <AdaptiveSubCardGrid
+            items={[
+              /* 1. Causes & Pathophysiology */
+              <section
+                key="causes"
+                aria-label={`Causes and pathophysiology for ${condition.title}`}
               className="bg-white rounded-xl border border-sky-200 p-3.5 sm:p-4 shadow-xs"
             >
               <div className="flex items-center gap-2 pb-2 border-b border-sky-100">
@@ -274,11 +277,12 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
                   </li>
                 ))}
               </ul>
-            </section>
+            </section>,
 
-            {/* 2. Symptoms & Typical Baseline */}
-            <section
-              aria-label={`Symptoms and baseline for ${condition.title}`}
+              /* 2. Symptoms & Typical Baseline */
+              <section
+                key="symptoms"
+                aria-label={`Symptoms and baseline for ${condition.title}`}
               className="bg-white rounded-xl border border-teal-200 p-3.5 sm:p-4 shadow-xs"
             >
               <div className="flex items-center gap-2 pb-2 border-b border-teal-100">
@@ -300,11 +304,12 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
                   </li>
                 ))}
               </ul>
-            </section>
+            </section>,
 
-            {/* 3. Treatments & Common UK Meds Seen */}
-            <section
-              aria-label={`Treatments and common medications for ${condition.title}`}
+              /* 3. Treatments & Common UK Meds Seen */
+              <section
+                key="treatments"
+                aria-label={`Treatments and common medications for ${condition.title}`}
               className="bg-white rounded-xl border border-emerald-200 p-3.5 sm:p-4 shadow-xs"
             >
               <div className="flex items-center gap-2 pb-2 border-b border-emerald-100">
@@ -349,11 +354,12 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
                   </div>
                 </div>
               )}
-            </section>
+            </section>,
 
-            {/* 4. Acute Complications & Crises */}
-            <section
-              aria-label={`Acute complications and crises for ${condition.title}`}
+              /* 4. Acute Complications & Crises */
+              <section
+                key="complications"
+                aria-label={`Acute complications and crises for ${condition.title}`}
               className="bg-white rounded-xl border border-amber-200 p-3.5 sm:p-4 shadow-xs"
             >
               <div className="flex items-center gap-2 pb-2 border-b border-amber-100">
@@ -375,8 +381,9 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
                   </li>
                 ))}
               </ul>
-            </section>
-          </div>
+            </section>,
+            ]}
+          />
 
           {/* Gemini AI Attribution / Disclaimer */}
           <p className="mt-3.5 pt-2.5 border-t border-slate-200/70 text-xs text-slate-400 text-center">

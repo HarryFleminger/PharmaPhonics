@@ -16,6 +16,7 @@ import { ClinicalAssessmentItem } from '../types/assessment';
 import { ClinicalConditionItem } from '../types/condition';
 import { DifferentialConditionLink } from '../utils/differentialConditionMatcher';
 import { GlossaryText } from './ClinicalGlossary';
+import { AdaptiveSubCardGrid } from './AdaptiveSubCardGrid';
 
 interface AssessmentCardProps {
   id?: string;
@@ -326,10 +327,12 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-            {/* 1. Key Questions to Ask */}
-            <FlippableSubCard
-              canFlip={hasWhyQuestions}
+          <AdaptiveSubCardGrid
+            items={[
+              /* 1. Key Questions to Ask */
+              <FlippableSubCard
+                key="questions"
+                canFlip={hasWhyQuestions}
               rotationDeg={flipAngles.questions}
               onFlipDirection={(dir) => flipSubCard('questions', dir)}
               front={
@@ -410,11 +413,12 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                   </section>
                 ) : undefined
               }
-            />
+            />,
 
-            {/* 2. Key Assessments to Make */}
-            <FlippableSubCard
-              canFlip={hasWhyAssessments}
+              /* 2. Key Assessments to Make */
+              <FlippableSubCard
+                key="assessments"
+                canFlip={hasWhyAssessments}
               rotationDeg={flipAngles.assessments}
               onFlipDirection={(dir) => flipSubCard('assessments', dir)}
               front={
@@ -495,11 +499,12 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                   </section>
                 ) : undefined
               }
-            />
+            />,
 
-            {/* 3. Red Flags */}
-            <FlippableSubCard
-              canFlip={hasWhyRedFlags}
+              /* 3. Red Flags */
+              <FlippableSubCard
+                key="redFlags"
+                canFlip={hasWhyRedFlags}
               rotationDeg={flipAngles.redFlags}
               onFlipDirection={(dir) => flipSubCard('redFlags', dir)}
               front={
@@ -582,12 +587,13 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                   </section>
                 ) : undefined
               }
-            />
+            />,
 
-            {/* 4. Smart Differentials ("What Could This Be?" / "What Else Could It Be?") */}
-            {assessment.differentials.length > 0 && (
-              <FlippableSubCard
-                canFlip={hasWhyDifferentials}
+              /* 4. Smart Differentials ("What Could This Be?" / "What Else Could It Be?") */
+              assessment.differentials.length > 0 ? (
+                <FlippableSubCard
+                  key="differentials"
+                  canFlip={hasWhyDifferentials}
                 rotationDeg={flipAngles.differentials}
                 onFlipDirection={(dir) => flipSubCard('differentials', dir)}
                 front={
@@ -723,10 +729,11 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                       </ul>
                     </section>
                   ) : undefined
-                }
-              />
-            )}
-          </div>
+                  }
+                />
+              ) : null,
+            ]}
+          />
 
           {/* Gemini AI Attribution / Disclaimer */}
           <p className="mt-3.5 pt-2.5 border-t border-slate-200/70 text-xs text-slate-400 text-center">
