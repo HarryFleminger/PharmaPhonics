@@ -663,7 +663,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                                 key={`existing-${link.condition.id}`}
                                 type="button"
                                 onClick={() => onSelectCondition?.(link.condition, assessment.title)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-nhs-blue text-nhs-blue hover:text-white border border-sky-200 hover:border-nhs-blue text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-100/75 hover:bg-nhs-blue text-nhs-darkBlue hover:text-white border border-sky-300 hover:border-nhs-blue text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
                               >
                                 <HeartPulse className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                 <span>{link.condition.title}</span>
@@ -675,11 +675,11 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                                 type="button"
                                 title={`Generate ${link.label} refresher with Gemini AI`}
                                 onClick={() => onGenerateCondition?.(link.label, assessment.title)}
-                                className="group/pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50/80 hover:bg-nhs-blue text-nhs-blue hover:text-white border border-dashed border-sky-300 hover:border-nhs-blue hover:border-solid text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
+                                className="group/pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-100/80 hover:bg-purple-700 text-purple-900 hover:text-white border border-dashed border-purple-400 hover:border-purple-700 hover:border-solid text-xs sm:text-sm font-semibold transition-all cursor-pointer active:scale-[0.98]"
                               >
-                                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                <Sparkles className="w-3.5 h-3.5 shrink-0 text-purple-700 group-hover/pill:text-white transition-colors" aria-hidden="true" />
                                 <span>{link.label}</span>
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-100/90 group-hover/pill:bg-white/20 text-nhs-blue group-hover/pill:text-white transition-colors">
+                                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-purple-700 group-hover/pill:bg-white/25 text-white transition-colors">
                                   AI
                                 </span>
                                 <ChevronRight className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
