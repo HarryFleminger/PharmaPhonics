@@ -226,6 +226,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   }, [isActive]);
 
   const lastHandledExternalTriggerRef = useRef<number>(0);
+  const handleLookupWithAiRef = useRef<((rawCondition: string) => Promise<void>) | null>(null);
 
   useEffect(() => {
     if (
@@ -243,6 +244,14 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
     setQuickCategoriesMinimized(true);
 
     const matches = searchAssessments(nextQuery, allAssessments);
+    if (matches.length === 0 && nextQuery.length >= 2) {
+      setExpandedIds({});
+      pendingScrollRef.current = true;
+      setQuery(nextQuery);
+      void handleLookupWithAiRef.current?.(nextQuery);
+      return;
+    }
+
     if (matches.length > 1 && matches[0]) {
       setExpandedIds({ [matches[0].id]: true });
     } else {
@@ -422,6 +431,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
       setIsAiLoading(false);
     }
   };
+  handleLookupWithAiRef.current = handleLookupWithAi;
 
   const trimmedQuery = query.trim();
   const hasSearchQuery = trimmedQuery !== '';
