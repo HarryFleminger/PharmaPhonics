@@ -515,14 +515,29 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
       <section
         ref={searchSectionRef}
         aria-label="Clinical assessment search and Quick Categories"
-        className="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-5 space-y-3 sm:space-y-4"
+        className="bg-white rounded-2xl shadow-sm border border-slate-200 border-t-4 border-t-amber-500 p-3 sm:p-5 space-y-2.5 sm:space-y-3.5"
       >
+        {/* Section Identity Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <div className="inline-flex items-center gap-2 min-w-0">
+            <span className="p-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 shrink-0">
+              <Stethoscope className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-800">
+              999 Clinical Assessments
+            </span>
+          </div>
+          <span className="text-[11px] sm:text-xs font-medium text-slate-500">
+            On-scene questions, checks, red flags &amp; differentials
+          </span>
+        </div>
+
         {/* 1. Search Input */}
         <div>
           <div className="relative">
             {isAiLoading ? (
               <Loader2
-                className="w-5 h-5 text-ambulance-green animate-spin absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-5 h-5 text-amber-600 animate-spin absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
             ) : (
@@ -563,18 +578,18 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                   void handleLookupWithAi(trimmedQuery);
                 }
               }}
-              placeholder="Search condition or 999 call-out (e.g. Chest Pain, SOB, Pericarditis)..."
-              aria-label="Search condition or 999 call-out presentation"
+              placeholder="Search 999 call-out or symptom (e.g. Chest Pain, SOB, Abdo Pain, Collapse)..."
+              aria-label="Search 999 call-out or presenting symptom"
               className={`w-full pl-11 ${
                 showEnterGenerateHint ? 'pr-32 sm:pr-36' : 'pr-10'
-              } py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-ambulance-green/30 focus:border-ambulance-green focus:bg-white transition-all`}
+              } py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-600 focus:bg-white transition-all`}
             />
             {showEnterGenerateHint && (
               <button
                 type="button"
                 onClick={() => void handleLookupWithAi(trimmedQuery)}
                 aria-label={`Generate assessment checklist for ${trimmedQuery} with Gemini AI`}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border border-emerald-200 hover:border-ambulance-green text-xs font-bold absolute right-10 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-700 text-amber-800 hover:text-white border border-amber-200 hover:border-amber-700 text-xs font-bold absolute right-10 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
               >
                 <Sparkles className="w-3 h-3 shrink-0" aria-hidden="true" />
                 <span>Generate</span>
@@ -624,23 +639,23 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
             }}
             className={`flex items-center justify-between gap-2 cursor-pointer select-none rounded-xl border transition-all active:scale-[0.99] ${
               quickCategoriesMinimized
-                ? 'px-3 py-2 bg-emerald-50/90 hover:bg-emerald-100/80 border-emerald-200 shadow-2xs'
+                ? 'px-3 py-2 bg-amber-50/90 hover:bg-amber-100/80 border-amber-200 shadow-2xs'
                 : 'mb-2.5 px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100/80 border-slate-200/80'
             }`}
           >
             <span className="inline-flex items-center gap-2 min-w-0">
-              <span className="p-1 rounded-lg bg-white border border-emerald-200 text-ambulance-green shrink-0">
+              <span className="p-1 rounded-lg bg-white border border-amber-200 text-amber-700 shrink-0">
                 <Folder className="w-4 h-4" aria-hidden="true" />
               </span>
               <span
                 className={`text-xs sm:text-sm font-bold tracking-tight ${
-                  quickCategoriesMinimized ? 'text-emerald-950' : 'text-slate-700'
+                  quickCategoriesMinimized ? 'text-amber-950' : 'text-slate-700'
                 }`}
               >
                 Quick Categories
               </span>
               {quickCategoriesMinimized && (
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-emerald-200 text-emerald-800 shrink-0">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-amber-200 text-amber-800 shrink-0">
                   {ASSESSMENT_CATEGORIES.length} categories
                 </span>
               )}
@@ -662,7 +677,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
                   quickCategoriesMinimized
-                    ? 'bg-ambulance-green text-white border-ambulance-green shadow-2xs'
+                    ? 'bg-amber-700 text-white border-amber-700 shadow-2xs'
                     : 'bg-white text-slate-700 border-slate-200'
                 }`}
               >
@@ -695,13 +710,13 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                     onClick={() => handleSelectCategory(category)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold shrink-0 transition-all cursor-pointer border ${
                       isSelected
-                        ? 'bg-ambulance-green text-white border-ambulance-green shadow-md ring-2 ring-ambulance-green/25'
-                        : 'bg-slate-100/90 text-slate-700 border-slate-200/90 hover:bg-slate-200/70 hover:text-slate-900'
+                        ? 'bg-amber-700 text-white border-amber-700 shadow-md ring-2 ring-amber-600/25'
+                        : 'bg-slate-100/90 text-slate-700 border-slate-200/90 hover:bg-amber-50 hover:border-amber-200 hover:text-amber-950'
                     }`}
                   >
                     {isSelected ? (
                       <FolderOpen
-                        className="w-3.5 h-3.5 shrink-0 text-nhs-warmYellow"
+                        className="w-3.5 h-3.5 shrink-0 text-amber-200"
                         aria-hidden="true"
                       />
                     ) : (
@@ -729,25 +744,25 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
           <div
             role="tabpanel"
             aria-label={`${activeCategory} call-outs`}
-            className="rounded-xl border border-l-4 overflow-hidden border-emerald-200 bg-emerald-50/50 border-l-ambulance-green"
+            className="rounded-xl border border-l-4 overflow-hidden border-amber-200 bg-amber-50/50 border-l-amber-600"
           >
             {isCategoryDrawerMinimized ? (
-              <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-emerald-50/90">
+              <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-amber-50/90">
                 <div className="flex flex-wrap items-center gap-1.5 min-w-0 text-xs sm:text-sm">
                   <FolderOpen
-                    className="w-4 h-4 shrink-0 text-ambulance-green"
+                    className="w-4 h-4 shrink-0 text-amber-700"
                     aria-hidden="true"
                   />
-                  <span className="font-bold truncate text-emerald-950">{activeCategory}</span>
+                  <span className="font-bold truncate text-amber-950">{activeCategory}</span>
                   {selectedAssessment && (
                     <>
                       <ChevronRight
-                        className="w-3.5 h-3.5 shrink-0 text-emerald-600"
+                        className="w-3.5 h-3.5 shrink-0 text-amber-600"
                         aria-hidden="true"
                       />
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-ambulance-green text-white font-semibold text-xs shadow-sm">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-amber-700 text-white font-semibold text-xs shadow-sm">
                         <Stethoscope
-                          className="w-3 h-3 shrink-0 text-nhs-warmYellow"
+                          className="w-3 h-3 shrink-0 text-amber-200"
                           aria-hidden="true"
                         />
                         {selectedAssessment.title}
@@ -759,7 +774,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsCategoryDrawerMinimized(false)}
-                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-emerald-300 text-ambulance-green hover:bg-emerald-100/50 text-xs font-semibold active:scale-[0.98] transition-all shadow-sm cursor-pointer"
+                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-800 hover:bg-amber-100/50 text-xs font-semibold active:scale-[0.98] transition-all shadow-sm cursor-pointer"
                 >
                   <span>Show all {activeCategoryItems.length}</span>
                   <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -767,13 +782,13 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
               </div>
             ) : (
               <div>
-                <div className="flex items-center justify-between gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2.5 border-b bg-emerald-100/70 border-emerald-200/80">
+                <div className="flex items-center justify-between gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2.5 border-b bg-amber-100/70 border-amber-200/80">
                   <div className="flex items-center gap-2 min-w-0">
                     <FolderOpen
-                      className="w-4 h-4 shrink-0 text-ambulance-green"
+                      className="w-4 h-4 shrink-0 text-amber-700"
                       aria-hidden="true"
                     />
-                    <h3 className="text-xs sm:text-sm font-bold truncate text-emerald-950">
+                    <h3 className="text-xs sm:text-sm font-bold truncate text-amber-950">
                       {activeCategory} ({activeCategoryItems.length})
                     </h3>
                   </div>
@@ -781,7 +796,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsCategoryDrawerMinimized(true)}
-                    className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-white/80 hover:bg-white border border-emerald-300/80 text-ambulance-green text-xs font-semibold transition-colors cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-white/80 hover:bg-white border border-amber-300/80 text-amber-800 text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <span>Minimise</span>
                     <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -798,16 +813,16 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                         onClick={() => handleSelectAssessmentFromList(item)}
                         className={`group flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg text-left text-xs sm:text-sm transition-all cursor-pointer border ${
                           isActiveItem
-                            ? 'bg-ambulance-green text-white border-ambulance-green font-semibold shadow-sm'
-                            : 'bg-white border-emerald-200/90 text-slate-800 font-medium shadow-2xs hover:border-ambulance-green hover:shadow-sm'
+                            ? 'bg-amber-700 text-white border-amber-700 font-semibold shadow-sm'
+                            : 'bg-white border-amber-200/90 text-slate-800 font-medium shadow-2xs hover:border-amber-600 hover:shadow-sm'
                         }`}
                       >
                         <span className="inline-flex items-center gap-1.5 min-w-0">
                           <Stethoscope
                             className={`w-3.5 h-3.5 shrink-0 ${
                               isActiveItem
-                                ? 'text-nhs-warmYellow'
-                                : 'text-emerald-600/70 group-hover:text-ambulance-green'
+                                ? 'text-amber-200'
+                                : 'text-amber-600/80 group-hover:text-amber-700'
                             }`}
                             aria-hidden="true"
                           />
@@ -817,7 +832,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                           className={`w-3.5 h-3.5 shrink-0 transition-transform ${
                             isActiveItem
                               ? 'text-white translate-x-0.5'
-                              : 'text-slate-300 group-hover:text-ambulance-green group-hover:translate-x-0.5'
+                              : 'text-slate-300 group-hover:text-amber-700 group-hover:translate-x-0.5'
                           }`}
                           aria-hidden="true"
                         />
@@ -850,7 +865,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="text-ambulance-green hover:underline font-semibold cursor-pointer"
+              className="text-amber-800 hover:underline font-semibold cursor-pointer"
             >
               Reset Search
             </button>
@@ -881,7 +896,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
               <button
                 type="button"
                 onClick={() => void handleLookupWithAi(trimmedQuery)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ambulance-green hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
               >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Generate with Gemini AI</span>
@@ -895,7 +910,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
             <button
               type="button"
               onClick={handleResetAll}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-ambulance-green hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 hover:underline cursor-pointer"
             >
               <span>← Back to call-out list</span>
             </button>

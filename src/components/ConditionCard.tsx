@@ -54,7 +54,7 @@ function renderPhoneticSyllables(phonetic: string): React.ReactNode {
               <span
                 className={
                   isStressed
-                    ? 'font-bold text-emerald-800 underline decoration-emerald-500/70 decoration-2 underline-offset-4'
+                    ? 'font-bold text-nhs-darkBlue underline decoration-nhs-blue/70 decoration-2 underline-offset-4'
                     : 'text-slate-700 font-medium'
                 }
               >
@@ -124,7 +124,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
       onClick={() => onToggle(condition)}
       className={`group bg-white rounded-2xl border transition-all duration-200 overflow-hidden cursor-pointer ${
         isExpanded || isSpeaking || isAudioLoading
-          ? 'border-ambulance-green ring-2 ring-ambulance-green/25 shadow-md'
+          ? 'border-nhs-blue ring-2 ring-nhs-blue/25 shadow-md'
           : 'border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300'
       }`}
     >
@@ -135,7 +135,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
             <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-snug">
               {condition.title}
             </h2>
-            <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
+            <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-sky-50 text-nhs-blue border border-sky-200 shrink-0">
               {condition.category}
             </span>
             {condition.id.startsWith('ai-') && (
@@ -167,8 +167,8 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
               }
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer active:scale-[0.98] ${
                 isSpeaking
-                  ? 'bg-ambulance-green text-white border-ambulance-green shadow-xs'
-                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50 hover:text-ambulance-green hover:border-emerald-300'
+                  ? 'bg-nhs-blue text-white border-nhs-blue shadow-xs'
+                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50 hover:text-nhs-blue hover:border-sky-300'
               }`}
             >
               {isAudioLoading ? (
@@ -193,7 +193,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
               type="button"
               onClick={() => onSearchInAssessments(condition.title)}
               aria-label={`Search ${spokenTitle} in Assessments`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-ambulance-green border border-emerald-200 hover:bg-ambulance-green hover:text-white hover:border-ambulance-green transition-all cursor-pointer active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-700 hover:text-white hover:border-amber-700 transition-all cursor-pointer active:scale-[0.98]"
             >
               <Stethoscope className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Search in Assessments</span>
@@ -214,7 +214,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
               ? `Hide ${condition.title} details`
               : `View ${condition.title} details`
           }
-          className="inline-flex items-center gap-1 text-xs font-semibold text-ambulance-green hover:text-emerald-800 transition-colors cursor-pointer shrink-0 pt-1"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-nhs-blue hover:text-nhs-darkBlue transition-colors cursor-pointer shrink-0 pt-1"
         >
           <span>{isExpanded ? 'Hide' : 'Open'}</span>
           {isExpanded ? (
@@ -237,7 +237,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
             className="bg-white rounded-xl border border-slate-200 p-3.5 sm:p-4 shadow-xs mb-3.5"
           >
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-              <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
+              <div className="p-1 rounded-md bg-sky-100 text-nhs-blue shrink-0">
                 <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <h3 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-900">

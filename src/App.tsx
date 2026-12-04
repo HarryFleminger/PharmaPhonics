@@ -1117,15 +1117,24 @@ export function App() {
             type="button"
             onClick={() => handleSwitchSection('medications')}
             aria-pressed={activeSection === 'medications'}
-            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
+            className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
               activeSection === 'medications'
                 ? isToxicityMode
-                  ? 'bg-white text-rose-700 shadow-sm font-bold'
-                  : 'bg-white text-ambulance-green shadow-sm font-bold'
+                  ? 'bg-white text-rose-700 ring-1 ring-rose-200/90 shadow-sm font-bold'
+                  : 'bg-white text-ambulance-green ring-1 ring-emerald-200/90 shadow-sm font-bold'
                 : 'text-slate-600 hover:text-slate-900 font-semibold'
             }`}
           >
-            <Pill className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <Pill
+              className={`w-4 h-4 shrink-0 transition-colors ${
+                activeSection === 'medications'
+                  ? isToxicityMode
+                    ? 'text-rose-600'
+                    : 'text-ambulance-green'
+                  : 'text-slate-500 group-hover:text-ambulance-green'
+              }`}
+              aria-hidden="true"
+            />
             <span>Medications</span>
           </button>
 
@@ -1133,13 +1142,20 @@ export function App() {
             type="button"
             onClick={() => handleSwitchSection('assessments')}
             aria-pressed={activeSection === 'assessments'}
-            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
+            className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
               activeSection === 'assessments'
-                ? 'bg-white text-ambulance-green shadow-sm font-bold'
+                ? 'bg-white text-amber-800 ring-1 ring-amber-300/90 shadow-sm font-bold'
                 : 'text-slate-600 hover:text-slate-900 font-semibold'
             }`}
           >
-            <Stethoscope className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <Stethoscope
+              className={`w-4 h-4 shrink-0 transition-colors ${
+                activeSection === 'assessments'
+                  ? 'text-amber-600'
+                  : 'text-slate-500 group-hover:text-amber-700'
+              }`}
+              aria-hidden="true"
+            />
             <span>Assessments</span>
           </button>
 
@@ -1147,13 +1163,20 @@ export function App() {
             type="button"
             onClick={() => handleSwitchSection('conditions')}
             aria-pressed={activeSection === 'conditions'}
-            className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
+            className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
               activeSection === 'conditions'
-                ? 'bg-white text-ambulance-green shadow-sm font-bold'
+                ? 'bg-white text-nhs-blue ring-1 ring-sky-200/90 shadow-sm font-bold'
                 : 'text-slate-600 hover:text-slate-900 font-semibold'
             }`}
           >
-            <HeartPulse className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <HeartPulse
+              className={`w-4 h-4 shrink-0 transition-colors ${
+                activeSection === 'conditions'
+                  ? 'text-nhs-blue'
+                  : 'text-slate-500 group-hover:text-nhs-blue'
+              }`}
+              aria-hidden="true"
+            />
             <span>Conditions</span>
           </button>
         </nav>

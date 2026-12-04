@@ -65,6 +65,67 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
     }
   };
 
+  const isAssessment = variant === 'assessment';
+  const isCondition = variant === 'condition';
+
+  const outerCardToneClass = isGenerating
+    ? isToxMed
+      ? 'border-2 border-rose-500 ring-4 ring-rose-500/15 shadow-md'
+      : isAssessment
+      ? 'border-2 border-amber-500 ring-4 ring-amber-500/15 shadow-md'
+      : isCondition
+      ? 'border-2 border-nhs-blue ring-4 ring-nhs-blue/15 shadow-md'
+      : 'border-2 border-ambulance-green ring-4 ring-emerald-500/15 shadow-md'
+    : canGenerate
+    ? isToxMed
+      ? 'border-2 border-dashed border-rose-300 hover:border-rose-600 ring-4 ring-rose-500/10 hover:ring-rose-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
+      : isAssessment
+      ? 'border-2 border-dashed border-amber-400/90 hover:border-amber-600 ring-4 ring-amber-500/10 hover:ring-amber-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
+      : isCondition
+      ? 'border-2 border-dashed border-sky-400/90 hover:border-nhs-blue ring-4 ring-nhs-blue/10 hover:ring-nhs-blue/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
+      : 'border-2 border-dashed border-emerald-400/90 hover:border-ambulance-green ring-4 ring-emerald-500/10 hover:ring-emerald-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
+    : 'border-2 border-dashed border-slate-300 shadow-sm';
+
+  const bannerToneClass = isToxMed
+    ? 'bg-gradient-to-r from-rose-50 via-rose-50/70 to-white border-rose-200/80'
+    : isAssessment
+    ? 'bg-gradient-to-r from-amber-50 via-amber-50/70 to-white border-amber-200/80'
+    : isCondition
+    ? 'bg-gradient-to-r from-sky-50 via-sky-50/70 to-white border-sky-200/80'
+    : 'bg-gradient-to-r from-emerald-50 via-emerald-50/70 to-white border-emerald-200/80';
+
+  const bannerIconClass = isToxMed
+    ? 'bg-rose-100 text-rose-600 border-rose-200'
+    : isAssessment
+    ? 'bg-amber-100 text-amber-700 border-amber-200'
+    : isCondition
+    ? 'bg-sky-100 text-nhs-blue border-sky-200'
+    : 'bg-emerald-100 text-ambulance-green border-emerald-200';
+
+  const bannerTextAccentClass = isToxMed
+    ? 'text-rose-700'
+    : isAssessment
+    ? 'text-amber-800'
+    : isCondition
+    ? 'text-nhs-blue'
+    : 'text-ambulance-green';
+
+  const ctaButtonClass = isToxMed
+    ? 'bg-rose-600 group-hover:bg-rose-700'
+    : isAssessment
+    ? 'bg-amber-700 group-hover:bg-amber-800'
+    : isCondition
+    ? 'bg-nhs-blue group-hover:bg-nhs-darkBlue'
+    : 'bg-ambulance-green group-hover:bg-emerald-800';
+
+  const generatingPillClass = isToxMed
+    ? 'bg-rose-600'
+    : isAssessment
+    ? 'bg-amber-700'
+    : isCondition
+    ? 'bg-nhs-blue'
+    : 'bg-ambulance-green';
+
   return (
     <div
       role={isGenerating ? 'status' : canGenerate ? 'button' : undefined}
@@ -80,33 +141,15 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
         if (canGenerate) onGenerate();
       }}
       onKeyDown={handleCardKeyDown}
-      className={`group rounded-2xl bg-white overflow-hidden transition-all duration-200 ${
-        isGenerating
-          ? isToxMed
-            ? 'border-2 border-rose-500 ring-4 ring-rose-500/15 shadow-md'
-            : 'border-2 border-ambulance-green ring-4 ring-emerald-500/15 shadow-md'
-          : canGenerate
-          ? isToxMed
-            ? 'border-2 border-dashed border-rose-300 hover:border-rose-600 ring-4 ring-rose-500/10 hover:ring-rose-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
-            : 'border-2 border-dashed border-emerald-400/90 hover:border-ambulance-green ring-4 ring-emerald-500/10 hover:ring-emerald-500/20 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.995]'
-          : 'border-2 border-dashed border-slate-300 shadow-sm'
-      }`}
+      className={`group rounded-2xl bg-white overflow-hidden transition-all duration-200 ${outerCardToneClass}`}
     >
       {/* Top Interactive Call-to-Action Banner */}
       <div
-        className={`px-3.5 py-2 sm:px-5 sm:py-2.5 border-b flex items-center justify-between gap-2 ${
-          isToxMed
-            ? 'bg-gradient-to-r from-rose-50 via-rose-50/70 to-white border-rose-200/80'
-            : 'bg-gradient-to-r from-emerald-50 via-emerald-50/70 to-white border-emerald-200/80'
-        }`}
+        className={`px-3.5 py-2 sm:px-5 sm:py-2.5 border-b flex items-center justify-between gap-2 ${bannerToneClass}`}
       >
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <div
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border ${
-              isToxMed
-                ? 'bg-rose-100 text-rose-600 border-rose-200'
-                : 'bg-emerald-100 text-ambulance-green border-emerald-200'
-            }`}
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border ${bannerIconClass}`}
           >
             {isGenerating ? (
               <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" aria-hidden="true" />
@@ -122,10 +165,10 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </>
             ) : canGenerate ? (
               <>
-                <span className={`sm:hidden font-bold ${isToxMed ? 'text-rose-700' : 'text-ambulance-green'}`}>
+                <span className={`sm:hidden font-bold ${bannerTextAccentClass}`}>
                   Tap to generate
                 </span>
-                <span className={`hidden sm:inline font-bold ${isToxMed ? 'text-rose-700' : 'text-ambulance-green'}`}>
+                <span className={`hidden sm:inline font-bold ${bannerTextAccentClass}`}>
                   Tap preview card or press Enter ↵ to generate
                 </span>
               </>
@@ -138,9 +181,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {isGenerating ? (
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs ${
-                isToxMed ? 'bg-rose-600' : 'bg-ambulance-green'
-              }`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs ${generatingPillClass}`}
             >
               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
               <span>Generating…</span>
@@ -162,11 +203,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               )}
               {canGenerate && (
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs transition-transform group-hover:scale-[1.02] ${
-                    isToxMed
-                      ? 'bg-rose-600 group-hover:bg-rose-700'
-                      : 'bg-ambulance-green group-hover:bg-emerald-800'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-xs transition-transform group-hover:scale-[1.02] ${ctaButtonClass}`}
                 >
                   <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Generate</span>
@@ -190,10 +227,10 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                 {displayTitle}
               </h2>
               <span
-                className={`inline-block h-5 w-24 rounded-full bg-emerald-100/80 border border-emerald-200/70 ${shimmerBarClass}`}
+                className={`inline-block h-5 w-24 rounded-full bg-amber-100/80 border border-amber-200/70 ${shimmerBarClass}`}
                 aria-hidden="true"
               />
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-nhs-blue border border-sky-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
                 <Sparkles className="w-3 h-3" aria-hidden="true" />
                 <span>AI Pocketbook</span>
               </span>
@@ -309,7 +346,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                 {displayTitle}
               </h2>
               <span
-                className={`inline-block h-5 w-24 rounded-full bg-emerald-100/80 border border-emerald-200/70 ${shimmerBarClass}`}
+                className={`inline-block h-5 w-24 rounded-full bg-sky-100/80 border border-sky-200/70 ${shimmerBarClass}`}
                 aria-hidden="true"
               />
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 text-nhs-blue border border-sky-200">
@@ -326,7 +363,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                 <Volume2 className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                 <span>Listen</span>
               </span>
-              <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-emerald-50/70 text-emerald-700/60 border border-emerald-200/70">
+              <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-50/70 text-amber-800/70 border border-amber-200/70">
                 <Stethoscope className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
                 <span>Search in Assessments</span>
               </span>
@@ -338,7 +375,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
             {/* What It Is */}
             <div className="bg-white rounded-xl border border-slate-200 p-2.5 sm:p-3.5 shadow-2xs">
               <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-slate-100">
-                <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
+                <div className="p-1 rounded-md bg-sky-100 text-nhs-blue shrink-0">
                   <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                 </div>
                 <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800">

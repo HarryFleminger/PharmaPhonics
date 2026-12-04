@@ -11,6 +11,7 @@ import {
   ChevronUp,
   Camera,
   Sparkles,
+  Skull,
 } from 'lucide-react';
 import { quickCategories } from '../data/quickCategories';
 import { PrescriptionUploader } from './PrescriptionUploader';
@@ -128,10 +129,43 @@ export const SearchAndFilter: React.FC<SearchAndFilterProps> = ({
           setUploaderOpen(true);
         }
       }}
-      className={`bg-white rounded-2xl shadow-sm border p-3.5 sm:p-5 mb-5 space-y-4 transition-colors ${
-        isToxicityMode ? 'border-rose-200' : 'border-slate-200'
+      className={`bg-white rounded-2xl shadow-sm border border-t-4 p-3.5 sm:p-5 mb-5 space-y-3.5 transition-colors ${
+        isToxicityMode
+          ? 'border-rose-200 border-t-rose-600'
+          : 'border-slate-200 border-t-ambulance-green'
       }`}
     >
+      {/* Section Identity Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <div className="inline-flex items-center gap-2 min-w-0">
+          <span
+            className={`p-1 rounded-lg border shrink-0 ${
+              isToxicityMode
+                ? 'bg-rose-50 border-rose-200 text-rose-600'
+                : 'bg-emerald-50 border-emerald-200 text-ambulance-green'
+            }`}
+          >
+            {isToxicityMode ? (
+              <Skull className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <Pill className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+          </span>
+          <span
+            className={`text-xs sm:text-sm font-extrabold uppercase tracking-wider ${
+              isToxicityMode ? 'text-rose-700' : 'text-ambulance-green'
+            }`}
+          >
+            {isToxicityMode ? 'Overdose & Toxicity Lookup' : 'UK BNF Medications'}
+          </span>
+        </div>
+        <span className="text-[11px] sm:text-xs font-medium text-slate-500">
+          {isToxicityMode
+            ? 'Study-only tox mechanisms, red flags & mg/kg doses'
+            : 'Drug summaries, UK brands & med-list scanner'}
+        </span>
+      </div>
+
       {/* 1. Top of Page: Prominent Debounced Search Input + "Upload Prescription / Med List" Button */}
       <div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -177,8 +211,8 @@ export const SearchAndFilter: React.FC<SearchAndFilterProps> = ({
               }}
               placeholder={
                 isToxicityMode
-                  ? 'Search medication for overdose assessment (type 3+ chars, or pick a category)...'
-                  : 'Search UK BNF database (type 3+ chars, or pick a category below)...'
+                  ? 'Search medication for overdose study (e.g. Paracetamol, Amitriptyline)...'
+                  : 'Search UK drug or brand name (e.g. Bisoprolol, Entresto, Salbutamol)...'
               }
               aria-label="Search live UK BNF medications via OpenPrescribing API"
               className={`w-full pl-11 ${
