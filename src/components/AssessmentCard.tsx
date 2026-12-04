@@ -499,7 +499,6 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
 
             {/* 3. Red Flags */}
             <FlippableSubCard
-              outerClassName="lg:col-span-2"
               canFlip={hasWhyRedFlags}
               rotationDeg={flipAngles.redFlags}
               onFlipDirection={(dir) => flipSubCard('redFlags', dir)}
@@ -588,7 +587,6 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
             {/* 4. Smart Differentials ("What Could This Be?" / "What Else Could It Be?") */}
             {assessment.differentials.length > 0 && (
               <FlippableSubCard
-                outerClassName="lg:col-span-2"
                 canFlip={hasWhyDifferentials}
                 rotationDeg={flipAngles.differentials}
                 onFlipDirection={(dir) => flipSubCard('differentials', dir)}
@@ -631,7 +629,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                         )}
                       </div>
                     </div>
-                    <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1.5 mt-2.5">
+                    <ul className="space-y-1.5 mt-2.5">
                       {assessment.differentials.map((differential, idx) => (
                         <li
                           key={idx}
@@ -712,7 +710,7 @@ export const AssessmentCard: React.FC<AssessmentCardProps> = ({
                           <span>Differentials</span>
                         </button>
                       </div>
-                      <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1.5 mt-2.5">
+                      <ul className="space-y-1.5 mt-2.5">
                         {assessment.whyDifferentials!.map((trap, idx) => (
                           <li
                             key={idx}

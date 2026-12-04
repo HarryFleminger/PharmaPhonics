@@ -289,7 +289,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* 3. Red Flags */}
-              <div className="lg:col-span-2 bg-rose-50/60 rounded-xl border-2 border-rose-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+              <div className="bg-rose-50/60 rounded-xl border-2 border-rose-200/90 p-2.5 sm:p-3.5 shadow-2xs">
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-rose-200/80">
                   <div className="p-1 rounded-md bg-rose-100 text-rose-700 shrink-0">
                     <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -309,7 +309,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* 4. What Could This Be? / Differentials */}
-              <div className="lg:col-span-2 bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+              <div className="bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs">
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-amber-100">
                   <div className="p-1 rounded-md bg-amber-100 text-amber-700 shrink-0">
                     <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
@@ -318,7 +318,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
                     What Could This Be?
                   </span>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2" aria-hidden="true">
+                <div className="space-y-2 mt-2" aria-hidden="true">
                   {[
                     ['w-20', 'w-5/6'],
                     ['w-24', 'w-3/4'],
@@ -438,7 +438,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* Treatments & Common Medications */}
-              <div className="lg:col-span-2 bg-white rounded-xl border border-emerald-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+              <div className="bg-white rounded-xl border border-emerald-200/90 p-2.5 sm:p-3.5 shadow-2xs">
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-emerald-100">
                   <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
                     <Pill className="w-3.5 h-3.5" aria-hidden="true" />
@@ -464,7 +464,7 @@ export const AiGeneratePreviewCard: React.FC<AiGeneratePreviewCardProps> = ({
               </div>
 
               {/* Acute Complications & Crises */}
-              <div className="lg:col-span-2 bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs">
+              <div className="bg-white rounded-xl border border-amber-200/90 p-2.5 sm:p-3.5 shadow-2xs">
                 <div className="flex items-center gap-2 pb-1.5 sm:pb-2 border-b border-amber-100">
                   <div className="p-1 rounded-md bg-amber-100 text-amber-700 shrink-0">
                     <Zap className="w-3.5 h-3.5" aria-hidden="true" />

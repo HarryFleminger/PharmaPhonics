@@ -305,7 +305,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
             {/* 3. Treatments & Common UK Meds Seen */}
             <section
               aria-label={`Treatments and common medications for ${condition.title}`}
-              className="lg:col-span-2 bg-white rounded-xl border border-emerald-200 p-3.5 sm:p-4 shadow-xs"
+              className="bg-white rounded-xl border border-emerald-200 p-3.5 sm:p-4 shadow-xs"
             >
               <div className="flex items-center gap-2 pb-2 border-b border-emerald-100">
                 <div className="p-1 rounded-md bg-emerald-100 text-ambulance-green shrink-0">
@@ -354,7 +354,7 @@ export const ConditionCard: React.FC<ConditionCardProps> = ({
             {/* 4. Acute Complications & Crises */}
             <section
               aria-label={`Acute complications and crises for ${condition.title}`}
-              className="lg:col-span-2 bg-white rounded-xl border border-amber-200 p-3.5 sm:p-4 shadow-xs"
+              className="bg-white rounded-xl border border-amber-200 p-3.5 sm:p-4 shadow-xs"
             >
               <div className="flex items-center gap-2 pb-2 border-b border-amber-100">
                 <div className="p-1 rounded-md bg-amber-100 text-amber-700 shrink-0">
