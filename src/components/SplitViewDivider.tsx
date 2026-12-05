@@ -1,5 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { GripVertical } from 'lucide-react';
+import { getStickyHeaderHeight } from '../utils/scrollUtils';
 
 export type SplitSnapTarget = 'assessments' | 'conditions' | null;
 
@@ -30,6 +31,59 @@ export const SplitViewDivider: React.FC<SplitViewDividerProps> = ({
   const [isDragging, setIsDragging] = useState(false);
   const snapTargetRef = useRef<SplitSnapTarget>(snapTarget);
   snapTargetRef.current = snapTarget;
+  const dividerRef = useRef<HTMLDivElement | null>(null);
+  const handleRef = useRef<HTMLDivElement | null>(null);
+
+  const updateHandlePosition = useCallback(() => {
+    const dividerEl = dividerRef.current;
+    const handleEl = handleRef.current;
+    if (!dividerEl || !handleEl || typeof window === 'undefined') return;
+
+    const rect = dividerEl.getBoundingClientRect();
+    if (rect.height <= 0) return;
+
+    const headerBottom = getStickyHeaderHeight();
+    const visibleTop = Math.max(rect.top, headerBottom);
+    const visibleBottom = Math.min(rect.bottom, window.innerHeight);
+
+    const rawCenterY =
+      visibleBottom > visibleTop
+        ? (visibleTop + visibleBottom) / 2 - rect.top
+        : rect.height / 2;
+
+    const halfPillPx = 36; // 32px half of h-16 pill + 4px margin
+    const minY = Math.min(rect.height / 2, halfPillPx);
+    const maxY = Math.max(rect.height / 2, rect.height - halfPillPx);
+    const clampedY = Math.min(maxY, Math.max(minY, rawCenterY));
+
+    handleEl.style.top = `${Math.round(clampedY)}px`;
+  }, []);
+
+  useLayoutEffect(() => {
+    updateHandlePosition();
+
+    const dividerEl = dividerRef.current;
+    let resizeObserver: ResizeObserver | null = null;
+    if (dividerEl && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        updateHandlePosition();
+      });
+      resizeObserver.observe(dividerEl);
+    }
+
+    const handleViewportChange = () => {
+      updateHandlePosition();
+    };
+
+    window.addEventListener('scroll', handleViewportChange, { passive: true });
+    window.addEventListener('resize', handleViewportChange, { passive: true });
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener('scroll', handleViewportChange);
+      window.removeEventListener('resize', handleViewportChange);
+    };
+  }, [updateHandlePosition]);
 
   const restoreBodyStyles = useCallback(() => {
     if (typeof document === 'undefined') return;
@@ -171,6 +225,7 @@ export const SplitViewDivider: React.FC<SplitViewDividerProps> = ({
 
   return (
     <div
+      ref={dividerRef}
       role="separator"
       aria-orientation="vertical"
       aria-label="Drag to resize Assessments and Conditions panes"
@@ -198,10 +253,14 @@ export const SplitViewDivider: React.FC<SplitViewDividerProps> = ({
         }`}
       />
 
-      {/* Sticky grip handle that follows viewport scroll */}
-      <div className="sticky top-24 z-20 my-2 flex flex-col items-center pointer-events-none">
+      {/* Dynamically centered grip handle between visible screen top and tallest pane bottom */}
+      <div
+        ref={handleRef}
+        style={{ top: '50%' }}
+        className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none"
+      >
         <div
-          className={`w-6 h-16 rounded-full border-2 shadow-md flex items-center justify-center transition-all ${
+          className={`w-6 h-16 rounded-full border-2 shadow-md flex items-center justify-center transition-colors ${
             snapTarget === 'assessments'
               ? 'bg-ambulance-green border-ambulance-green text-white scale-105'
               : snapTarget === 'conditions'
@@ -216,7 +275,7 @@ export const SplitViewDivider: React.FC<SplitViewDividerProps> = ({
 
         {isDragging && (
           <div
-            className={`mt-2 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shadow-md ${
+            className={`absolute left-1/2 -translate-x-1/2 top-full mt-2 px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shadow-md ${
               snapTarget === 'assessments'
                 ? 'bg-ambulance-green text-white'
                 : snapTarget === 'conditions'

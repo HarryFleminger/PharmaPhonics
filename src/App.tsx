@@ -1175,7 +1175,7 @@ export function App() {
             iPad Landscape & PC (>=1024px): Medications | Assessments | Split | Conditions */}
         <nav
           aria-label="MedSpeak section switcher"
-          className="max-w-lg lg:max-w-2xl mx-auto mb-5"
+          className="max-w-lg lg:max-w-xl mx-auto mb-5"
         >
           {/* Mobile & Portrait Tablet 3-Tab Switcher (unchanged) */}
           <div className="grid lg:hidden grid-cols-3 gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
@@ -1248,7 +1248,7 @@ export function App() {
           </div>
 
           {/* Widescreen 4-Way Switcher: Medications | Assessments | Split | Conditions */}
-          <div className="hidden lg:grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
+          <div className="hidden lg:grid lg:grid-cols-[1fr_1fr_auto_1fr] gap-1 sm:gap-1.5 p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
             <button
               type="button"
               onClick={() => handleSelectSoloSection('medications')}
@@ -1302,7 +1302,7 @@ export function App() {
               onClick={handleActivateSplitView}
               aria-pressed={isSplitActive}
               title="Show Assessments and Conditions side by side"
-              className={`group inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm transition-all cursor-pointer ${
+              className={`group inline-flex items-center justify-center gap-1 px-2 py-2 shrink-0 whitespace-nowrap rounded-xl text-sm transition-all cursor-pointer ${
                 isSplitActive
                   ? 'bg-white text-slate-900 ring-1 ring-slate-300/90 shadow-sm font-bold'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/50 font-semibold'
