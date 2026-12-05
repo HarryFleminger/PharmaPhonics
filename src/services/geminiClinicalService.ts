@@ -44,7 +44,7 @@ const CLINICAL_STORAGE_KEY = 'medspeak_clinical_cache_v1';
 const TOXICITY_STORAGE_KEY = 'medspeak_toxicity_cache_v1';
 const PRESCRIPTION_SCAN_STORAGE_KEY = 'medspeak_prescription_scan_cache_v2';
 const ASSESSMENT_STORAGE_KEY = 'medspeak_assessment_cache_v3';
-const CONDITION_STORAGE_KEY = 'medspeak_condition_cache_v2';
+const CONDITION_STORAGE_KEY = 'medspeak_condition_cache_v3';
 const BRAND_STORAGE_KEY = 'medspeak_brand_cache_v3';
 const MAX_PERSISTED_PRESCRIPTION_SCANS = 25;
 
