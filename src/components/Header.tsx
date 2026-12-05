@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({
     >
       <div
         className={`${
-          isWideLayout ? 'max-w-6xl md:max-w-[1600px]' : 'max-w-6xl'
+          isWideLayout ? 'w-full max-w-[2400px]' : 'max-w-6xl'
         } mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3.5 flex items-start sm:items-center gap-2.5 sm:gap-3`}
       >
         {/* Left Brand Icon */}

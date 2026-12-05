@@ -42,6 +42,7 @@ interface ConditionViewProps {
   onSelectMedication: (drugName: string, conditionTitle: string) => void;
   onSearchInAssessments: (conditionTitle: string) => void;
   onConditionGenerated?: () => void;
+  isSplitPane?: boolean;
   audioLoadingId: string | null;
   speakingId: string | null;
   onListen: (id: string, name: string) => void;
@@ -130,6 +131,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   onSelectMedication,
   onSearchInAssessments,
   onConditionGenerated,
+  isSplitPane = false,
   audioLoadingId,
   speakingId,
   onListen,
@@ -533,7 +535,9 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   return (
     <div
       className={`space-y-3 sm:space-y-4 ${
-        query !== '' || selectedConditionId !== null ? 'min-h-[calc(100vh+22rem)] md:min-h-0' : ''
+        !isSplitPane && (query !== '' || selectedConditionId !== null)
+          ? 'min-h-[calc(100vh+22rem)] lg:min-h-0'
+          : ''
       }`}
     >
       {/* Gemini Condition Error Alert */}
@@ -852,7 +856,11 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
                   </button>
                 </div>
 
-                <div className="p-2 sm:p-3.5 grid grid-cols-2 xl:grid-cols-3 gap-1.5 sm:gap-2 max-h-[116px] sm:max-h-none overflow-y-auto">
+                <div
+                  className={`p-2 sm:p-3.5 grid gap-1.5 sm:gap-2 max-h-[116px] sm:max-h-none overflow-y-auto ${
+                    isSplitPane ? 'grid-cols-2 2xl:grid-cols-3' : 'grid-cols-2 md:grid-cols-3'
+                  }`}
+                >
                   {activeCategoryItems.map((item) => {
                     const isActiveItem = selectedConditionId === item.id;
                     return (

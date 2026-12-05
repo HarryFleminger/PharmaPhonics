@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({
     <footer className="border-t border-slate-200 bg-white mt-auto">
       <div
         className={`${
-          isWideLayout ? 'max-w-6xl md:max-w-[1600px]' : 'max-w-6xl'
+          isWideLayout ? 'w-full max-w-[2400px]' : 'max-w-6xl'
         } mx-auto px-4 py-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3.5`}
       >
         {/* Action Buttons (Shown first on mobile for quick access, right-aligned on desktop) */}

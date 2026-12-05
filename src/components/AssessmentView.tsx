@@ -37,6 +37,7 @@ interface AssessmentViewProps {
   onSelectCondition?: (condition: ClinicalConditionItem, assessmentTitle: string) => void;
   onGenerateCondition?: (conditionLabel: string, assessmentTitle: string) => void;
   isActive?: boolean;
+  isSplitPane?: boolean;
   conditionCacheVersion?: number;
   isQuickCategoriesMinimized?: boolean;
   onSetQuickCategoriesMinimized?: (minimized: boolean | ((prev: boolean) => boolean)) => void;
@@ -126,6 +127,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   onSelectCondition,
   onGenerateCondition,
   isActive,
+  isSplitPane = false,
   conditionCacheVersion = 0,
   isQuickCategoriesMinimized,
   onSetQuickCategoriesMinimized,
@@ -486,7 +488,9 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   return (
     <div
       className={`space-y-3 sm:space-y-4 ${
-        query !== '' || selectedAssessmentId !== null ? 'min-h-[calc(100vh+22rem)] md:min-h-0' : ''
+        !isSplitPane && (query !== '' || selectedAssessmentId !== null)
+          ? 'min-h-[calc(100vh+22rem)] lg:min-h-0'
+          : ''
       }`}
     >
       {/* Gemini Assessment Error Alert */}
@@ -805,7 +809,11 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                   </button>
                 </div>
 
-                <div className="p-2 sm:p-3.5 grid grid-cols-2 xl:grid-cols-3 gap-1.5 sm:gap-2 max-h-[116px] sm:max-h-none overflow-y-auto">
+                <div
+                  className={`p-2 sm:p-3.5 grid gap-1.5 sm:gap-2 max-h-[116px] sm:max-h-none overflow-y-auto ${
+                    isSplitPane ? 'grid-cols-2 2xl:grid-cols-3' : 'grid-cols-2 md:grid-cols-3'
+                  }`}
+                >
                   {activeCategoryItems.map((item) => {
                     const isActiveItem = selectedAssessmentId === item.id;
                     return (

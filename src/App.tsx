@@ -5,6 +5,7 @@ import {
   Pill,
   Stethoscope,
   HeartPulse,
+  Columns2,
 } from 'lucide-react';
 import {
   BnfMedicationItem,
@@ -53,6 +54,7 @@ import { FeedbackModal } from './components/FeedbackModal';
 import { UpdatesModal } from './components/UpdatesModal';
 import { ClinicalGlossaryProvider } from './components/ClinicalGlossary';
 import { AiGeneratePreviewCard } from './components/AiGeneratePreviewCard';
+import { SplitViewDivider, SplitSnapTarget } from './components/SplitViewDivider';
 import {
   CHANGELOG_SEEN_STORAGE_KEY,
   LATEST_CHANGELOG_VERSION,
@@ -99,6 +101,33 @@ export function App() {
   const [externalConditionRequest, setExternalConditionRequest] =
     useState<ExternalConditionRequest | null>(null);
   const [conditionCacheVersion, setConditionCacheVersion] = useState(0);
+
+  // Widescreen (>= 1024px: horizontal iPad, laptop, PC) Split View & Resizable Divider state
+  const [isWidescreen, setIsWidescreen] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia('(min-width: 1024px)').matches;
+  });
+  const [isSplitView, setIsSplitView] = useState(true);
+  const [splitLeftPct, setSplitLeftPct] = useState(50);
+  const [splitSnapTarget, setSplitSnapTarget] = useState<SplitSnapTarget>(null);
+  const splitContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const mql = window.matchMedia('(min-width: 1024px)');
+    setIsWidescreen(mql.matches);
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsWidescreen(event.matches);
+    };
+    mql.addEventListener('change', handleChange);
+    return () => mql.removeEventListener('change', handleChange);
+  }, []);
+
+  const isSplitActive = isWidescreen && isSplitView && activeSection !== 'medications';
 
   // Toxicity Mode state & Tox Calculator inputs
   const [isToxicityMode, setIsToxicityMode] = useState(false);
@@ -915,6 +944,35 @@ export function App() {
     [activeSection, isToxicityMode, triggerFirstTimeToxicityWarning]
   );
 
+  const handleSelectSoloSection = useCallback(
+    (nextSection: 'medications' | 'assessments' | 'conditions') => {
+      setSplitSnapTarget(null);
+      setIsSplitView(false);
+      handleSwitchSection(nextSection);
+    },
+    [handleSwitchSection]
+  );
+
+  const handleActivateSplitView = useCallback(() => {
+    setSplitSnapTarget(null);
+    setIsSplitView(true);
+    if (activeSection === 'medications') {
+      handleSwitchSection('assessments');
+    } else if (!isSplitView) {
+      trackEvent('section_switched', { section: activeSection });
+    }
+  }, [activeSection, isSplitView, handleSwitchSection]);
+
+  const handleMaximizeSplitSide = useCallback(
+    (target: 'assessments' | 'conditions') => {
+      setSplitSnapTarget(null);
+      setIsSplitView(false);
+      setSplitLeftPct(50);
+      handleSwitchSection(target);
+    },
+    [handleSwitchSection]
+  );
+
   const handleSelectConditionMedication = useCallback(
     (drugName: string, conditionTitle: string) => {
       trackEvent('condition_med_clicked', {
@@ -1094,7 +1152,7 @@ export function App() {
       <Header
         isGeminiApiKeyConfigured={serverHealth.geminiConfigured}
         isToxicityMode={activeSection === 'medications' && isToxicityMode}
-        isWideLayout={activeSection !== 'medications'}
+        isWideLayout={isSplitActive}
         onExitToxicityMode={() => handleToggleToxicityMode(undefined, 'header_badge')}
         onOpenGuide={() => {
           setIsGuideOpen(true);
@@ -1105,7 +1163,7 @@ export function App() {
 
       <main
         className={`flex-1 w-full mx-auto px-3.5 py-4 sm:px-6 sm:py-8 ${
-          activeSection === 'medications' ? 'max-w-6xl' : 'max-w-6xl md:max-w-[1600px]'
+          isSplitActive ? 'max-w-[2400px]' : 'max-w-6xl'
         } ${
           activeSection === 'medications' && searchQuery !== ''
             ? 'min-h-[calc(100vh+22rem)]'
@@ -1113,14 +1171,14 @@ export function App() {
         }`}
       >
         {/* Top-Level Section Switcher:
-            Mobile (<768px): Medications | Assessments | Conditions
-            iPad & PC (>=768px): Medications | [Assessments | Conditions] dual split view */}
+            Mobile & Portrait (<1024px): Medications | Assessments | Conditions
+            iPad Landscape & PC (>=1024px): Medications | Assessments | Split | Conditions */}
         <nav
           aria-label="MedSpeak section switcher"
-          className="max-w-lg md:max-w-xl mx-auto mb-5"
+          className="max-w-lg lg:max-w-2xl mx-auto mb-5"
         >
-          {/* Mobile 3-Tab Switcher (unchanged on mobile) */}
-          <div className="grid md:hidden grid-cols-3 gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
+          {/* Mobile & Portrait Tablet 3-Tab Switcher (unchanged) */}
+          <div className="grid lg:hidden grid-cols-3 gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
             <button
               type="button"
               onClick={() => handleSwitchSection('medications')}
@@ -1189,13 +1247,13 @@ export function App() {
             </button>
           </div>
 
-          {/* iPad & PC Dual Split Switcher: Medications | [Assessments | Conditions] */}
-          <div className="hidden md:grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
+          {/* Widescreen 4-Way Switcher: Medications | Assessments | Split | Conditions */}
+          <div className="hidden lg:grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
             <button
               type="button"
-              onClick={() => handleSwitchSection('medications')}
+              onClick={() => handleSelectSoloSection('medications')}
               aria-pressed={activeSection === 'medications'}
-              className={`group inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm transition-all cursor-pointer ${
+              className={`group inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm transition-all cursor-pointer ${
                 activeSection === 'medications'
                   ? isToxicityMode
                     ? 'bg-white text-rose-700 ring-1 ring-rose-200/90 shadow-sm font-bold'
@@ -1218,53 +1276,70 @@ export function App() {
 
             <button
               type="button"
-              onClick={() => {
-                if (activeSection === 'medications') {
-                  handleSwitchSection('assessments');
-                }
-              }}
-              aria-pressed={activeSection !== 'medications'}
-              aria-label="Assessments and Conditions split view"
-              className={`col-span-2 group grid grid-cols-2 items-center rounded-xl text-sm transition-all cursor-pointer overflow-hidden ${
-                activeSection !== 'medications'
-                  ? 'bg-white shadow-sm ring-1 ring-slate-300/90 font-bold'
+              onClick={() => handleSelectSoloSection('assessments')}
+              aria-pressed={!isSplitActive && activeSection === 'assessments'}
+              className={`group inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm transition-all cursor-pointer ${
+                !isSplitActive && activeSection === 'assessments'
+                  ? 'bg-white text-ambulance-green ring-1 ring-emerald-200/90 shadow-sm font-bold'
+                  : isSplitActive
+                  ? 'bg-emerald-50/90 text-ambulance-green ring-1 ring-emerald-200/70 font-semibold hover:bg-white'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/50 font-semibold'
               }`}
             >
-              <span
-                className={`inline-flex items-center justify-center gap-2 px-3 py-2 border-r transition-colors ${
-                  activeSection !== 'medications'
-                    ? 'border-slate-200/90 bg-emerald-50/50 text-ambulance-green'
-                    : 'border-slate-300/70 group-hover:text-ambulance-green'
+              <Stethoscope
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  activeSection === 'assessments' || isSplitActive
+                    ? 'text-ambulance-green'
+                    : 'text-slate-500 group-hover:text-ambulance-green'
                 }`}
-              >
-                <Stethoscope
-                  className={`w-4 h-4 shrink-0 transition-colors ${
-                    activeSection !== 'medications'
-                      ? 'text-ambulance-green'
-                      : 'text-slate-500 group-hover:text-ambulance-green'
-                  }`}
-                  aria-hidden="true"
-                />
-                <span>Assessments</span>
-              </span>
-              <span
-                className={`inline-flex items-center justify-center gap-2 px-3 py-2 transition-colors ${
-                  activeSection !== 'medications'
-                    ? 'bg-sky-50/50 text-nhs-blue'
-                    : 'group-hover:text-nhs-blue'
+                aria-hidden="true"
+              />
+              <span>Assessments</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleActivateSplitView}
+              aria-pressed={isSplitActive}
+              title="Show Assessments and Conditions side by side"
+              className={`group inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm transition-all cursor-pointer ${
+                isSplitActive
+                  ? 'bg-white text-slate-900 ring-1 ring-slate-300/90 shadow-sm font-bold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/50 font-semibold'
+              }`}
+            >
+              <Columns2
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  isSplitActive
+                    ? 'text-ambulance-green'
+                    : 'text-slate-500 group-hover:text-slate-800'
                 }`}
-              >
-                <HeartPulse
-                  className={`w-4 h-4 shrink-0 transition-colors ${
-                    activeSection !== 'medications'
-                      ? 'text-nhs-blue'
-                      : 'text-slate-500 group-hover:text-nhs-blue'
-                  }`}
-                  aria-hidden="true"
-                />
-                <span>Conditions</span>
-              </span>
+                aria-hidden="true"
+              />
+              <span>Split</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSelectSoloSection('conditions')}
+              aria-pressed={!isSplitActive && activeSection === 'conditions'}
+              className={`group inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-sm transition-all cursor-pointer ${
+                !isSplitActive && activeSection === 'conditions'
+                  ? 'bg-white text-nhs-blue ring-1 ring-sky-200/90 shadow-sm font-bold'
+                  : isSplitActive
+                  ? 'bg-sky-50/90 text-nhs-blue ring-1 ring-sky-200/70 font-semibold hover:bg-white'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/50 font-semibold'
+              }`}
+            >
+              <HeartPulse
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  activeSection === 'conditions' || isSplitActive
+                    ? 'text-nhs-blue'
+                    : 'text-slate-500 group-hover:text-nhs-blue'
+                }`}
+                aria-hidden="true"
+              />
+              <span>Conditions</span>
             </button>
           </div>
         </nav>
@@ -1575,20 +1650,36 @@ export function App() {
           hidden={activeSection === 'medications'}
           className={activeSection === 'medications' ? 'hidden' : 'space-y-6'}
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5 lg:gap-6 md:items-start">
-            {/* Assessments Column (Left 50% on iPad & PC, full width on Mobile when active) */}
-            <div className={`min-w-0 ${activeSection === 'assessments' ? 'block' : 'hidden md:block'}`}>
+          <div
+            ref={splitContainerRef}
+            className={isSplitActive ? 'flex flex-row items-stretch' : 'block'}
+          >
+            {/* Assessments Column (Resizable width in Split View, full width when Solo) */}
+            <div
+              key="assessments-pane"
+              style={isSplitActive ? { width: `calc(${splitLeftPct}% - 14px)` } : undefined}
+              className={`min-w-0 ${
+                isSplitActive
+                  ? `shrink-0 transition-opacity duration-150 ${
+                      splitSnapTarget === 'conditions' ? 'opacity-35' : 'opacity-100'
+                    }`
+                  : activeSection === 'assessments'
+                  ? 'block w-full'
+                  : 'hidden'
+              }`}
+            >
               <AssessmentView
                 onOpenAssessment={triggerFirstTimeClinicalWarning}
                 onSelectCondition={handleSelectAssessmentCondition}
                 onGenerateCondition={handleGenerateAssessmentCondition}
                 isActive={activeSection !== 'medications'}
+                isSplitPane={isSplitActive}
                 conditionCacheVersion={conditionCacheVersion}
                 isQuickCategoriesMinimized={isAssessmentCategoriesMinimized}
                 onSetQuickCategoriesMinimized={setIsAssessmentCategoriesMinimized}
                 externalSearchRequest={externalAssessmentSearch}
               />
-              <div className="md:hidden">
+              {!isSplitActive && (
                 <HowToUseCard
                   activeSection="assessments"
                   isToxicityMode={false}
@@ -1597,7 +1688,7 @@ export function App() {
                       shortcut: 'search',
                       from_section: 'assessments',
                     });
-                    handleSwitchSection('medications');
+                    handleSelectSoloSection('medications');
                     requestAnimationFrame(() => {
                       const input = document.getElementById(
                         'medspeak-search-input'
@@ -1611,7 +1702,7 @@ export function App() {
                       shortcut: 'upload_med_list',
                       from_section: 'assessments',
                     });
-                    handleSwitchSection('medications');
+                    handleSelectSoloSection('medications');
                     setIsUploaderOpen(true);
                     requestAnimationFrame(() => {
                       const uploader =
@@ -1651,7 +1742,7 @@ export function App() {
                       shortcut: 'conditions',
                       from_section: 'assessments',
                     });
-                    handleSwitchSection('conditions');
+                    handleSelectSoloSection('conditions');
                     requestAnimationFrame(() => {
                       const input = document.getElementById(
                         'medspeak-condition-search'
@@ -1665,7 +1756,7 @@ export function App() {
                       shortcut: 'toxicity_mode',
                       from_section: 'assessments',
                     });
-                    handleSwitchSection('medications');
+                    handleSelectSoloSection('medications');
                     if (!isToxicityMode) {
                       handleToggleToxicityMode(undefined, 'how_to_use');
                     } else {
@@ -1681,16 +1772,45 @@ export function App() {
                     });
                   }}
                 />
-              </div>
+              )}
             </div>
 
-            {/* Conditions Column (Right 50% on iPad & PC, full width on Mobile when active) */}
-            <div className={`min-w-0 ${activeSection === 'conditions' ? 'block' : 'hidden md:block'}`}>
+            {isSplitActive ? (
+              <SplitViewDivider
+                key="split-divider"
+                containerRef={splitContainerRef}
+                leftPct={splitLeftPct}
+                snapTarget={splitSnapTarget}
+                onChangeLeftPct={setSplitLeftPct}
+                onChangeSnapTarget={setSplitSnapTarget}
+                onMaximizeSection={handleMaximizeSplitSide}
+                onResetSplit={() => {
+                  setSplitSnapTarget(null);
+                  setSplitLeftPct(50);
+                }}
+              />
+            ) : null}
+
+            {/* Conditions Column (Resizable width in Split View, full width when Solo) */}
+            <div
+              key="conditions-pane"
+              style={isSplitActive ? { width: `calc(${100 - splitLeftPct}% - 14px)` } : undefined}
+              className={`min-w-0 ${
+                isSplitActive
+                  ? `flex-1 transition-opacity duration-150 ${
+                      splitSnapTarget === 'assessments' ? 'opacity-35' : 'opacity-100'
+                    }`
+                  : activeSection === 'conditions'
+                  ? 'block w-full'
+                  : 'hidden'
+              }`}
+            >
               <ConditionView
                 onOpenCondition={triggerFirstTimeClinicalWarning}
                 onSelectMedication={handleSelectConditionMedication}
                 onSearchInAssessments={handleSearchConditionInAssessments}
                 onConditionGenerated={() => setConditionCacheVersion((v) => v + 1)}
+                isSplitPane={isSplitActive}
                 audioLoadingId={audioLoadingId}
                 speakingId={speakingId}
                 onListen={handleListenClick}
@@ -1698,7 +1818,7 @@ export function App() {
                 onSetQuickCategoriesMinimized={setIsConditionCategoriesMinimized}
                 externalConditionRequest={externalConditionRequest}
               />
-              <div className="md:hidden">
+              {!isSplitActive && (
                 <HowToUseCard
                   activeSection="conditions"
                   isToxicityMode={false}
@@ -1707,7 +1827,7 @@ export function App() {
                       shortcut: 'search',
                       from_section: 'conditions',
                     });
-                    handleSwitchSection('medications');
+                    handleSelectSoloSection('medications');
                     requestAnimationFrame(() => {
                       const input = document.getElementById(
                         'medspeak-search-input'
@@ -1721,7 +1841,7 @@ export function App() {
                       shortcut: 'upload_med_list',
                       from_section: 'conditions',
                     });
-                    handleSwitchSection('medications');
+                    handleSelectSoloSection('medications');
                     setIsUploaderOpen(true);
                     requestAnimationFrame(() => {
                       const uploader =
@@ -1748,7 +1868,7 @@ export function App() {
                       shortcut: 'assessments',
                       from_section: 'conditions',
                     });
-                    handleSwitchSection('assessments');
+                    handleSelectSoloSection('assessments');
                     requestAnimationFrame(() => {
                       const input = document.getElementById(
                         'medspeak-assessment-search'
@@ -1775,7 +1895,7 @@ export function App() {
                       shortcut: 'toxicity_mode',
                       from_section: 'conditions',
                     });
-                    handleSwitchSection('medications');
+                    handleSelectSoloSection('medications');
                     if (!isToxicityMode) {
                       handleToggleToxicityMode(undefined, 'how_to_use');
                     } else {
@@ -1791,12 +1911,12 @@ export function App() {
                     });
                   }}
                 />
-              </div>
+              )}
             </div>
           </div>
 
-          {/* Single Shared HowToUseCard Below Split Workspace on iPad & PC */}
-          <div className="hidden md:block">
+          {/* Single Shared HowToUseCard Below Split Workspace */}
+          {isSplitActive && (
             <HowToUseCard
               activeSection="split"
               isToxicityMode={false}
@@ -1805,7 +1925,7 @@ export function App() {
                   shortcut: 'search',
                   from_section: activeSection,
                 });
-                handleSwitchSection('medications');
+                handleSelectSoloSection('medications');
                 requestAnimationFrame(() => {
                   const input = document.getElementById(
                     'medspeak-search-input'
@@ -1819,7 +1939,7 @@ export function App() {
                   shortcut: 'upload_med_list',
                   from_section: activeSection,
                 });
-                handleSwitchSection('medications');
+                handleSelectSoloSection('medications');
                 setIsUploaderOpen(true);
                 requestAnimationFrame(() => {
                   const uploader =
@@ -1873,7 +1993,7 @@ export function App() {
                   shortcut: 'toxicity_mode',
                   from_section: activeSection,
                 });
-                handleSwitchSection('medications');
+                handleSelectSoloSection('medications');
                 if (!isToxicityMode) {
                   handleToggleToxicityMode(undefined, 'how_to_use');
                 } else {
@@ -1889,13 +2009,13 @@ export function App() {
                 });
               }}
             />
-          </div>
+          )}
         </div>
       </main>
 
       <Footer
         isToxicityMode={activeSection === 'medications' && isToxicityMode}
-        isWideLayout={activeSection !== 'medications'}
+        isWideLayout={isSplitActive}
         latestVersion={LATEST_CHANGELOG_VERSION}
         hasUnreadUpdates={hasUnreadUpdates}
         onOpenFeedback={() => handleOpenFeedback('footer')}
