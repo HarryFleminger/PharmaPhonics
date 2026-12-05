@@ -55,6 +55,7 @@ import { UpdatesModal } from './components/UpdatesModal';
 import { ClinicalGlossaryProvider } from './components/ClinicalGlossary';
 import { AiGeneratePreviewCard } from './components/AiGeneratePreviewCard';
 import { SplitViewDivider, SplitSnapTarget } from './components/SplitViewDivider';
+import { SplitCombinedSearchBar } from './components/SplitCombinedSearchBar';
 import {
   CHANGELOG_SEEN_STORAGE_KEY,
   LATEST_CHANGELOG_VERSION,
@@ -118,6 +119,17 @@ export function App() {
   }, []);
 
   const isSplitActive = isWidescreen && isSplitView && activeSection !== 'medications';
+
+  // Widescreen Combined Split Search state (links Assessments + Conditions search bars)
+  const [assessmentSearchQuery, setAssessmentSearchQuery] = useState('');
+  const [conditionSearchQuery, setConditionSearchQuery] = useState('');
+  const [isCombinedSearch, setIsCombinedSearch] = useState(false);
+  const [combinedSearchQuery, setCombinedSearchQuery] = useState('');
+  const [combinedSearchRevision, setCombinedSearchRevision] = useState(0);
+  const [assessmentMatchCount, setAssessmentMatchCount] = useState(0);
+  const [conditionMatchCount, setConditionMatchCount] = useState(0);
+
+  const isCombinedSearchActive = isSplitActive && isCombinedSearch;
 
   // Toxicity Mode state & Tox Calculator inputs
   const [isToxicityMode, setIsToxicityMode] = useState(false);
@@ -963,6 +975,60 @@ export function App() {
     [handleSwitchSection]
   );
 
+  const handleToggleCombinedSearch = useCallback(() => {
+    if (!isCombinedSearch) {
+      const seedQuery =
+        assessmentSearchQuery.trim() !== ''
+          ? assessmentSearchQuery
+          : conditionSearchQuery.trim() !== ''
+          ? conditionSearchQuery
+          : '';
+      setIsCombinedSearch(true);
+      setCombinedSearchQuery(seedQuery);
+      setAssessmentSearchQuery(seedQuery);
+      setConditionSearchQuery(seedQuery);
+      if (seedQuery !== '') {
+        setCombinedSearchRevision((r) => r + 1);
+      }
+    } else {
+      setIsCombinedSearch(false);
+    }
+  }, [isCombinedSearch, assessmentSearchQuery, conditionSearchQuery]);
+
+  const handleCombinedQueryChange = useCallback((nextQuery: string) => {
+    setCombinedSearchQuery(nextQuery);
+    setAssessmentSearchQuery(nextQuery);
+    setConditionSearchQuery(nextQuery);
+    setCombinedSearchRevision((r) => r + 1);
+  }, []);
+
+  const handleClearCombinedSearch = useCallback(() => {
+    setCombinedSearchQuery('');
+    setAssessmentSearchQuery('');
+    setConditionSearchQuery('');
+    setCombinedSearchRevision((r) => r + 1);
+  }, []);
+
+  const handleAssessmentQueryChange = useCallback(
+    (nextQuery: string) => {
+      setAssessmentSearchQuery(nextQuery);
+      if (isCombinedSearchActive && nextQuery === '' && conditionSearchQuery === '') {
+        setCombinedSearchQuery('');
+      }
+    },
+    [isCombinedSearchActive, conditionSearchQuery]
+  );
+
+  const handleConditionQueryChange = useCallback(
+    (nextQuery: string) => {
+      setConditionSearchQuery(nextQuery);
+      if (isCombinedSearchActive && nextQuery === '' && assessmentSearchQuery === '') {
+        setCombinedSearchQuery('');
+      }
+    },
+    [isCombinedSearchActive, assessmentSearchQuery]
+  );
+
   const handleSelectConditionMedication = useCallback(
     (drugName: string, conditionTitle: string) => {
       trackEvent('condition_med_clicked', {
@@ -1640,10 +1706,22 @@ export function App() {
           hidden={activeSection === 'medications'}
           className={activeSection === 'medications' ? 'hidden' : 'space-y-6'}
         >
-          <div
-            ref={splitContainerRef}
-            className={isSplitActive ? 'flex flex-row items-stretch' : 'block'}
-          >
+          <div>
+            {isSplitActive && (
+              <SplitCombinedSearchBar
+                isOpen={isCombinedSearchActive}
+                query={combinedSearchQuery}
+                onQueryChange={handleCombinedQueryChange}
+                onClear={handleClearCombinedSearch}
+                onSeparate={() => setIsCombinedSearch(false)}
+                assessmentMatchCount={assessmentMatchCount}
+                conditionMatchCount={conditionMatchCount}
+              />
+            )}
+            <div
+              ref={splitContainerRef}
+              className={isSplitActive ? 'flex flex-row items-stretch' : 'block'}
+            >
             {/* Assessments Column (Resizable width in Split View, full width when Solo) */}
             <div
               key="assessments-pane"
@@ -1668,6 +1746,12 @@ export function App() {
                 isQuickCategoriesMinimized={isAssessmentCategoriesMinimized}
                 onSetQuickCategoriesMinimized={setIsAssessmentCategoriesMinimized}
                 externalSearchRequest={externalAssessmentSearch}
+                searchQuery={assessmentSearchQuery}
+                onSearchQueryChange={handleAssessmentQueryChange}
+                combinedSearchRevision={combinedSearchRevision}
+                isCombinedSearchActive={isCombinedSearchActive}
+                onToggleCombinedSearch={handleToggleCombinedSearch}
+                onMatchCountChange={setAssessmentMatchCount}
               />
               {!isSplitActive && (
                 <HowToUseCard
@@ -1807,6 +1891,12 @@ export function App() {
                 isQuickCategoriesMinimized={isConditionCategoriesMinimized}
                 onSetQuickCategoriesMinimized={setIsConditionCategoriesMinimized}
                 externalConditionRequest={externalConditionRequest}
+                searchQuery={conditionSearchQuery}
+                onSearchQueryChange={handleConditionQueryChange}
+                combinedSearchRevision={combinedSearchRevision}
+                isCombinedSearchActive={isCombinedSearchActive}
+                onToggleCombinedSearch={handleToggleCombinedSearch}
+                onMatchCountChange={setConditionMatchCount}
               />
               {!isSplitActive && (
                 <HowToUseCard
@@ -1903,6 +1993,7 @@ export function App() {
                 />
               )}
             </div>
+            </div>
           </div>
 
           {/* Single Shared HowToUseCard Below Split Workspace */}
@@ -1958,8 +2049,10 @@ export function App() {
                   from_section: activeSection,
                 });
                 requestAnimationFrame(() => {
-                  const input = document.getElementById(
-                    'medspeak-assessment-search'
+                  const input = (
+                    isCombinedSearchActive
+                      ? document.getElementById('medspeak-combined-search')
+                      : document.getElementById('medspeak-assessment-search')
                   ) as HTMLInputElement | null;
                   input?.focus();
                   input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1971,8 +2064,10 @@ export function App() {
                   from_section: activeSection,
                 });
                 requestAnimationFrame(() => {
-                  const input = document.getElementById(
-                    'medspeak-condition-search'
+                  const input = (
+                    isCombinedSearchActive
+                      ? document.getElementById('medspeak-combined-search')
+                      : document.getElementById('medspeak-condition-search')
                   ) as HTMLInputElement | null;
                   input?.focus();
                   input?.scrollIntoView({ behavior: 'smooth', block: 'center' });

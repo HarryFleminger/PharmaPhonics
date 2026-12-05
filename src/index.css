@@ -99,8 +99,51 @@
   transform: rotateY(180deg) translateZ(1px);
 }
 
+/* Synchronized collapse/expand utilities for Widescreen Combined Split Search */
+.medspeak-collapse-grid {
+  display: grid;
+  transition:
+    grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: grid-template-rows, opacity, transform;
+}
+
+.medspeak-collapse-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.medspeak-collapse-closed-top {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translate3d(0, -8px, 0) scale(0.97);
+  pointer-events: none;
+}
+
+.medspeak-collapse-closed-left {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translate3d(28px, -6px, 0) scale(0.96);
+  pointer-events: none;
+}
+
+.medspeak-collapse-closed-right {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translate3d(-28px, -6px, 0) scale(0.96);
+  pointer-events: none;
+}
+
+.medspeak-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .medspeak-flip-inner {
+  .medspeak-flip-inner,
+  .medspeak-collapse-grid {
     transition-duration: 0.01s;
   }
 }

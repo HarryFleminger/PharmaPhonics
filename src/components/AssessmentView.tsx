@@ -11,6 +11,7 @@ import {
   Sparkles,
   Loader2,
   AlertCircle,
+  Link2,
 } from 'lucide-react';
 import {
   ASSESSMENT_CATEGORIES,
@@ -43,6 +44,12 @@ interface AssessmentViewProps {
   isQuickCategoriesMinimized?: boolean;
   onSetQuickCategoriesMinimized?: (minimized: boolean | ((prev: boolean) => boolean)) => void;
   externalSearchRequest?: { query: string; trigger: number } | null;
+  searchQuery?: string;
+  onSearchQueryChange?: (nextQuery: string) => void;
+  combinedSearchRevision?: number;
+  isCombinedSearchActive?: boolean;
+  onToggleCombinedSearch?: () => void;
+  onMatchCountChange?: (count: number) => void;
 }
 
 function normalizeSearchText(text: string): string {
@@ -133,8 +140,16 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   isQuickCategoriesMinimized,
   onSetQuickCategoriesMinimized,
   externalSearchRequest,
+  searchQuery,
+  onSearchQueryChange,
+  combinedSearchRevision,
+  isCombinedSearchActive = false,
+  onToggleCombinedSearch,
+  onMatchCountChange,
 }) => {
-  const [query, setQuery] = useState('');
+  const [internalQuery, setInternalQuery] = useState('');
+  const query = searchQuery ?? internalQuery;
+  const setQuery = onSearchQueryChange ?? setInternalQuery;
   const [activeCategory, setActiveCategory] = useState<string | null>(COMMON_CALLOUT_CATEGORY);
   const [isCategoryDrawerMinimized, setIsCategoryDrawerMinimized] = useState(false);
   const [selectedAssessmentId, setSelectedAssessmentId] = useState<string | null>(null);
@@ -293,6 +308,37 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
     () => searchAssessments(query, allAssessments),
     [query, allAssessments]
   );
+
+  useEffect(() => {
+    onMatchCountChange?.(searchResults.length);
+  }, [searchResults.length, onMatchCountChange]);
+
+  const lastCombinedRevisionRef = useRef<number>(combinedSearchRevision ?? 0);
+  const prevCombinedWasEmptyRef = useRef<boolean>(true);
+
+  useEffect(() => {
+    if (
+      combinedSearchRevision === undefined ||
+      combinedSearchRevision === lastCombinedRevisionRef.current
+    ) {
+      return;
+    }
+    lastCombinedRevisionRef.current = combinedSearchRevision;
+    if (query !== '') {
+      setActiveCategory(null);
+      setIsCategoryDrawerMinimized(false);
+      setSelectedAssessmentId(null);
+      if (prevCombinedWasEmptyRef.current || selectedAssessmentId !== null) {
+        setExpandedIds({});
+      }
+      prevCombinedWasEmptyRef.current = false;
+      setQuickCategoriesMinimized(true);
+    } else {
+      prevCombinedWasEmptyRef.current = true;
+      setSelectedAssessmentId(null);
+    }
+    setAiError(null);
+  }, [combinedSearchRevision, query, selectedAssessmentId, setQuickCategoriesMinimized]);
 
   const selectedAssessment = useMemo(
     () =>
@@ -535,14 +581,44 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
               999 Clinical Assessments
             </span>
           </div>
-          <span className="text-[11px] sm:text-xs font-medium text-slate-500">
-            On-scene questions, checks, red flags &amp; differentials
-          </span>
+          {isSplitPane && onToggleCombinedSearch ? (
+            <button
+              type="button"
+              onClick={onToggleCombinedSearch}
+              aria-pressed={isCombinedSearchActive}
+              title={
+                isCombinedSearchActive
+                  ? 'Separate Assessments and Conditions search bars'
+                  : 'Combine Assessments and Conditions search bars'
+              }
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold border transition-all cursor-pointer active:scale-[0.98] ${
+                isCombinedSearchActive
+                  ? 'bg-emerald-50/80 hover:bg-slate-100 text-ambulance-green hover:text-slate-700 border-emerald-200/80'
+                  : 'bg-gradient-to-r from-emerald-50 to-sky-50 hover:from-emerald-100 hover:to-sky-100 text-slate-800 border-emerald-200/90 shadow-2xs'
+              }`}
+            >
+              <Link2 className="w-3.5 h-3.5 text-ambulance-green shrink-0" aria-hidden="true" />
+              <span>{isCombinedSearchActive ? 'Synced Search' : 'Combine Search'}</span>
+            </button>
+          ) : (
+            <span className="text-[11px] sm:text-xs font-medium text-slate-500">
+              On-scene questions, checks, red flags &amp; differentials
+            </span>
+          )}
         </div>
 
         {/* 1. Search Input */}
-        <div>
-          <div className="relative">
+        <div
+          aria-hidden={isCombinedSearchActive}
+          className={`medspeak-collapse-grid ${
+            isCombinedSearchActive
+              ? 'medspeak-collapse-closed-left !mt-0'
+              : 'medspeak-collapse-open'
+          }`}
+        >
+          <div className="medspeak-collapse-inner">
+            <div className="p-0.5">
+              <div className="relative">
             {isAiLoading ? (
               <Loader2
                 className="w-5 h-5 text-ambulance-green animate-spin absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -557,6 +633,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
             <input
               id="medspeak-assessment-search"
               type="search"
+              tabIndex={isCombinedSearchActive ? -1 : 0}
               value={query}
               onChange={(e) => {
                 const nextQuery = e.target.value;
@@ -595,6 +672,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
             {showEnterGenerateHint && (
               <button
                 type="button"
+                tabIndex={isCombinedSearchActive ? -1 : 0}
                 onClick={() => void handleLookupWithAi(trimmedQuery)}
                 aria-label={`Generate assessment checklist for ${trimmedQuery} with Gemini AI`}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-ambulance-green text-ambulance-green hover:text-white border border-emerald-200 hover:border-ambulance-green text-xs font-bold absolute right-10 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
@@ -607,6 +685,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
             {query && (
               <button
                 type="button"
+                tabIndex={isCombinedSearchActive ? -1 : 0}
                 onClick={() => {
                   setQuery('');
                   setAiError(null);
@@ -617,11 +696,16 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
+              </div>
+            </div>
           </div>
         </div>
 
         {/* 2. Quick Categories (Collapsible Header + Pills, minimised on mobile by default) */}
-        <div id="medspeak-assessment-categories" className="pt-2.5 border-t border-slate-100">
+        <div
+          id="medspeak-assessment-categories"
+          className={isCombinedSearchActive ? 'pt-0.5' : 'pt-2.5 border-t border-slate-100'}
+        >
           <div
             onClick={() => {
               const nextMinimized = !quickCategoriesMinimized;
