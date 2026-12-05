@@ -39,6 +39,23 @@ export const CHANGELOG_SEEN_STORAGE_KEY = 'medspeak_last_seen_changelog_version'
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: 'v1.11',
+    date: 'December 2026',
+    title: 'Combined Split Search',
+    summary:
+      'Search both 999 Assessments and Condition Refreshers at the same time in widescreen Split View.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Click "Combine Search" in Split View to merge both search bars into a single unified search with live match counts.',
+      },
+      {
+        badge: 'Improvement',
+        text: 'Picking any item from Browse Assessments or Browse Conditions while synced also searches the other side and scrolls cleanly to the top of both panes.',
+      },
+    ],
+  },
+  {
     version: 'v1.10',
     date: 'December 2026',
     title: 'Widescreen Split View & Resizable Panes',

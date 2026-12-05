@@ -370,6 +370,15 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
       Boolean(expandedIds[assessment.id]) ||
       (query.trim() !== '' && searchResults.length === 1);
     if (!isCurrentlyExpanded) {
+      if (isSplitPane) {
+        setSelectedAssessmentId(assessment.id);
+        setActiveCategory((prev) =>
+          prev && assessmentsByCategory[prev]?.some((item) => item.id === assessment.id)
+            ? prev
+            : assessment.category
+        );
+        setIsCategoryDrawerMinimized(true);
+      }
       pendingCardScrollIdRef.current = assessment.id;
       setCardScrollTrigger((prev) => prev + 1);
       trackEvent('assessment_viewed', {
@@ -519,6 +528,15 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
     if (hasSingleSearchMatch && searchResults[0]) {
       onOpenAssessment?.();
       const match = searchResults[0];
+      if (isSplitPane) {
+        setSelectedAssessmentId(match.id);
+        setActiveCategory((prev) =>
+          prev && assessmentsByCategory[prev]?.some((item) => item.id === match.id)
+            ? prev
+            : match.category
+        );
+        setIsCategoryDrawerMinimized(true);
+      }
       if (lastTrackedSingleMatchIdRef.current !== match.id) {
         lastTrackedSingleMatchIdRef.current = match.id;
         trackEvent('assessment_viewed', {
@@ -531,7 +549,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
     } else {
       lastTrackedSingleMatchIdRef.current = null;
     }
-  }, [hasSingleSearchMatch, searchResults, onOpenAssessment]);
+  }, [hasSingleSearchMatch, searchResults, onOpenAssessment, isSplitPane, assessmentsByCategory]);
 
   useEffect(() => {
     if (trimmedQuery.length < 3 || isAiLoading || searchResults.length > 0) {

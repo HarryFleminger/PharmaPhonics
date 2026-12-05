@@ -416,6 +416,15 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
       Boolean(expandedIds[condition.id]) ||
       (query.trim() !== '' && searchResults.length === 1);
     if (!isCurrentlyExpanded) {
+      if (isSplitPane) {
+        setSelectedConditionId(condition.id);
+        setActiveCategory((prev) =>
+          prev && conditionsByCategory[prev]?.some((item) => item.id === condition.id)
+            ? prev
+            : condition.category
+        );
+        setIsCategoryDrawerMinimized(true);
+      }
       pendingCardScrollIdRef.current = condition.id;
       setCardScrollTrigger((prev) => prev + 1);
       trackEvent('condition_viewed', {
@@ -566,6 +575,15 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
     if (hasSingleSearchMatch && searchResults[0]) {
       onOpenCondition?.();
       const match = searchResults[0];
+      if (isSplitPane) {
+        setSelectedConditionId(match.id);
+        setActiveCategory((prev) =>
+          prev && conditionsByCategory[prev]?.some((item) => item.id === match.id)
+            ? prev
+            : match.category
+        );
+        setIsCategoryDrawerMinimized(true);
+      }
       if (lastTrackedSingleMatchIdRef.current !== match.id) {
         lastTrackedSingleMatchIdRef.current = match.id;
         trackEvent('condition_viewed', {
@@ -578,7 +596,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
     } else {
       lastTrackedSingleMatchIdRef.current = null;
     }
-  }, [hasSingleSearchMatch, searchResults, onOpenCondition]);
+  }, [hasSingleSearchMatch, searchResults, onOpenCondition, isSplitPane, conditionsByCategory]);
 
   useEffect(() => {
     if (trimmedQuery.length < 3 || isAiLoading || searchResults.length > 0) {
