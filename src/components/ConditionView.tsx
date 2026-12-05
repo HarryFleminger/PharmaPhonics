@@ -184,6 +184,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   const pendingScrollRef = useRef(false);
   const settleTimerRef = useRef<number | null>(null);
   const pendingCardScrollIdRef = useRef<string | null>(null);
+  const aiGeneratingRef = useRef<HTMLDivElement | null>(null);
   const [cardScrollTrigger, setCardScrollTrigger] = useState(0);
   const lastTrackedNoMatchRef = useRef('');
   const lastTrackedSingleMatchIdRef = useRef<string | null>(null);
@@ -230,6 +231,14 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
 
     return () => cancelAnimationFrame(frameId);
   }, [selectedConditionId, expandedIds, isAiLoading, cardScrollTrigger]);
+
+  useEffect(() => {
+    if (!isAiLoading) return;
+    const frameId = requestAnimationFrame(() => {
+      scrollElementBelowStickyHeader(aiGeneratingRef.current, 12, 'smooth', 0);
+    });
+    return () => cancelAnimationFrame(frameId);
+  }, [isAiLoading]);
 
   const allConditions = useMemo(() => {
     const mergedMap = new Map<string, ClinicalConditionItem>();
@@ -1039,13 +1048,15 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
 
       {/* Main Output Below Search Panel */}
       {isAiLoading || (hasSearchQuery && searchResults.length === 0) ? (
-        <AiGeneratePreviewCard
-          variant="condition"
-          query={trimmedQuery}
-          isGenerating={isAiLoading}
-          onGenerate={() => void handleLookupWithAi(trimmedQuery)}
-          onClear={() => setQuery('')}
-        />
+        <div ref={aiGeneratingRef}>
+          <AiGeneratePreviewCard
+            variant="condition"
+            query={trimmedQuery}
+            isGenerating={isAiLoading}
+            onGenerate={() => void handleLookupWithAi(trimmedQuery)}
+            onClear={() => setQuery('')}
+          />
+        </div>
       ) : hasSearchQuery ? (
         <section aria-label="Matching medical conditions" className="space-y-3">
           <div className="flex items-center justify-between text-xs text-slate-500 px-1">
