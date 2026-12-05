@@ -3,6 +3,7 @@ import { HelpCircle, History, MessageSquare } from 'lucide-react';
 
 interface FooterProps {
   isToxicityMode: boolean;
+  isWideLayout?: boolean;
   latestVersion: string;
   hasUnreadUpdates: boolean;
   onOpenFeedback: () => void;
@@ -12,6 +13,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({
   isToxicityMode,
+  isWideLayout = false,
   latestVersion,
   hasUnreadUpdates,
   onOpenFeedback,
@@ -22,7 +24,11 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer className="border-t border-slate-200 bg-white mt-auto">
-      <div className="max-w-6xl mx-auto px-4 py-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3.5">
+      <div
+        className={`${
+          isWideLayout ? 'max-w-6xl md:max-w-[1600px]' : 'max-w-6xl'
+        } mx-auto px-4 py-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3.5`}
+      >
         {/* Action Buttons (Shown first on mobile for quick access, right-aligned on desktop) */}
         <div className="flex flex-wrap items-center justify-center sm:order-2 gap-2">
           <button

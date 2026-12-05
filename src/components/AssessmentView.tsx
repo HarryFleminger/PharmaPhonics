@@ -37,6 +37,7 @@ interface AssessmentViewProps {
   onSelectCondition?: (condition: ClinicalConditionItem, assessmentTitle: string) => void;
   onGenerateCondition?: (conditionLabel: string, assessmentTitle: string) => void;
   isActive?: boolean;
+  conditionCacheVersion?: number;
   isQuickCategoriesMinimized?: boolean;
   onSetQuickCategoriesMinimized?: (minimized: boolean | ((prev: boolean) => boolean)) => void;
   externalSearchRequest?: { query: string; trigger: number } | null;
@@ -125,6 +126,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   onSelectCondition,
   onGenerateCondition,
   isActive,
+  conditionCacheVersion = 0,
   isQuickCategoriesMinimized,
   onSetQuickCategoriesMinimized,
   externalSearchRequest,
@@ -223,7 +225,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
       }
     }
     return Array.from(mergedMap.values());
-  }, [isActive]);
+  }, [isActive, conditionCacheVersion]);
 
   const lastHandledExternalTriggerRef = useRef<number>(0);
   const handleLookupWithAiRef = useRef<((rawCondition: string) => Promise<void>) | null>(null);
@@ -484,7 +486,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   return (
     <div
       className={`space-y-3 sm:space-y-4 ${
-        query !== '' || selectedAssessmentId !== null ? 'min-h-[calc(100vh+22rem)]' : ''
+        query !== '' || selectedAssessmentId !== null ? 'min-h-[calc(100vh+22rem)] md:min-h-0' : ''
       }`}
     >
       {/* Gemini Assessment Error Alert */}
@@ -803,7 +805,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                   </button>
                 </div>
 
-                <div className="p-2 sm:p-3.5 grid grid-cols-2 md:grid-cols-3 gap-1.5 sm:gap-2 max-h-[116px] sm:max-h-none overflow-y-auto">
+                <div className="p-2 sm:p-3.5 grid grid-cols-2 xl:grid-cols-3 gap-1.5 sm:gap-2 max-h-[116px] sm:max-h-none overflow-y-auto">
                   {activeCategoryItems.map((item) => {
                     const isActiveItem = selectedAssessmentId === item.id;
                     return (

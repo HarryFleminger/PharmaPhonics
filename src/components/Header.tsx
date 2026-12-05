@@ -4,6 +4,7 @@ import { Stethoscope, Sparkles, Skull, HelpCircle, X } from 'lucide-react';
 interface HeaderProps {
   isGeminiApiKeyConfigured: boolean;
   isToxicityMode: boolean;
+  isWideLayout?: boolean;
   onExitToxicityMode?: () => void;
   onOpenGuide?: () => void;
 }
@@ -11,6 +12,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   isGeminiApiKeyConfigured,
   isToxicityMode,
+  isWideLayout = false,
   onExitToxicityMode,
   onOpenGuide,
 }) => {
@@ -36,7 +38,11 @@ export const Header: React.FC<HeaderProps> = ({
           : 'bg-ambulance-green border-nhs-warmYellow'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3.5 flex items-start sm:items-center gap-2.5 sm:gap-3">
+      <div
+        className={`${
+          isWideLayout ? 'max-w-6xl md:max-w-[1600px]' : 'max-w-6xl'
+        } mx-auto px-3.5 py-2.5 sm:px-6 sm:py-3.5 flex items-start sm:items-center gap-2.5 sm:gap-3`}
+      >
         {/* Left Brand Icon */}
         <div className="p-1.5 sm:p-2 bg-white/10 rounded-xl border border-white/20 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
           {isToxicityMode ? (

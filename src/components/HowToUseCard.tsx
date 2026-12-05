@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 interface HowToUseCardProps {
-  activeSection?: 'medications' | 'assessments' | 'conditions';
+  activeSection?: 'medications' | 'assessments' | 'conditions' | 'split';
   isToxicityMode?: boolean;
   onClickSearchDrugs: () => void;
   onClickUploadMedList: () => void;
@@ -68,6 +68,8 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
       ? 'tap any category above to browse commonly encountered UK emergency and prescription drugs.'
       : activeSection === 'conditions'
       ? 'tap any category above to browse common, complex, or system-based medical conditions.'
+      : activeSection === 'split'
+      ? 'tap Quick Categories in Assessments or Conditions above to browse common 999 call-outs and medical conditions.'
       : 'tap any category above to browse common 999 call-outs and presenting symptoms.';
 
   return (

@@ -98,6 +98,7 @@ export function App() {
   } | null>(null);
   const [externalConditionRequest, setExternalConditionRequest] =
     useState<ExternalConditionRequest | null>(null);
+  const [conditionCacheVersion, setConditionCacheVersion] = useState(0);
 
   // Toxicity Mode state & Tox Calculator inputs
   const [isToxicityMode, setIsToxicityMode] = useState(false);
@@ -1093,6 +1094,7 @@ export function App() {
       <Header
         isGeminiApiKeyConfigured={serverHealth.geminiConfigured}
         isToxicityMode={activeSection === 'medications' && isToxicityMode}
+        isWideLayout={activeSection !== 'medications'}
         onExitToxicityMode={() => handleToggleToxicityMode(undefined, 'header_badge')}
         onOpenGuide={() => {
           setIsGuideOpen(true);
@@ -1102,83 +1104,169 @@ export function App() {
       />
 
       <main
-        className={`flex-1 max-w-6xl w-full mx-auto px-3.5 py-4 sm:px-6 sm:py-8 ${
+        className={`flex-1 w-full mx-auto px-3.5 py-4 sm:px-6 sm:py-8 ${
+          activeSection === 'medications' ? 'max-w-6xl' : 'max-w-6xl md:max-w-[1600px]'
+        } ${
           activeSection === 'medications' && searchQuery !== ''
             ? 'min-h-[calc(100vh+22rem)]'
             : ''
         }`}
       >
-        {/* Top-Level Section Switcher: Medications | Assessments | Conditions */}
+        {/* Top-Level Section Switcher:
+            Mobile (<768px): Medications | Assessments | Conditions
+            iPad & PC (>=768px): Medications | [Assessments | Conditions] dual split view */}
         <nav
           aria-label="MedSpeak section switcher"
-          className="grid grid-cols-3 gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90 max-w-lg mx-auto mb-5"
+          className="max-w-lg md:max-w-xl mx-auto mb-5"
         >
-          <button
-            type="button"
-            onClick={() => handleSwitchSection('medications')}
-            aria-pressed={activeSection === 'medications'}
-            className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
-              activeSection === 'medications'
-                ? isToxicityMode
-                  ? 'bg-white text-rose-700 ring-1 ring-rose-200/90 shadow-sm font-bold'
-                  : 'bg-white text-amber-800 ring-1 ring-amber-300/90 shadow-sm font-bold'
-                : 'text-slate-600 hover:text-slate-900 font-semibold'
-            }`}
-          >
-            <Pill
-              className={`w-4 h-4 shrink-0 transition-colors ${
+          {/* Mobile 3-Tab Switcher (unchanged on mobile) */}
+          <div className="grid md:hidden grid-cols-3 gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
+            <button
+              type="button"
+              onClick={() => handleSwitchSection('medications')}
+              aria-pressed={activeSection === 'medications'}
+              className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
                 activeSection === 'medications'
                   ? isToxicityMode
-                    ? 'text-rose-600'
-                    : 'text-amber-600'
-                  : 'text-slate-500 group-hover:text-amber-700'
+                    ? 'bg-white text-rose-700 ring-1 ring-rose-200/90 shadow-sm font-bold'
+                    : 'bg-white text-amber-800 ring-1 ring-amber-300/90 shadow-sm font-bold'
+                  : 'text-slate-600 hover:text-slate-900 font-semibold'
               }`}
-              aria-hidden="true"
-            />
-            <span>Medications</span>
-          </button>
+            >
+              <Pill
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  activeSection === 'medications'
+                    ? isToxicityMode
+                      ? 'text-rose-600'
+                      : 'text-amber-600'
+                    : 'text-slate-500 group-hover:text-amber-700'
+                }`}
+                aria-hidden="true"
+              />
+              <span>Medications</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => handleSwitchSection('assessments')}
-            aria-pressed={activeSection === 'assessments'}
-            className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
-              activeSection === 'assessments'
-                ? 'bg-white text-ambulance-green ring-1 ring-emerald-200/90 shadow-sm font-bold'
-                : 'text-slate-600 hover:text-slate-900 font-semibold'
-            }`}
-          >
-            <Stethoscope
-              className={`w-4 h-4 shrink-0 transition-colors ${
+            <button
+              type="button"
+              onClick={() => handleSwitchSection('assessments')}
+              aria-pressed={activeSection === 'assessments'}
+              className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
                 activeSection === 'assessments'
-                  ? 'text-ambulance-green'
-                  : 'text-slate-500 group-hover:text-ambulance-green'
+                  ? 'bg-white text-ambulance-green ring-1 ring-emerald-200/90 shadow-sm font-bold'
+                  : 'text-slate-600 hover:text-slate-900 font-semibold'
               }`}
-              aria-hidden="true"
-            />
-            <span>Assessments</span>
-          </button>
+            >
+              <Stethoscope
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  activeSection === 'assessments'
+                    ? 'text-ambulance-green'
+                    : 'text-slate-500 group-hover:text-ambulance-green'
+                }`}
+                aria-hidden="true"
+              />
+              <span>Assessments</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => handleSwitchSection('conditions')}
-            aria-pressed={activeSection === 'conditions'}
-            className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
-              activeSection === 'conditions'
-                ? 'bg-white text-nhs-blue ring-1 ring-sky-200/90 shadow-sm font-bold'
-                : 'text-slate-600 hover:text-slate-900 font-semibold'
-            }`}
-          >
-            <HeartPulse
-              className={`w-4 h-4 shrink-0 transition-colors ${
+            <button
+              type="button"
+              onClick={() => handleSwitchSection('conditions')}
+              aria-pressed={activeSection === 'conditions'}
+              className={`group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
                 activeSection === 'conditions'
-                  ? 'text-nhs-blue'
-                  : 'text-slate-500 group-hover:text-nhs-blue'
+                  ? 'bg-white text-nhs-blue ring-1 ring-sky-200/90 shadow-sm font-bold'
+                  : 'text-slate-600 hover:text-slate-900 font-semibold'
               }`}
-              aria-hidden="true"
-            />
-            <span>Conditions</span>
-          </button>
+            >
+              <HeartPulse
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  activeSection === 'conditions'
+                    ? 'text-nhs-blue'
+                    : 'text-slate-500 group-hover:text-nhs-blue'
+                }`}
+                aria-hidden="true"
+              />
+              <span>Conditions</span>
+            </button>
+          </div>
+
+          {/* iPad & PC Dual Split Switcher: Medications | [Assessments | Conditions] */}
+          <div className="hidden md:grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200/90">
+            <button
+              type="button"
+              onClick={() => handleSwitchSection('medications')}
+              aria-pressed={activeSection === 'medications'}
+              className={`group inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm transition-all cursor-pointer ${
+                activeSection === 'medications'
+                  ? isToxicityMode
+                    ? 'bg-white text-rose-700 ring-1 ring-rose-200/90 shadow-sm font-bold'
+                    : 'bg-white text-amber-800 ring-1 ring-amber-300/90 shadow-sm font-bold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/50 font-semibold'
+              }`}
+            >
+              <Pill
+                className={`w-4 h-4 shrink-0 transition-colors ${
+                  activeSection === 'medications'
+                    ? isToxicityMode
+                      ? 'text-rose-600'
+                      : 'text-amber-600'
+                    : 'text-slate-500 group-hover:text-amber-700'
+                }`}
+                aria-hidden="true"
+              />
+              <span>Medications</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (activeSection === 'medications') {
+                  handleSwitchSection('assessments');
+                }
+              }}
+              aria-pressed={activeSection !== 'medications'}
+              aria-label="Assessments and Conditions split view"
+              className={`col-span-2 group grid grid-cols-2 items-center rounded-xl text-sm transition-all cursor-pointer overflow-hidden ${
+                activeSection !== 'medications'
+                  ? 'bg-white shadow-sm ring-1 ring-slate-300/90 font-bold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/50 font-semibold'
+              }`}
+            >
+              <span
+                className={`inline-flex items-center justify-center gap-2 px-3 py-2 border-r transition-colors ${
+                  activeSection !== 'medications'
+                    ? 'border-slate-200/90 bg-emerald-50/50 text-ambulance-green'
+                    : 'border-slate-300/70 group-hover:text-ambulance-green'
+                }`}
+              >
+                <Stethoscope
+                  className={`w-4 h-4 shrink-0 transition-colors ${
+                    activeSection !== 'medications'
+                      ? 'text-ambulance-green'
+                      : 'text-slate-500 group-hover:text-ambulance-green'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>Assessments</span>
+              </span>
+              <span
+                className={`inline-flex items-center justify-center gap-2 px-3 py-2 transition-colors ${
+                  activeSection !== 'medications'
+                    ? 'bg-sky-50/50 text-nhs-blue'
+                    : 'group-hover:text-nhs-blue'
+                }`}
+              >
+                <HeartPulse
+                  className={`w-4 h-4 shrink-0 transition-colors ${
+                    activeSection !== 'medications'
+                      ? 'text-nhs-blue'
+                      : 'text-slate-500 group-hover:text-nhs-blue'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>Conditions</span>
+              </span>
+            </button>
+          </div>
         </nav>
 
         {/* Google Cloud TTS Error Alert (shared across Medications and Conditions) */}
@@ -1484,25 +1572,238 @@ export function App() {
         </div>
 
         <div
-          hidden={activeSection !== 'assessments'}
-          className={activeSection === 'assessments' ? '' : 'hidden'}
+          hidden={activeSection === 'medications'}
+          className={activeSection === 'medications' ? 'hidden' : 'space-y-6'}
         >
-            <AssessmentView
-              onOpenAssessment={triggerFirstTimeClinicalWarning}
-              onSelectCondition={handleSelectAssessmentCondition}
-              onGenerateCondition={handleGenerateAssessmentCondition}
-              isActive={activeSection === 'assessments'}
-              isQuickCategoriesMinimized={isAssessmentCategoriesMinimized}
-              onSetQuickCategoriesMinimized={setIsAssessmentCategoriesMinimized}
-              externalSearchRequest={externalAssessmentSearch}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5 lg:gap-6 md:items-start">
+            {/* Assessments Column (Left 50% on iPad & PC, full width on Mobile when active) */}
+            <div className={`min-w-0 ${activeSection === 'assessments' ? 'block' : 'hidden md:block'}`}>
+              <AssessmentView
+                onOpenAssessment={triggerFirstTimeClinicalWarning}
+                onSelectCondition={handleSelectAssessmentCondition}
+                onGenerateCondition={handleGenerateAssessmentCondition}
+                isActive={activeSection !== 'medications'}
+                conditionCacheVersion={conditionCacheVersion}
+                isQuickCategoriesMinimized={isAssessmentCategoriesMinimized}
+                onSetQuickCategoriesMinimized={setIsAssessmentCategoriesMinimized}
+                externalSearchRequest={externalAssessmentSearch}
+              />
+              <div className="md:hidden">
+                <HowToUseCard
+                  activeSection="assessments"
+                  isToxicityMode={false}
+                  onClickSearchDrugs={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'search',
+                      from_section: 'assessments',
+                    });
+                    handleSwitchSection('medications');
+                    requestAnimationFrame(() => {
+                      const input = document.getElementById(
+                        'medspeak-search-input'
+                      ) as HTMLInputElement | null;
+                      input?.focus();
+                      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickUploadMedList={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'upload_med_list',
+                      from_section: 'assessments',
+                    });
+                    handleSwitchSection('medications');
+                    setIsUploaderOpen(true);
+                    requestAnimationFrame(() => {
+                      const uploader =
+                        document.getElementById('medspeak-prescription-uploader') ??
+                        document.getElementById('medspeak-search-input');
+                      uploader?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickQuickCategories={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'quick_categories',
+                      from_section: 'assessments',
+                    });
+                    setIsAssessmentCategoriesMinimized(false);
+                    requestAnimationFrame(() => {
+                      const categoriesEl = document.getElementById(
+                        'medspeak-assessment-categories'
+                      );
+                      categoriesEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickAssessments={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'assessments',
+                      from_section: 'assessments',
+                    });
+                    requestAnimationFrame(() => {
+                      const input = document.getElementById(
+                        'medspeak-assessment-search'
+                      ) as HTMLInputElement | null;
+                      input?.focus();
+                      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickConditions={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'conditions',
+                      from_section: 'assessments',
+                    });
+                    handleSwitchSection('conditions');
+                    requestAnimationFrame(() => {
+                      const input = document.getElementById(
+                        'medspeak-condition-search'
+                      ) as HTMLInputElement | null;
+                      input?.focus();
+                      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickToxicityMode={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'toxicity_mode',
+                      from_section: 'assessments',
+                    });
+                    handleSwitchSection('medications');
+                    if (!isToxicityMode) {
+                      handleToggleToxicityMode(undefined, 'how_to_use');
+                    } else {
+                      triggerFirstTimeToxicityWarning();
+                    }
+                    setIsToxCalculatorMinimized(false);
+                    requestAnimationFrame(() => {
+                      const input = document.getElementById(
+                        'medspeak-search-input'
+                      ) as HTMLInputElement | null;
+                      input?.focus();
+                      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Conditions Column (Right 50% on iPad & PC, full width on Mobile when active) */}
+            <div className={`min-w-0 ${activeSection === 'conditions' ? 'block' : 'hidden md:block'}`}>
+              <ConditionView
+                onOpenCondition={triggerFirstTimeClinicalWarning}
+                onSelectMedication={handleSelectConditionMedication}
+                onSearchInAssessments={handleSearchConditionInAssessments}
+                onConditionGenerated={() => setConditionCacheVersion((v) => v + 1)}
+                audioLoadingId={audioLoadingId}
+                speakingId={speakingId}
+                onListen={handleListenClick}
+                isQuickCategoriesMinimized={isConditionCategoriesMinimized}
+                onSetQuickCategoriesMinimized={setIsConditionCategoriesMinimized}
+                externalConditionRequest={externalConditionRequest}
+              />
+              <div className="md:hidden">
+                <HowToUseCard
+                  activeSection="conditions"
+                  isToxicityMode={false}
+                  onClickSearchDrugs={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'search',
+                      from_section: 'conditions',
+                    });
+                    handleSwitchSection('medications');
+                    requestAnimationFrame(() => {
+                      const input = document.getElementById(
+                        'medspeak-search-input'
+                      ) as HTMLInputElement | null;
+                      input?.focus();
+                      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickUploadMedList={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'upload_med_list',
+                      from_section: 'conditions',
+                    });
+                    handleSwitchSection('medications');
+                    setIsUploaderOpen(true);
+                    requestAnimationFrame(() => {
+                      const uploader =
+                        document.getElementById('medspeak-prescription-uploader') ??
+                        document.getElementById('medspeak-search-input');
+                      uploader?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickQuickCategories={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'quick_categories',
+                      from_section: 'conditions',
+                    });
+                    setIsConditionCategoriesMinimized(false);
+                    requestAnimationFrame(() => {
+                      const categoriesEl = document.getElementById(
+                        'medspeak-condition-categories'
+                      );
+                      categoriesEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickAssessments={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'assessments',
+                      from_section: 'conditions',
+                    });
+                    handleSwitchSection('assessments');
+                    requestAnimationFrame(() => {
+                      const input = document.getElementById(
+                        'medspeak-assessment-search'
+                      ) as HTMLInputElement | null;
+                      input?.focus();
+                      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickConditions={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'conditions',
+                      from_section: 'conditions',
+                    });
+                    requestAnimationFrame(() => {
+                      const input = document.getElementById(
+                        'medspeak-condition-search'
+                      ) as HTMLInputElement | null;
+                      input?.focus();
+                      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                  onClickToxicityMode={() => {
+                    trackEvent('how_to_use_shortcut_clicked', {
+                      shortcut: 'toxicity_mode',
+                      from_section: 'conditions',
+                    });
+                    handleSwitchSection('medications');
+                    if (!isToxicityMode) {
+                      handleToggleToxicityMode(undefined, 'how_to_use');
+                    } else {
+                      triggerFirstTimeToxicityWarning();
+                    }
+                    setIsToxCalculatorMinimized(false);
+                    requestAnimationFrame(() => {
+                      const input = document.getElementById(
+                        'medspeak-search-input'
+                      ) as HTMLInputElement | null;
+                      input?.focus();
+                      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    });
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Single Shared HowToUseCard Below Split Workspace on iPad & PC */}
+          <div className="hidden md:block">
             <HowToUseCard
-              activeSection="assessments"
+              activeSection="split"
               isToxicityMode={false}
               onClickSearchDrugs={() => {
                 trackEvent('how_to_use_shortcut_clicked', {
                   shortcut: 'search',
-                  from_section: 'assessments',
+                  from_section: activeSection,
                 });
                 handleSwitchSection('medications');
                 requestAnimationFrame(() => {
@@ -1516,7 +1817,7 @@ export function App() {
               onClickUploadMedList={() => {
                 trackEvent('how_to_use_shortcut_clicked', {
                   shortcut: 'upload_med_list',
-                  from_section: 'assessments',
+                  from_section: activeSection,
                 });
                 handleSwitchSection('medications');
                 setIsUploaderOpen(true);
@@ -1530,9 +1831,10 @@ export function App() {
               onClickQuickCategories={() => {
                 trackEvent('how_to_use_shortcut_clicked', {
                   shortcut: 'quick_categories',
-                  from_section: 'assessments',
+                  from_section: activeSection,
                 });
                 setIsAssessmentCategoriesMinimized(false);
+                setIsConditionCategoriesMinimized(false);
                 requestAnimationFrame(() => {
                   const categoriesEl = document.getElementById(
                     'medspeak-assessment-categories'
@@ -1543,7 +1845,7 @@ export function App() {
               onClickAssessments={() => {
                 trackEvent('how_to_use_shortcut_clicked', {
                   shortcut: 'assessments',
-                  from_section: 'assessments',
+                  from_section: activeSection,
                 });
                 requestAnimationFrame(() => {
                   const input = document.getElementById(
@@ -1556,9 +1858,8 @@ export function App() {
               onClickConditions={() => {
                 trackEvent('how_to_use_shortcut_clicked', {
                   shortcut: 'conditions',
-                  from_section: 'assessments',
+                  from_section: activeSection,
                 });
-                handleSwitchSection('conditions');
                 requestAnimationFrame(() => {
                   const input = document.getElementById(
                     'medspeak-condition-search'
@@ -1570,7 +1871,7 @@ export function App() {
               onClickToxicityMode={() => {
                 trackEvent('how_to_use_shortcut_clicked', {
                   shortcut: 'toxicity_mode',
-                  from_section: 'assessments',
+                  from_section: activeSection,
                 });
                 handleSwitchSection('medications');
                 if (!isToxicityMode) {
@@ -1588,120 +1889,13 @@ export function App() {
                 });
               }}
             />
-        </div>
-
-        <div
-          hidden={activeSection !== 'conditions'}
-          className={activeSection === 'conditions' ? '' : 'hidden'}
-        >
-            <ConditionView
-              onOpenCondition={triggerFirstTimeClinicalWarning}
-              onSelectMedication={handleSelectConditionMedication}
-              onSearchInAssessments={handleSearchConditionInAssessments}
-              audioLoadingId={audioLoadingId}
-              speakingId={speakingId}
-              onListen={handleListenClick}
-              isQuickCategoriesMinimized={isConditionCategoriesMinimized}
-              onSetQuickCategoriesMinimized={setIsConditionCategoriesMinimized}
-              externalConditionRequest={externalConditionRequest}
-            />
-            <HowToUseCard
-              activeSection="conditions"
-              isToxicityMode={false}
-              onClickSearchDrugs={() => {
-                trackEvent('how_to_use_shortcut_clicked', {
-                  shortcut: 'search',
-                  from_section: 'conditions',
-                });
-                handleSwitchSection('medications');
-                requestAnimationFrame(() => {
-                  const input = document.getElementById(
-                    'medspeak-search-input'
-                  ) as HTMLInputElement | null;
-                  input?.focus();
-                  input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                });
-              }}
-              onClickUploadMedList={() => {
-                trackEvent('how_to_use_shortcut_clicked', {
-                  shortcut: 'upload_med_list',
-                  from_section: 'conditions',
-                });
-                handleSwitchSection('medications');
-                setIsUploaderOpen(true);
-                requestAnimationFrame(() => {
-                  const uploader =
-                    document.getElementById('medspeak-prescription-uploader') ??
-                    document.getElementById('medspeak-search-input');
-                  uploader?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                });
-              }}
-              onClickQuickCategories={() => {
-                trackEvent('how_to_use_shortcut_clicked', {
-                  shortcut: 'quick_categories',
-                  from_section: 'conditions',
-                });
-                setIsConditionCategoriesMinimized(false);
-                requestAnimationFrame(() => {
-                  const categoriesEl = document.getElementById(
-                    'medspeak-condition-categories'
-                  );
-                  categoriesEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                });
-              }}
-              onClickAssessments={() => {
-                trackEvent('how_to_use_shortcut_clicked', {
-                  shortcut: 'assessments',
-                  from_section: 'conditions',
-                });
-                handleSwitchSection('assessments');
-                requestAnimationFrame(() => {
-                  const input = document.getElementById(
-                    'medspeak-assessment-search'
-                  ) as HTMLInputElement | null;
-                  input?.focus();
-                  input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                });
-              }}
-              onClickConditions={() => {
-                trackEvent('how_to_use_shortcut_clicked', {
-                  shortcut: 'conditions',
-                  from_section: 'conditions',
-                });
-                requestAnimationFrame(() => {
-                  const input = document.getElementById(
-                    'medspeak-condition-search'
-                  ) as HTMLInputElement | null;
-                  input?.focus();
-                  input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                });
-              }}
-              onClickToxicityMode={() => {
-                trackEvent('how_to_use_shortcut_clicked', {
-                  shortcut: 'toxicity_mode',
-                  from_section: 'conditions',
-                });
-                handleSwitchSection('medications');
-                if (!isToxicityMode) {
-                  handleToggleToxicityMode(undefined, 'how_to_use');
-                } else {
-                  triggerFirstTimeToxicityWarning();
-                }
-                setIsToxCalculatorMinimized(false);
-                requestAnimationFrame(() => {
-                  const input = document.getElementById(
-                    'medspeak-search-input'
-                  ) as HTMLInputElement | null;
-                  input?.focus();
-                  input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                });
-              }}
-            />
+          </div>
         </div>
       </main>
 
       <Footer
         isToxicityMode={activeSection === 'medications' && isToxicityMode}
+        isWideLayout={activeSection !== 'medications'}
         latestVersion={LATEST_CHANGELOG_VERSION}
         hasUnreadUpdates={hasUnreadUpdates}
         onOpenFeedback={() => handleOpenFeedback('footer')}
