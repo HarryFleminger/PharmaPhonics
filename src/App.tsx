@@ -82,18 +82,8 @@ export function App() {
     if (typeof window === 'undefined') return false;
     return window.innerWidth < 768;
   });
-  const [isAssessmentCategoriesMinimized, setIsAssessmentCategoriesMinimized] = useState<boolean>(
-    () => {
-      if (typeof window === 'undefined') return false;
-      return window.innerWidth < 768;
-    }
-  );
-  const [isConditionCategoriesMinimized, setIsConditionCategoriesMinimized] = useState<boolean>(
-    () => {
-      if (typeof window === 'undefined') return false;
-      return window.innerWidth < 768;
-    }
-  );
+  const [isAssessmentCategoriesMinimized, setIsAssessmentCategoriesMinimized] = useState<boolean>(true);
+  const [isConditionCategoriesMinimized, setIsConditionCategoriesMinimized] = useState<boolean>(true);
   const [externalAssessmentSearch, setExternalAssessmentSearch] = useState<{
     query: string;
     trigger: number;

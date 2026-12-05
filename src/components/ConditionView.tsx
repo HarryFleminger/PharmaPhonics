@@ -29,6 +29,7 @@ import { ConditionCard, getConditionCardDomId } from './ConditionCard';
 import { AiGeneratePreviewCard } from './AiGeneratePreviewCard';
 import { trackEvent, scrubSearchTermForAnalytics } from '../services/analyticsService';
 import { scrollElementBelowStickyHeader } from '../utils/scrollUtils';
+import { useIsNarrowContainer } from '../hooks/useIsNarrowContainer';
 
 export interface ExternalConditionRequest {
   mode: 'open' | 'generate';
@@ -167,6 +168,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   const [cardScrollTrigger, setCardScrollTrigger] = useState(0);
   const lastTrackedNoMatchRef = useRef('');
   const lastTrackedSingleMatchIdRef = useRef<string | null>(null);
+  const isNarrowSplitPane = useIsNarrowContainer(searchSectionRef, 620, isSplitPane);
 
   useEffect(() => {
     return () => {
@@ -631,8 +633,8 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
                   void handleLookupWithAi(trimmedQuery);
                 }
               }}
-              placeholder="Search medical condition, PMH or trauma (e.g. Asthma, MND, Addison's, #NOF)..."
-              aria-label="Search medical condition or past medical history"
+              placeholder="Search any medical condition, PMH, or trauma (e.g. Asthma, MND, #NOF)..."
+              aria-label="Search any medical condition, past medical history, or trauma"
               className={`w-full pl-11 ${
                 showEnterGenerateHint ? 'pr-32 sm:pr-36' : 'pr-10'
               } py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-nhs-blue/30 focus:border-nhs-blue focus:bg-white transition-all`}
@@ -705,7 +707,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
                   quickCategoriesMinimized ? 'text-nhs-darkBlue' : 'text-slate-700'
                 }`}
               >
-                Quick Categories
+                Browse Conditions
               </span>
               {quickCategoriesMinimized && (
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-sky-200 text-nhs-blue shrink-0">
@@ -858,7 +860,11 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
 
                 <div
                   className={`p-2 sm:p-3.5 grid gap-1.5 sm:gap-2 max-h-[116px] sm:max-h-none overflow-y-auto ${
-                    isSplitPane ? 'grid-cols-2 2xl:grid-cols-3' : 'grid-cols-2 md:grid-cols-3'
+                    isSplitPane
+                      ? isNarrowSplitPane
+                        ? 'grid-cols-2'
+                        : 'grid-cols-3'
+                      : 'grid-cols-2 md:grid-cols-3'
                   }`}
                 >
                   {activeCategoryItems.map((item) => {
@@ -868,7 +874,7 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
                         key={item.id}
                         type="button"
                         onClick={() => handleSelectConditionFromList(item)}
-                        className={`group flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg text-left text-xs sm:text-sm transition-all cursor-pointer border ${
+                        className={`group min-w-0 flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg text-left text-xs sm:text-sm transition-all cursor-pointer border ${
                           isActiveItem
                             ? 'bg-nhs-blue text-white border-nhs-blue font-semibold shadow-sm'
                             : 'bg-white border-sky-200/90 text-slate-800 font-medium shadow-2xs hover:border-nhs-blue hover:shadow-sm'

@@ -69,8 +69,17 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
       : activeSection === 'conditions'
       ? 'tap any category above to browse common, complex, or system-based medical conditions.'
       : activeSection === 'split'
-      ? 'tap Quick Categories in Assessments or Conditions above to browse common 999 call-outs and medical conditions.'
+      ? 'tap Browse Assessments or Browse Conditions above to explore common 999 call-outs and medical conditions.'
       : 'tap any category above to browse common 999 call-outs and presenting symptoms.';
+
+  const browseCategoriesTitle =
+    activeSection === 'medications'
+      ? 'Browse Medications'
+      : activeSection === 'conditions'
+      ? 'Browse Conditions'
+      : activeSection === 'split'
+      ? 'Browse by Category'
+      : 'Browse Assessments';
 
   return (
     <div
@@ -182,7 +191,7 @@ export const HowToUseCard: React.FC<HowToUseCardProps> = ({
                 <FolderOpen className="w-4 h-4" aria-hidden="true" />
               </div>
               <span className="text-xs sm:text-sm text-slate-700 leading-snug">
-                <strong className="text-slate-900">Quick Categories</strong> —{' '}
+                <strong className="text-slate-900">{browseCategoriesTitle}</strong> —{' '}
                 {quickCategoriesDescription}
               </span>
             </div>

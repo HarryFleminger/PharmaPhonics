@@ -31,6 +31,7 @@ import { AiGeneratePreviewCard } from './AiGeneratePreviewCard';
 import { trackEvent, scrubSearchTermForAnalytics } from '../services/analyticsService';
 import { scrollElementBelowStickyHeader } from '../utils/scrollUtils';
 import { buildDifferentialConditionLinks } from '../utils/differentialConditionMatcher';
+import { useIsNarrowContainer } from '../hooks/useIsNarrowContainer';
 
 interface AssessmentViewProps {
   onOpenAssessment?: () => void;
@@ -160,6 +161,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   const [cardScrollTrigger, setCardScrollTrigger] = useState(0);
   const lastTrackedNoMatchRef = useRef('');
   const lastTrackedSingleMatchIdRef = useRef<string | null>(null);
+  const isNarrowSplitPane = useIsNarrowContainer(searchSectionRef, 620, isSplitPane);
 
   useEffect(() => {
     return () => {
@@ -584,8 +586,8 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                   void handleLookupWithAi(trimmedQuery);
                 }
               }}
-              placeholder="Search 999 call-out or symptom (e.g. Chest Pain, SOB, Abdo Pain, Collapse)..."
-              aria-label="Search 999 call-out or presenting symptom"
+              placeholder="Search any 999 call-out, symptom, or presentation (e.g. Chest Pain, SOB, Sepsis)..."
+              aria-label="Search any 999 call-out, symptom, or presenting complaint"
               className={`w-full pl-11 ${
                 showEnterGenerateHint ? 'pr-32 sm:pr-36' : 'pr-10'
               } py-3 rounded-xl border border-slate-300 bg-slate-50/60 text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-ambulance-green/30 focus:border-ambulance-green focus:bg-white transition-all`}
@@ -658,7 +660,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                   quickCategoriesMinimized ? 'text-emerald-950' : 'text-slate-700'
                 }`}
               >
-                Quick Categories
+                Browse Assessments
               </span>
               {quickCategoriesMinimized && (
                 <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white border border-emerald-200 text-emerald-800 shrink-0">
@@ -811,7 +813,11 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
 
                 <div
                   className={`p-2 sm:p-3.5 grid gap-1.5 sm:gap-2 max-h-[116px] sm:max-h-none overflow-y-auto ${
-                    isSplitPane ? 'grid-cols-2 2xl:grid-cols-3' : 'grid-cols-2 md:grid-cols-3'
+                    isSplitPane
+                      ? isNarrowSplitPane
+                        ? 'grid-cols-2'
+                        : 'grid-cols-3'
+                      : 'grid-cols-2 md:grid-cols-3'
                   }`}
                 >
                   {activeCategoryItems.map((item) => {
@@ -821,7 +827,7 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                         key={item.id}
                         type="button"
                         onClick={() => handleSelectAssessmentFromList(item)}
-                        className={`group flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg text-left text-xs sm:text-sm transition-all cursor-pointer border ${
+                        className={`group min-w-0 flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2.5 rounded-lg text-left text-xs sm:text-sm transition-all cursor-pointer border ${
                           isActiveItem
                             ? 'bg-ambulance-green text-white border-ambulance-green font-semibold shadow-sm'
                             : 'bg-white border-emerald-200/90 text-slate-800 font-medium shadow-2xs hover:border-ambulance-green hover:shadow-sm'

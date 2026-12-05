@@ -211,8 +211,8 @@ export const SearchAndFilter: React.FC<SearchAndFilterProps> = ({
               }}
               placeholder={
                 isToxicityMode
-                  ? 'Search medication for overdose study (e.g. Paracetamol, Amitriptyline)...'
-                  : 'Search UK drug or brand name (e.g. Bisoprolol, Entresto, Salbutamol)...'
+                  ? 'Search any UK medication for overdose study (e.g. Paracetamol, Amitriptyline)...'
+                  : 'Search any UK medication or brand name (e.g. Bisoprolol, Entresto, Salbutamol)...'
               }
               aria-label="Search live UK BNF medications via OpenPrescribing API"
               className={`w-full pl-11 ${
@@ -423,7 +423,7 @@ export const SearchAndFilter: React.FC<SearchAndFilterProps> = ({
                   : 'text-slate-700'
               }`}
             >
-              Quick Categories
+              Browse Medications
             </span>
             {quickCategoriesMinimized && (
               <span
