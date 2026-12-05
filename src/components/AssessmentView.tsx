@@ -699,9 +699,9 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
               onKeyDown={(e) => {
                 if (
                   e.key === 'Enter' &&
-                  trimmedQuery.length >= 2 &&
-                  searchResults.length === 0 &&
-                  !isAiLoading
+                  !isAiLoading &&
+                  ((trimmedQuery.length >= 2 && searchResults.length === 0) ||
+                    (trimmedQuery.length >= 3 && !hasExactTitleMatch))
                 ) {
                   e.preventDefault();
                   void handleLookupWithAi(trimmedQuery);
@@ -1032,20 +1032,12 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
           ))}
 
           {trimmedQuery.length >= 3 && !hasExactTitleMatch && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-xs">
-              <span className="text-xs sm:text-sm text-slate-700 font-medium">
-                Want a dedicated checklist specifically for{' '}
-                <strong className="text-slate-900">&ldquo;{trimmedQuery}&rdquo;</strong>?
-              </span>
-              <button
-                type="button"
-                onClick={() => void handleLookupWithAi(trimmedQuery)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ambulance-green hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer active:scale-[0.98]"
-              >
-                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Generate with Gemini AI</span>
-              </button>
-            </div>
+            <AiGeneratePreviewCard
+              variant="assessment"
+              query={trimmedQuery}
+              isGenerating={isAiLoading}
+              onGenerate={() => void handleLookupWithAi(trimmedQuery)}
+            />
           )}
         </section>
       ) : selectedAssessment ? (
