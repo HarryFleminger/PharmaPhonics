@@ -591,13 +591,18 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
                   ? 'Separate Assessments and Conditions search bars'
                   : 'Combine Assessments and Conditions search bars'
               }
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold border transition-all cursor-pointer active:scale-[0.98] ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer active:scale-[0.98] ${
                 isCombinedSearchActive
-                  ? 'bg-emerald-50/80 hover:bg-slate-100 text-ambulance-green hover:text-slate-700 border-emerald-200/80'
-                  : 'bg-gradient-to-r from-emerald-50 to-sky-50 hover:from-emerald-100 hover:to-sky-100 text-slate-800 border-emerald-200/90 shadow-2xs'
+                  ? 'bg-teal-50 hover:bg-slate-100 text-teal-800 hover:text-slate-800 border-teal-300 shadow-2xs'
+                  : 'bg-gradient-to-r from-ambulance-green via-teal-600 to-nhs-blue hover:brightness-105 text-white border-transparent shadow-sm hover:shadow-md ring-2 ring-teal-500/15'
               }`}
             >
-              <Link2 className="w-3.5 h-3.5 text-ambulance-green shrink-0" aria-hidden="true" />
+              <Link2
+                className={`w-3.5 h-3.5 shrink-0 ${
+                  isCombinedSearchActive ? 'text-teal-700' : 'text-white'
+                }`}
+                aria-hidden="true"
+              />
               <span>{isCombinedSearchActive ? 'Synced Search' : 'Combine Search'}</span>
             </button>
           ) : (

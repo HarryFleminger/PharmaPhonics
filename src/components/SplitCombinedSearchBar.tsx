@@ -97,7 +97,7 @@ export const SplitCombinedSearchBar: React.FC<SplitCombinedSearchBarProps> = ({
                   type="button"
                   onClick={onSeparate}
                   tabIndex={isOpen ? 0 : -1}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-slate-900 border border-slate-200/90 text-xs font-bold transition-all cursor-pointer active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 text-slate-800 border border-slate-300/90 text-xs font-bold shadow-2xs transition-all cursor-pointer active:scale-[0.98]"
                 >
                   <Unlink2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Separate Search</span>
