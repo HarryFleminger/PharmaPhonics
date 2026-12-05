@@ -57,6 +57,8 @@ interface ConditionViewProps {
   isCombinedSearchActive?: boolean;
   onToggleCombinedSearch?: () => void;
   onMatchCountChange?: (count: number) => void;
+  splitBrowseCollapseTrigger?: number;
+  onBrowseItemSelected?: (itemTitle: string) => void;
 }
 
 function normalizeSearchText(text: string): string {
@@ -152,6 +154,8 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   isCombinedSearchActive = false,
   onToggleCombinedSearch,
   onMatchCountChange,
+  splitBrowseCollapseTrigger,
+  onBrowseItemSelected,
 }) => {
   const [internalQuery, setInternalQuery] = useState('');
   const query = searchQuery ?? internalQuery;
@@ -356,8 +360,8 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
   );
 
   useEffect(() => {
-    onMatchCountChange?.(searchResults.length);
-  }, [searchResults.length, onMatchCountChange]);
+    onMatchCountChange?.(selectedConditionId ? 1 : searchResults.length);
+  }, [searchResults.length, selectedConditionId, onMatchCountChange]);
 
   const lastCombinedRevisionRef = useRef<number>(combinedSearchRevision ?? 0);
   const prevCombinedWasEmptyRef = useRef<boolean>(true);
@@ -385,6 +389,19 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
     }
     setAiError(null);
   }, [combinedSearchRevision, query, selectedConditionId, setQuickCategoriesMinimized]);
+
+  const lastBrowseCollapseRef = useRef<number>(splitBrowseCollapseTrigger ?? 0);
+
+  useEffect(() => {
+    if (
+      splitBrowseCollapseTrigger === undefined ||
+      splitBrowseCollapseTrigger === lastBrowseCollapseRef.current
+    ) {
+      return;
+    }
+    lastBrowseCollapseRef.current = splitBrowseCollapseTrigger;
+    setIsCategoryDrawerMinimized(true);
+  }, [splitBrowseCollapseTrigger]);
 
   const selectedCondition = useMemo(
     () =>
@@ -459,8 +476,12 @@ export const ConditionView: React.FC<ConditionViewProps> = ({
       ...prev,
       [condition.id]: true,
     }));
-    pendingCardScrollIdRef.current = condition.id;
-    setCardScrollTrigger((prev) => prev + 1);
+    if (isSplitPane && onBrowseItemSelected) {
+      onBrowseItemSelected(condition.title);
+    } else {
+      pendingCardScrollIdRef.current = condition.id;
+      setCardScrollTrigger((prev) => prev + 1);
+    }
     trackEvent('condition_viewed', {
       condition_title: condition.title,
       category: condition.category,

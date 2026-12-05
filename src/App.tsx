@@ -125,7 +125,9 @@ export function App() {
   const [conditionSearchQuery, setConditionSearchQuery] = useState('');
   const [isCombinedSearch, setIsCombinedSearch] = useState(false);
   const [combinedSearchQuery, setCombinedSearchQuery] = useState('');
-  const [combinedSearchRevision, setCombinedSearchRevision] = useState(0);
+  const [assessmentSearchRevision, setAssessmentSearchRevision] = useState(0);
+  const [conditionSearchRevision, setConditionSearchRevision] = useState(0);
+  const [splitBrowseCollapseTrigger, setSplitBrowseCollapseTrigger] = useState(0);
   const [assessmentMatchCount, setAssessmentMatchCount] = useState(0);
   const [conditionMatchCount, setConditionMatchCount] = useState(0);
 
@@ -988,7 +990,8 @@ export function App() {
       setAssessmentSearchQuery(seedQuery);
       setConditionSearchQuery(seedQuery);
       if (seedQuery !== '') {
-        setCombinedSearchRevision((r) => r + 1);
+        setAssessmentSearchRevision((r) => r + 1);
+        setConditionSearchRevision((r) => r + 1);
       }
     } else {
       setIsCombinedSearch(false);
@@ -999,15 +1002,47 @@ export function App() {
     setCombinedSearchQuery(nextQuery);
     setAssessmentSearchQuery(nextQuery);
     setConditionSearchQuery(nextQuery);
-    setCombinedSearchRevision((r) => r + 1);
+    setAssessmentSearchRevision((r) => r + 1);
+    setConditionSearchRevision((r) => r + 1);
   }, []);
 
   const handleClearCombinedSearch = useCallback(() => {
     setCombinedSearchQuery('');
     setAssessmentSearchQuery('');
     setConditionSearchQuery('');
-    setCombinedSearchRevision((r) => r + 1);
+    setAssessmentSearchRevision((r) => r + 1);
+    setConditionSearchRevision((r) => r + 1);
   }, []);
+
+  const handleSplitBrowseSelect = useCallback(
+    (itemTitle: string, source: 'assessments' | 'conditions') => {
+      setIsAssessmentCategoriesMinimized(true);
+      setIsConditionCategoriesMinimized(true);
+      setSplitBrowseCollapseTrigger((n) => n + 1);
+
+      if (isCombinedSearchActive) {
+        const cleanQuery = itemTitle.replace(/\s*\([^)]*\)/g, '').trim() || itemTitle;
+        setCombinedSearchQuery(cleanQuery);
+        if (source === 'assessments') {
+          setConditionSearchQuery(cleanQuery);
+          setConditionSearchRevision((r) => r + 1);
+        } else {
+          setAssessmentSearchQuery(cleanQuery);
+          setAssessmentSearchRevision((r) => r + 1);
+        }
+      }
+
+      if (typeof window !== 'undefined') {
+        requestAnimationFrame(() => {
+          scrollElementBelowStickyHeader(splitContainerRef.current, 12, 'smooth', 0);
+          window.setTimeout(() => {
+            scrollElementBelowStickyHeader(splitContainerRef.current, 12, 'auto', 10);
+          }, 220);
+        });
+      }
+    },
+    [isCombinedSearchActive]
+  );
 
   const handleAssessmentQueryChange = useCallback(
     (nextQuery: string) => {
@@ -1748,10 +1783,12 @@ export function App() {
                 externalSearchRequest={externalAssessmentSearch}
                 searchQuery={assessmentSearchQuery}
                 onSearchQueryChange={handleAssessmentQueryChange}
-                combinedSearchRevision={combinedSearchRevision}
+                combinedSearchRevision={assessmentSearchRevision}
                 isCombinedSearchActive={isCombinedSearchActive}
                 onToggleCombinedSearch={handleToggleCombinedSearch}
                 onMatchCountChange={setAssessmentMatchCount}
+                splitBrowseCollapseTrigger={splitBrowseCollapseTrigger}
+                onBrowseItemSelected={(title) => handleSplitBrowseSelect(title, 'assessments')}
               />
               {!isSplitActive && (
                 <HowToUseCard
@@ -1893,10 +1930,12 @@ export function App() {
                 externalConditionRequest={externalConditionRequest}
                 searchQuery={conditionSearchQuery}
                 onSearchQueryChange={handleConditionQueryChange}
-                combinedSearchRevision={combinedSearchRevision}
+                combinedSearchRevision={conditionSearchRevision}
                 isCombinedSearchActive={isCombinedSearchActive}
                 onToggleCombinedSearch={handleToggleCombinedSearch}
                 onMatchCountChange={setConditionMatchCount}
+                splitBrowseCollapseTrigger={splitBrowseCollapseTrigger}
+                onBrowseItemSelected={(title) => handleSplitBrowseSelect(title, 'conditions')}
               />
               {!isSplitActive && (
                 <HowToUseCard

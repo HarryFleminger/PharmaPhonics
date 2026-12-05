@@ -50,6 +50,8 @@ interface AssessmentViewProps {
   isCombinedSearchActive?: boolean;
   onToggleCombinedSearch?: () => void;
   onMatchCountChange?: (count: number) => void;
+  splitBrowseCollapseTrigger?: number;
+  onBrowseItemSelected?: (itemTitle: string) => void;
 }
 
 function normalizeSearchText(text: string): string {
@@ -146,6 +148,8 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   isCombinedSearchActive = false,
   onToggleCombinedSearch,
   onMatchCountChange,
+  splitBrowseCollapseTrigger,
+  onBrowseItemSelected,
 }) => {
   const [internalQuery, setInternalQuery] = useState('');
   const query = searchQuery ?? internalQuery;
@@ -310,8 +314,8 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
   );
 
   useEffect(() => {
-    onMatchCountChange?.(searchResults.length);
-  }, [searchResults.length, onMatchCountChange]);
+    onMatchCountChange?.(selectedAssessmentId ? 1 : searchResults.length);
+  }, [searchResults.length, selectedAssessmentId, onMatchCountChange]);
 
   const lastCombinedRevisionRef = useRef<number>(combinedSearchRevision ?? 0);
   const prevCombinedWasEmptyRef = useRef<boolean>(true);
@@ -339,6 +343,19 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
     }
     setAiError(null);
   }, [combinedSearchRevision, query, selectedAssessmentId, setQuickCategoriesMinimized]);
+
+  const lastBrowseCollapseRef = useRef<number>(splitBrowseCollapseTrigger ?? 0);
+
+  useEffect(() => {
+    if (
+      splitBrowseCollapseTrigger === undefined ||
+      splitBrowseCollapseTrigger === lastBrowseCollapseRef.current
+    ) {
+      return;
+    }
+    lastBrowseCollapseRef.current = splitBrowseCollapseTrigger;
+    setIsCategoryDrawerMinimized(true);
+  }, [splitBrowseCollapseTrigger]);
 
   const selectedAssessment = useMemo(
     () =>
@@ -413,8 +430,12 @@ export const AssessmentView: React.FC<AssessmentViewProps> = ({
       ...prev,
       [assessment.id]: true,
     }));
-    pendingCardScrollIdRef.current = assessment.id;
-    setCardScrollTrigger((prev) => prev + 1);
+    if (isSplitPane && onBrowseItemSelected) {
+      onBrowseItemSelected(assessment.title);
+    } else {
+      pendingCardScrollIdRef.current = assessment.id;
+      setCardScrollTrigger((prev) => prev + 1);
+    }
     trackEvent('assessment_viewed', {
       condition_title: assessment.title,
       category: assessment.category,
