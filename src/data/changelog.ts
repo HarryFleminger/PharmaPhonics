@@ -39,6 +39,27 @@ export const CHANGELOG_SEEN_STORAGE_KEY = 'medspeak_last_seen_changelog_version'
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    version: 'v1.10',
+    date: 'December 2026',
+    title: 'Widescreen Split View & Resizable Panes',
+    summary:
+      'Added a side-by-side Assessments & Conditions workspace for iPad landscape and desktop screens, keeping mobile layouts unchanged.',
+    items: [
+      {
+        badge: 'New Feature',
+        text: 'Full-width Split View on widescreens (≥ 1024px) showing 999 Assessments and Condition Refreshers side by side.',
+      },
+      {
+        badge: 'New Feature',
+        text: 'Compact 4-way widescreen switcher (Medications | Assessments | Split | Conditions) to toggle between split and solo views.',
+      },
+      {
+        badge: 'New Feature',
+        text: 'Draggable vertical divider with a dynamically centered grip pill to resize panes—or drag to either edge to maximise one side.',
+      },
+    ],
+  },
+  {
     version: 'v1.9',
     date: 'December 2026',
     title: 'Colour-Coded Sections & Adaptive Sub-Card Layout',
